@@ -72,7 +72,3 @@ deterministic given the seed and the package versions in `requirements.txt`.
 | `results/` | `*_summary.json`, `tables/` (CSV and LaTeX), `figures/` (PDF and PNG), run logs, frozen files, test locks, `environment.json` |
 | `report/` | LaTeX source, generated tables and numbers, compiled PDF |
 
-## LLM use
-
-Most of the code was produced with Claude through Claude Code;
-
