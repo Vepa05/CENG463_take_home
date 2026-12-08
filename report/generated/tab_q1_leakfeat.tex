@@ -1,0 +1,16 @@
+\begin{tabular}{llrrrr}
+\toprule
+columns added & kind & \makecell[rb]{LR\\{}VAL AUC} & \makecell[rb]{LR\\{}gain} & \makecell[rb]{HistGB\\{}VAL AUC} & \makecell[rb]{HistGB\\{}gain} \\
+\midrule
+none (valid baseline) &  & 0.887 &  & 0.881 &  \\
+\textbf{INVALID}: + slos (length of stay) & post-outcome & 0.886 & 0.000 & 0.893 & +0.012 \\
+\textbf{INVALID}: + d.time & post-outcome & 0.977 & +0.091 & 0.983 & +0.102 \\
+\textbf{INVALID}: + death & post-outcome & 0.935 & +0.048 & 0.928 & +0.047 \\
+\textbf{INVALID}: + dnrday & post-outcome & 0.887 & 0.000 & 0.892 & +0.011 \\
+\textbf{INVALID}: + raw dnr & post-outcome & 0.929 & +0.043 & 0.928 & +0.047 \\
+\textbf{INVALID}: + charges, totcst, totmcst & post-outcome & 0.886 & 0.000 & 0.890 & +0.009 \\
+\textbf{INVALID}: + avtisst & post-outcome & 0.913 & +0.026 & 0.913 & +0.032 \\
+\textbf{INVALID}: + sfdm2 & post-outcome & 0.970 & +0.083 & 0.967 & +0.086 \\
+\textbf{INVALID}: + surv2m, surv6m, sps & model-derived & 0.891 & +0.005 & 0.885 & +0.004 \\
+\bottomrule
+\end{tabular}

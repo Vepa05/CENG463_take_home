@@ -1,0 +1,6 @@
+comparison,RMSE difference (K) [95% CI]
+Dummy (mean) - Random forest,"24.95 [23.59, 26.46]"
+OLS - Random forest,"7.39 [6.78, 7.97]"
+Ridge - Random forest,"7.39 [6.78, 7.97]"
+Lasso - Random forest,"7.39 [6.78, 7.97]"
+Decision tree - Random forest,"3.01 [2.46, 3.59]"

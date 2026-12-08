@@ -1,0 +1,245 @@
+{
+  "sizes": {
+    "train+val rows": 16982,
+    "test rows": 4281,
+    "test groups": 3033
+  },
+  "train_fits_reproduce_val": {
+    "Dummy": "True",
+    "OLS": "True",
+    "Ridge": "True",
+    "Lasso": "True",
+    "DT": "True",
+    "RF": "True"
+  },
+  "ranks": {
+    "CV": {
+      "Dummy": 6,
+      "OLS": 4,
+      "Ridge": 4,
+      "Lasso": 3,
+      "DT": 2,
+      "RF": 1
+    },
+    "VAL": {
+      "Dummy": 6,
+      "OLS": 4,
+      "Ridge": 4,
+      "Lasso": 3,
+      "DT": 2,
+      "RF": 1
+    },
+    "TEST": {
+      "Dummy": 6,
+      "OLS": 3,
+      "Ridge": 4,
+      "Lasso": 5,
+      "DT": 2,
+      "RF": 1
+    }
+  },
+  "selected": "RF",
+  "frozen_sha256": "d0af9fe4839a7178186e1d5a7bdd91bbbcb55756fdeaca774f36d1166a1c7da4",
+  "lock": {
+    "frozen_sha256": "d0af9fe4839a7178186e1d5a7bdd91bbbcb55756fdeaca774f36d1166a1c7da4",
+    "first_run": "2026-12-05T17:19:42",
+    "reruns": [],
+    "note": "Q3 TEST partition unlocked once; re-runs only with the identical frozen file"
+  },
+  "bootstrap": {
+    "method": "cluster percentile bootstrap",
+    "unit": "composition group",
+    "B": 2000,
+    "seed": 463
+  },
+  "metrics": [
+    {
+      "model": "Dummy",
+      "MAE": 28.7548,
+      "RMSE": 33.5448,
+      "R2": -0.0029,
+      "mean residual": -1.7907,
+      "max |error|": 108.2182,
+      "MAE lo": 27.8857,
+      "RMSE lo": 32.5336,
+      "R2 lo": -0.0111,
+      "MAE hi": 29.6498,
+      "RMSE hi": 34.6516,
+      "R2 hi": -0.0,
+      "RMSE TRAIN-only fit": 33.5527,
+      "CV RMSE": 34.238,
+      "VAL RMSE": 34.9294
+    },
+    {
+      "model": "OLS",
+      "MAE": 13.2135,
+      "RMSE": 17.3893,
+      "R2": 0.7305,
+      "mean residual": -0.2173,
+      "max |error|": 110.1054,
+      "MAE lo": 12.6986,
+      "RMSE lo": 16.7686,
+      "R2 lo": 0.7075,
+      "MAE hi": 13.6979,
+      "RMSE hi": 17.9962,
+      "R2 hi": 0.751,
+      "RMSE TRAIN-only fit": 17.4325,
+      "CV RMSE": 18.0579,
+      "VAL RMSE": 17.3756
+    },
+    {
+      "model": "Ridge",
+      "MAE": 13.2135,
+      "RMSE": 17.3893,
+      "R2": 0.7305,
+      "mean residual": -0.2173,
+      "max |error|": 110.1012,
+      "MAE lo": 12.6986,
+      "RMSE lo": 16.7685,
+      "R2 lo": 0.7075,
+      "MAE hi": 13.6979,
+      "RMSE hi": 17.9962,
+      "R2 hi": 0.751,
+      "RMSE TRAIN-only fit": 17.4325,
+      "CV RMSE": 18.0579,
+      "VAL RMSE": 17.3756
+    },
+    {
+      "model": "Lasso",
+      "MAE": 13.2137,
+      "RMSE": 17.3914,
+      "R2": 0.7304,
+      "mean residual": -0.2183,
+      "max |error|": 109.8564,
+      "MAE lo": 12.7,
+      "RMSE lo": 16.7691,
+      "R2 lo": 0.7074,
+      "MAE hi": 13.6991,
+      "RMSE hi": 17.9981,
+      "R2 hi": 0.751,
+      "RMSE TRAIN-only fit": 17.4331,
+      "CV RMSE": 18.0578,
+      "VAL RMSE": 17.3739
+    },
+    {
+      "model": "DT",
+      "MAE": 7.0204,
+      "RMSE": 11.7901,
+      "R2": 0.8761,
+      "mean residual": -0.0837,
+      "max |error|": 118.3895,
+      "MAE lo": 6.671,
+      "RMSE lo": 11.1613,
+      "R2 lo": 0.8608,
+      "MAE hi": 7.3764,
+      "RMSE hi": 12.4201,
+      "R2 hi": 0.8899,
+      "RMSE TRAIN-only fit": 12.9288,
+      "CV RMSE": 13.6127,
+      "VAL RMSE": 12.9938
+    },
+    {
+      "model": "RF",
+      "MAE": 5.2025,
+      "RMSE": 9.0665,
+      "R2": 0.9267,
+      "mean residual": -0.0994,
+      "max |error|": 111.4077,
+      "MAE lo": 4.9293,
+      "RMSE lo": 8.4863,
+      "R2 lo": 0.9158,
+      "MAE hi": 5.4814,
+      "RMSE hi": 9.693,
+      "R2 hi": 0.9358,
+      "RMSE TRAIN-only fit": 9.416,
+      "CV RMSE": 10.5066,
+      "VAL RMSE": 9.9843
+    }
+  ],
+  "paired": [
+    {
+      "comparison": "Dummy (mean) - Random forest",
+      "TEST RMSE difference (K) [95% CI]": "24.48 [23.37, 25.65]",
+      "share of resamples where the selected model is not better": 0.0
+    },
+    {
+      "comparison": "OLS - Random forest",
+      "TEST RMSE difference (K) [95% CI]": "8.32 [7.72, 8.93]",
+      "share of resamples where the selected model is not better": 0.0
+    },
+    {
+      "comparison": "Ridge - Random forest",
+      "TEST RMSE difference (K) [95% CI]": "8.32 [7.72, 8.93]",
+      "share of resamples where the selected model is not better": 0.0
+    },
+    {
+      "comparison": "Lasso - Random forest",
+      "TEST RMSE difference (K) [95% CI]": "8.32 [7.72, 8.93]",
+      "share of resamples where the selected model is not better": 0.0
+    },
+    {
+      "comparison": "Decision tree - Random forest",
+      "TEST RMSE difference (K) [95% CI]": "2.72 [2.32, 3.13]",
+      "share of resamples where the selected model is not better": 0.0
+    }
+  ],
+  "by_family": [
+    {
+      "family": "cuprate (Cu-O)",
+      "rows": 2034,
+      "groups": 1511,
+      "mean Tc (K)": 58.706,
+      "MAE (K)": 8.112,
+      "RMSE (K)": 11.897,
+      "mean residual (K)": 0.046
+    },
+    {
+      "family": "iron-based",
+      "rows": 382,
+      "groups": 256,
+      "mean Tc (K)": 21.557,
+      "MAE (K)": 4.903,
+      "RMSE (K)": 6.922,
+      "mean residual (K)": 0.465
+    },
+    {
+      "family": "Mg-B",
+      "rows": 39,
+      "groups": 23,
+      "mean Tc (K)": 30.934,
+      "MAE (K)": 3.469,
+      "RMSE (K)": 6.307,
+      "mean residual (K)": -1.603
+    },
+    {
+      "family": "other oxide",
+      "rows": 173,
+      "groups": 95,
+      "mean Tc (K)": 9.823,
+      "MAE (K)": 4.819,
+      "RMSE (K)": 11.752,
+      "mean residual (K)": -1.171
+    },
+    {
+      "family": "elemental",
+      "rows": 22,
+      "groups": 6,
+      "mean Tc (K)": 3.665,
+      "MAE (K)": 3.611,
+      "RMSE (K)": 5.181,
+      "mean residual (K)": -0.326
+    },
+    {
+      "family": "other",
+      "rows": 1631,
+      "groups": 1142,
+      "mean Tc (K)": 6.502,
+      "MAE (K)": 1.748,
+      "RMSE (K)": 3.473,
+      "mean residual (K)": -0.261
+    }
+  ],
+  "pooled_within_sd_test": 6.491414780365878,
+  "oracle_rmse_test_composition_means": 3.5048871469768472,
+  "runtime_s": 20.0
+}

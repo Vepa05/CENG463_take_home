@@ -1,0 +1,11 @@
+\begin{tabular}{llllll}
+\toprule
+method & median coefficient sd & max coefficient sd & mean |coef| & features changing sign in >10\% of bootstraps & non-zero coefficients (mean) \\
+\midrule
+OLS & 2.86 & 17.49 & 14.79 & 18 & 81.00 \\
+Ridge (alpha=0.001) & 2.86 & 17.46 & 14.79 & 18 & 81.00 \\
+Ridge 1-SE (alpha=31.6) & 1.28 & 2.01 & 5.79 & 15 & 81.00 \\
+Lasso (alpha=0.0001) & 2.85 & 16.60 & 14.55 & 18 & 80.80 \\
+Lasso 1-SE (alpha=0.0178) & 1.43 & 10.68 & 6.24 & 2 & 67.51 \\
+\bottomrule
+\end{tabular}

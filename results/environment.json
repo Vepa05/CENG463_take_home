@@ -1,0 +1,20 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "physical_cores": "14",
+  "logical_cpus": 20,
+  "ram_gb": 15.6,
+  "os": "Microsoft Windows 11 Home (10.0.26200)",
+  "python": "3.12.10",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "latex": "Tectonic 0.17.0",
+  "gpu": "none used (all models run on the CPU)",
+  "seed": 463
+}

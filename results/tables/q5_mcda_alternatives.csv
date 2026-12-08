@@ -1,0 +1,8 @@
+variant,winner
+"base: min-max normalisation, base weights",Logistic regression
+rank normalisation instead of min-max,Random forest
+robustness from the 'missing labs + aps' scenario,Logistic regression
+robustness from the 'noise' scenario,Logistic regression
+performance = VAL Macro-F1 instead of repeated CV,Logistic regression
+costs on a linear (not log) scale,Logistic regression
+performance only (weight 1),Random forest

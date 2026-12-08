@@ -1,0 +1,115 @@
+{
+  "question": "CENG463 Q3: frozen regression candidates (Superconductivity, critical_temp in K)",
+  "candidates": [
+    {
+      "model": "Dummy",
+      "params": {},
+      "sha256": "376318a57d315715785ca9d561226fa6efb5e0913d07b11d660a68f1d65ac8b0",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: DummyRegressor",
+        "effective_params": {},
+        "all_params_sha256": "7d3adca2503892f6733adc63090b0d751cd214dff89027bcce670ef1ae98ad97"
+      }
+    },
+    {
+      "model": "OLS",
+      "params": {},
+      "sha256": "06c9cb2e8c109ffe23895d8313abb8eb170cf7fb41f062004aaac2ddbbe7ec6d",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: LinearRegression",
+        "effective_params": {},
+        "all_params_sha256": "a0a7fc20228e5b44512c09ad16e2a5b8f35824c4eca124fa29054ca67a3ee7fc"
+      }
+    },
+    {
+      "model": "Ridge",
+      "params": {
+        "reg__alpha": 0.001
+      },
+      "sha256": "d729f453125cd20ff5fc7d189d2054d9559264cd5af0ad7d863d1dab39235768",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: Ridge",
+        "effective_params": {
+          "reg__alpha": 0.001
+        },
+        "all_params_sha256": "83f8a8eb9db36d076c5446724b5668a681ba1acfcba51b3ac7cecde3a4a8bfb1"
+      }
+    },
+    {
+      "model": "Lasso",
+      "params": {
+        "reg__alpha": 0.0001
+      },
+      "sha256": "1a2174f17edd6170b5dab65bb261ed1d3e8933586009fac4f973c85bd3df3ecb",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: Lasso",
+        "effective_params": {
+          "reg__alpha": 0.0001
+        },
+        "all_params_sha256": "fcb8d4dec6be6143c7440c0f394373a717660f9455f415bed7eb7b205d3c703d"
+      }
+    },
+    {
+      "model": "DT",
+      "params": {
+        "reg__max_depth": 16,
+        "reg__min_samples_leaf": 20
+      },
+      "sha256": "408830bf72547c20cd6a23d9ecd47ec1a6cbc7dd9d065b08098066e32c964540",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: DecisionTreeRegressor",
+        "effective_params": {
+          "reg__max_depth": 16,
+          "reg__min_samples_leaf": 20
+        },
+        "all_params_sha256": "047987fb47d6dd1cc01bf2f2ef43f0f2ba9a92f13c38f6b9ade54b3f079e8e91"
+      }
+    },
+    {
+      "model": "RF",
+      "params": {
+        "reg__max_features": 0.1,
+        "reg__min_samples_leaf": 1
+      },
+      "sha256": "cd9218c496bfcdb6daaa9356dd487f7c0ba8deeb566ee508427971a53ac2dfc8",
+      "built": {
+        "structure": "scale: StandardScaler -> reg: RandomForestRegressor",
+        "effective_params": {
+          "reg__max_features": 0.1,
+          "reg__min_samples_leaf": 1
+        },
+        "all_params_sha256": "13b5f0a8eec6b1f4f175692898da0a79a5c92c4cc0e4ce1bb76005283886d4c3"
+      }
+    }
+  ],
+  "selection_rule": "lowest 5-fold GroupKFold CV RMSE on TRAIN (groups = composition, shuffled, seed 463)",
+  "selected": "RF",
+  "final_protocol": {
+    "refit_on": "TRAIN+VAL",
+    "metrics": [
+      "MAE",
+      "RMSE",
+      "R2"
+    ],
+    "unit": "K",
+    "intervals": {
+      "method": "cluster percentile bootstrap",
+      "unit": "composition group",
+      "B": 2000,
+      "seed": 463
+    }
+  },
+  "hashes": {
+    "data": "87f4490d73390ff94ee01dbf0d7d32abc80b22f2c803d471765cfc46a9f6371e",
+    "split": "80b11898ff13a347cfed8f244055a54bb32fe17787aa8da525ec8a378f6af2ea",
+    "candidates": "21705cbc5c49a30440b8ec03517649706be05bd5f7d149e10115675b3f11afd4"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "seed": 463
+}

@@ -1,0 +1,11 @@
+error,category,n,"share of this error type, %",median P(died),"[diag.] DNR after entry, %",[diag.] median stay (days),proposed fix
+FN,"stable-looking at day 3 (APS < death median, no coma, prg2m >= 0.5)",66,48.529411764705884,0.14921072009739061,77.27272727272727,17.0,not recoverable from day-3 inputs; needs time-updated physiology or care-limitation information at the time of prediction
+FN,borderline (|p - t| < 0.10),48,35.294117647058826,0.30367298096252604,77.08333333333334,14.0,report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm
+FN,other,13,9.558823529411764,0.17238975507277543,53.84615384615385,13.0,no single input explains these; more data or richer features
+FN,sparse record (6+ labs/vitals missing),6,4.411764705882353,0.10739857174153081,66.66666666666666,16.5,"model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation"
+FN,low-mortality disease group,3,2.2058823529411766,0.24153630621266098,66.66666666666666,7.0,disease-group prior pulls risk down; group-specific calibration or interaction terms (disease group x APS)
+FP,high-acuity survivor (APS >= death median or coma),87,50.87719298245614,0.6262768472544608,33.33333333333333,28.0,"non-linear effects / interactions (APS x disease group, coma x age): tree ensembles in Q4"
+FP,borderline (|p - t| < 0.10),64,37.42690058479532,0.3852928441330599,26.5625,22.0,report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm
+FP,pessimistic prognosis (metastatic or prg2m <= 0.25),12,7.017543859649122,0.5570195460839138,50.0,16.0,separate in-hospital risk from long-term prognosis: in-hospital death is not 6-month death
+FP,other,7,4.093567251461988,0.5715636743154623,28.57142857142857,30.0,no single input explains these; more data or richer features
+FP,sparse record (6+ labs/vitals missing),1,0.5847953216374269,0.47105777142645017,0.0,50.0,"model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation"

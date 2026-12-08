@@ -1,0 +1,11 @@
+\begin{tabularx}{\linewidth}{lrLrrrr}
+\toprule
+model & configs & best configuration (5-fold CV, Macro-F1) & CV Macro-F1 & \makecell[rb]{train\\{}Macro-F1} & \makecell[rb]{CV\\{}ROC-AUC} & \makecell[rb]{search\\{}time (s)} \\
+\midrule
+Dummy (majority) & 1 & strategy=most\_frequent & 0.426 $\pm$ 0.000 & 0.426 & 0.500 & -- \\
+Logistic regression & 24 & C=0.01, class\_weight=balanced, impute.strategy=median & 0.770 $\pm$ 0.010 & 0.774 & 0.881 & 5.8 \\
+Categorical NB & 108 & alpha=10.0, bins.n\_bins=3, bins.strategy=uniform & 0.761 $\pm$ 0.012 & 0.761 & 0.860 & 5.0 \\
+Gaussian NB (reference) & 16 & var\_smoothing=0.3, impute.strategy=median & 0.743 $\pm$ 0.008 & 0.749 & 0.836 & 1.2 \\
+k-NN & 72 & n\_neighbors=9, p=1, weights=uniform, impute.add\_indicator=True & 0.707 $\pm$ 0.016 & 0.764 & 0.833 & 31.3 \\
+\bottomrule
+\end{tabularx}

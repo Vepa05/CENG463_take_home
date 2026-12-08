@@ -1,0 +1,13 @@
+\begin{tabular}{rlrrrrrr}
+\toprule
+rank & candidate & \makecell[rb]{Macro-F1\\{}mean $\pm$ sd} & \makecell[rb]{min--max\\{}over folds} & \makecell[rb]{sd of 5\\{}repeat means} & \makecell[rb]{ROC-AUC\\{}mean $\pm$ sd} & \makecell[rb]{recall died\\{}mean $\pm$ sd} & \makecell[rb]{CV Macro-F1\\{}at selection} \\
+\midrule
+1 & Random forest (threshold 0.5) & 0.780 $\pm$ 0.013 & 0.742--0.805 & 0.0026 & 0.880 $\pm$ 0.013 & 0.718 $\pm$ 0.034 & 0.783 \\
+2 & AdaBoost (OOF-chosen threshold) & 0.777 $\pm$ 0.012 & 0.742--0.797 & 0.0018 & 0.879 $\pm$ 0.013 & 0.698 $\pm$ 0.044 & 0.777 \\
+3 & Logistic regression (OOF-chosen threshold) & 0.776 $\pm$ 0.012 & 0.746--0.799 & 0.0021 & 0.880 $\pm$ 0.013 & 0.710 $\pm$ 0.041 & 0.777 \\
+4 & Gradient boosting (threshold 0.5) & 0.767 $\pm$ 0.013 & 0.736--0.793 & 0.0032 & 0.874 $\pm$ 0.012 & 0.595 $\pm$ 0.029 & 0.773 \\
+5 & Decision tree (OOF-chosen threshold) & 0.762 $\pm$ 0.016 & 0.724--0.792 & 0.0037 & 0.857 $\pm$ 0.015 & 0.657 $\pm$ 0.041 & 0.767 \\
+6 & Categorical NB (threshold 0.5) & 0.759 $\pm$ 0.013 & 0.736--0.789 & 0.0016 & 0.859 $\pm$ 0.012 & 0.692 $\pm$ 0.032 & 0.761 \\
+7 & k-NN (in-fold undersampling) & 0.740 $\pm$ 0.012 & 0.719--0.770 & 0.0023 & 0.843 $\pm$ 0.012 & 0.740 $\pm$ 0.026 & 0.737 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,11 @@
+\begin{tabular}{lllllll}
+\toprule
+model & CV RMSE (K) & CV sd & non-zero coefficients & ||coef|| / ||coef OLS|| & ||coef - coef OLS|| / ||coef OLS|| & largest |coef| (K per sd) \\
+\midrule
+OLS & 18.058 & 0.566 & 81 & 1.000 & 0.000 & 97.135 \\
+Ridge (alpha=0.001) & 18.058 & 0.566 & 81 & 0.999 & 0.001 & 97.056 \\
+Ridge 1-SE (alpha=31.6) & 18.245 & 0.473 & 81 & 0.334 & 0.842 & 19.675 \\
+Lasso (alpha=0.0001) & 18.058 & 0.566 & 81 & 0.982 & 0.024 & 95.458 \\
+Lasso 1-SE (alpha=0.0178) & 18.171 & 0.483 & 68 & 0.417 & 0.741 & 32.830 \\
+\bottomrule
+\end{tabular}

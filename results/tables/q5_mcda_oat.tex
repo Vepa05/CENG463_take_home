@@ -1,0 +1,18 @@
+\begin{tabular}{lllllll}
+\toprule
+criterion & change & weight after renorm. & winner & runner-up & margin & selected still wins \\
+\midrule
+performance & x0.5 & 0.212 & Categorical NB & Decision tree & 0.007 & False \\
+performance & x1.5 & 0.447 & Logistic regression & Random forest & 0.052 & True \\
+interpretability & x0.5 & 0.111 & Random forest & Decision tree & 0.013 & False \\
+interpretability & x1.5 & 0.273 & Logistic regression & Decision tree & 0.038 & True \\
+robustness & x0.5 & 0.081 & Logistic regression & Categorical NB & 0.083 & True \\
+robustness & x1.5 & 0.209 & Decision tree & Categorical NB & 0.030 & False \\
+implementation complexity & x0.5 & 0.081 & Logistic regression & Decision tree & 0.018 & True \\
+implementation complexity & x1.5 & 0.209 & Logistic regression & Categorical NB & 0.001 & True \\
+inference cost & x0.5 & 0.053 & Logistic regression & Decision tree & 0.020 & True \\
+inference cost & x1.5 & 0.143 & Logistic regression & Decision tree & 0.014 & True \\
+training cost & x0.5 & 0.026 & Logistic regression & Decision tree & 0.017 & True \\
+training cost & x1.5 & 0.073 & Logistic regression & Decision tree & 0.017 & True \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+set,comparison,diff Macro-F1 [95% CI],Bonferroni (6 comparisons),share of resamples diff <= 0,diff ROC-AUC [95% CI]
+VAL,Random forest - AdaBoost,"-0.001 [-0.012, 0.010]","[-0.016, 0.014]",0.5704,"0.003 [-0.003, 0.008]"
+VAL,Random forest - Logistic regression,"-0.000 [-0.013, 0.013]","[-0.018, 0.018]",0.5168,"0.001 [-0.005, 0.007]"
+VAL,Random forest - Gradient boosting,"0.015 [-0.002, 0.032]","[-0.008, 0.039]",0.0373,"0.005 [-0.002, 0.011]"
+VAL,Random forest - Decision tree,"0.014 [-0.001, 0.028]","[-0.005, 0.033]",0.0305,"0.038 [0.026, 0.050]"
+VAL,Random forest - Categorical NB,"0.025 [0.009, 0.042]","[0.003, 0.048]",0.0018,"0.023 [0.013, 0.032]"
+VAL,Random forest - k-NN,"0.037 [0.017, 0.057]","[0.010, 0.063]",0.0001,"0.047 [0.034, 0.061]"
+OOF (TRAIN),Random forest - AdaBoost,"0.006 [-0.001, 0.013]","[-0.003, 0.015]",0.0497,"0.001 [-0.003, 0.004]"
+OOF (TRAIN),Random forest - Logistic regression,"0.006 [-0.002, 0.014]","[-0.005, 0.016]",0.0721,"-0.002 [-0.005, 0.002]"
+OOF (TRAIN),Random forest - Gradient boosting,"0.011 [0.001, 0.021]","[-0.002, 0.024]",0.0145,"0.005 [0.001, 0.010]"
+OOF (TRAIN),Random forest - Decision tree,"0.017 [0.008, 0.026]","[0.005, 0.029]",0.0002,"0.020 [0.014, 0.026]"
+OOF (TRAIN),Random forest - Categorical NB,"0.023 [0.013, 0.032]","[0.010, 0.035]",0.0,"0.020 [0.014, 0.025]"
+OOF (TRAIN),Random forest - k-NN,"0.046 [0.035, 0.058]","[0.031, 0.062]",0.0,"0.038 [0.030, 0.046]"

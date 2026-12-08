@@ -1,0 +1,238 @@
+C:\Users\Vepa\Desktop\code\take_home\src\q1_data_leakage.py:221: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.55, patch_artist=True, showfliers=False,
+C:\Users\Vepa\Desktop\code\take_home\src\q1_data_leakage.py:221: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.55, patch_artist=True, showfliers=False,
+C:\Users\Vepa\Desktop\code\take_home\src\q1_data_leakage.py:221: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = ax.boxplot(data, vert=False, widths=0.55, patch_artist=True, showfliers=False,
+{
+ "n_rows": 9105,
+ "n_cols_raw": 48,
+ "n_duplicates": 0,
+ "role_counts": {
+  "feature": 29,
+  "excluded: post-outcome": 10,
+  "excluded: model-derived": 3,
+  "excluded: redundant": 2,
+  "excluded: sensitive (audit only)": 2,
+  "identifier": 1,
+  "target": 1,
+  "feature (derived)": 1
+ },
+ "n_features": 30,
+ "positive_rate": 0.2592,
+ "split_sizes": {
+  "train": 5463,
+  "val": 1821,
+  "test": 1821
+ },
+ "split_comparison": [
+  {
+   "scenario": "full data (n=9,105)",
+   "method": "random",
+   "mean |dev| y (pp)": 0.579,
+   "95th pct |dev| y (pp)": 1.593,
+   "max |dev| y (pp)": 3.13,
+   "mean |dev| Coma share (pp)": 0.334,
+   "95th pct |dev| Coma share (pp)": 0.945
+  },
+  {
+   "scenario": "full data (n=9,105)",
+   "method": "stratified (y)",
+   "mean |dev| y (pp)": 0.0,
+   "95th pct |dev| y (pp)": 0.0,
+   "max |dev| y (pp)": 0.0,
+   "mean |dev| Coma share (pp)": 0.317,
+   "95th pct |dev| Coma share (pp)": 0.89
+  },
+  {
+   "scenario": "full data (n=9,105)",
+   "method": "stratified (y x dzgroup)",
+   "mean |dev| y (pp)": 0.011,
+   "95th pct |dev| y (pp)": 0.055,
+   "max |dev| y (pp)": 0.055,
+   "mean |dev| Coma share (pp)": 0.015,
+   "95th pct |dev| Coma share (pp)": 0.044
+  },
+  {
+   "scenario": "subsample (n=300)",
+   "method": "random",
+   "mean |dev| y (pp)": 3.213,
+   "95th pct |dev| y (pp)": 9.0,
+   "max |dev| y (pp)": 19.333,
+   "mean |dev| Coma share (pp)": NaN,
+   "95th pct |dev| Coma share (pp)": NaN
+  },
+  {
+   "scenario": "subsample (n=300)",
+   "method": "stratified (y)",
+   "mean |dev| y (pp)": 0.36,
+   "95th pct |dev| y (pp)": 1.0,
+   "max |dev| y (pp)": 1.0,
+   "mean |dev| Coma share (pp)": NaN,
+   "95th pct |dev| Coma share (pp)": NaN
+  },
+  {
+   "scenario": "5-fold CV on train",
+   "method": "random",
+   "mean |dev| y (pp)": 0.92,
+   "95th pct |dev| y (pp)": 2.285,
+   "max |dev| y (pp)": 3.815,
+   "mean |dev| Coma share (pp)": NaN,
+   "95th pct |dev| Coma share (pp)": NaN
+  },
+  {
+   "scenario": "5-fold CV on train",
+   "method": "stratified (y)",
+   "mean |dev| y (pp)": 0.025,
+   "95th pct |dev| y (pp)": 0.064,
+   "max |dev| y (pp)": 0.064,
+   "mean |dev| Coma share (pp)": NaN,
+   "95th pct |dev| Coma share (pp)": NaN
+  }
+ ],
+ "leakage": [
+  {
+   "scenario": "reference",
+   "procedure": "VALID: preprocessing inside CV",
+   "model": "LR",
+   "CV AUC": 0.8798,
+   "CV AUC sd": 0.009,
+   "CV Macro-F1": 0.7651,
+   "CV Macro-F1 sd": 0.0128,
+   "VAL AUC": 0.8865,
+   "VAL Macro-F1": 0.7663,
+   "optimism (CV-VAL AUC)": -0.0067,
+   "optimism (CV-VAL F1)": -0.0012
+  },
+  {
+   "scenario": "I0 global preprocessing",
+   "procedure": "INVALID: impute/scale fit on train+val before CV",
+   "model": "LR",
+   "CV AUC": 0.8797,
+   "CV AUC sd": 0.0089,
+   "CV Macro-F1": 0.7645,
+   "CV Macro-F1 sd": 0.0129,
+   "VAL AUC": 0.8865,
+   "VAL Macro-F1": 0.7667,
+   "optimism (CV-VAL AUC)": -0.0068,
+   "optimism (CV-VAL F1)": -0.0023
+  },
+  {
+   "scenario": "I1 selection on pure noise",
+   "procedure": "VALID: SelectKBest inside CV",
+   "model": "LR",
+   "CV AUC": 0.515,
+   "CV AUC sd": 0.0141,
+   "CV Macro-F1": 0.4298,
+   "CV Macro-F1 sd": 0.0036,
+   "VAL AUC": 0.5015,
+   "VAL Macro-F1": 0.4289,
+   "optimism (CV-VAL AUC)": 0.0136,
+   "optimism (CV-VAL F1)": 0.0009
+  },
+  {
+   "scenario": "I1 selection on pure noise",
+   "procedure": "INVALID: SelectKBest fit on all train rows before CV",
+   "model": "LR",
+   "CV AUC": 0.6053,
+   "CV AUC sd": 0.0218,
+   "CV Macro-F1": 0.43,
+   "CV Macro-F1 sd": 0.003,
+   "VAL AUC": 0.5015,
+   "VAL Macro-F1": 0.4289,
+   "optimism (CV-VAL AUC)": 0.1038,
+   "optimism (CV-VAL F1)": 0.0011
+  },
+  {
+   "scenario": "reference",
+   "procedure": "VALID: preprocessing inside CV",
+   "model": "HistGB",
+   "CV AUC": 0.8705,
+   "CV AUC sd": 0.012,
+   "CV Macro-F1": 0.7529,
+   "CV Macro-F1 sd": 0.0065,
+   "VAL AUC": 0.881,
+   "VAL Macro-F1": 0.7665,
+   "optimism (CV-VAL AUC)": -0.0105,
+   "optimism (CV-VAL F1)": -0.0137
+  },
+  {
+   "scenario": "I2 + slos (length of stay)",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "LR",
+   "CV AUC": 0.8804,
+   "CV AUC sd": 0.0115,
+   "CV Macro-F1": 0.7779,
+   "CV Macro-F1 sd": 0.0066,
+   "VAL AUC": 0.886,
+   "VAL Macro-F1": 0.777,
+   "optimism (CV-VAL AUC)": -0.0057,
+   "optimism (CV-VAL F1)": 0.0009
+  },
+  {
+   "scenario": "I2 + slos (length of stay)",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "HistGB",
+   "CV AUC": 0.8931,
+   "CV AUC sd": 0.01,
+   "CV Macro-F1": 0.7888,
+   "CV Macro-F1 sd": 0.0074,
+   "VAL AUC": 0.893,
+   "VAL Macro-F1": 0.7853,
+   "optimism (CV-VAL AUC)": 0.0001,
+   "optimism (CV-VAL F1)": 0.0035
+  },
+  {
+   "scenario": "I2 + d.time",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "LR",
+   "CV AUC": 0.9783,
+   "CV AUC sd": 0.0018,
+   "CV Macro-F1": 0.9085,
+   "CV Macro-F1 sd": 0.0016,
+   "VAL AUC": 0.9772,
+   "VAL Macro-F1": 0.9105,
+   "optimism (CV-VAL AUC)": 0.0012,
+   "optimism (CV-VAL F1)": -0.002
+  },
+  {
+   "scenario": "I2 + d.time",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "HistGB",
+   "CV AUC": 0.983,
+   "CV AUC sd": 0.0021,
+   "CV Macro-F1": 0.9207,
+   "CV Macro-F1 sd": 0.0087,
+   "VAL AUC": 0.9832,
+   "VAL Macro-F1": 0.9222,
+   "optimism (CV-VAL AUC)": -0.0002,
+   "optimism (CV-VAL F1)": -0.0015
+  },
+  {
+   "scenario": "I2 + death",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "LR",
+   "CV AUC": 0.9327,
+   "CV AUC sd": 0.0052,
+   "CV Macro-F1": 0.8303,
+   "CV Macro-F1 sd": 0.0089,
+   "VAL AUC": 0.9345,
+   "VAL Macro-F1": 0.8274,
+   "optimism (CV-VAL AUC)": -0.0019,
+   "optimism (CV-VAL F1)": 0.0029
+  },
+  {
+   "scenario": "I2 + death",
+   "procedure": "INVALID: post-outcome / model-derived feature",
+   "model": "HistGB",
+   "CV AUC": 0.9287,
+   "CV AUC sd": 0.0072,
+   "CV Macro-F1": 0.8148,
+   "CV Macro-F1 sd": 0.0135,
+   "VAL AUC": 0.9279,
+   "VAL Macro-F1": 0.8171,
+   "optimism (CV-VAL AUC)": 0.0008,
+   "optimism (CV-VAL F1)": -0.0023
+  },
+  {
+   "scenari

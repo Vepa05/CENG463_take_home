@@ -1,0 +1,18 @@
+\begin{tabular}{llrllr}
+\toprule
+criterion & change & \makecell[rb]{weight after\\{}renormalising} & winner & runner-up & margin \\
+\midrule
+performance & $\times$0.5 & 0.212 & \textbf{Categorical NB} & Decision tree & 0.0073 \\
+performance & $\times$1.5 & 0.447 & Logistic regression & Random forest & 0.0518 \\
+interpretability & $\times$0.5 & 0.111 & \textbf{Random forest} & Decision tree & 0.0130 \\
+interpretability & $\times$1.5 & 0.273 & Logistic regression & Decision tree & 0.0380 \\
+robustness & $\times$0.5 & 0.081 & Logistic regression & Categorical NB & 0.0831 \\
+robustness & $\times$1.5 & 0.209 & \textbf{Decision tree} & Categorical NB & 0.0305 \\
+implementation complexity & $\times$0.5 & 0.081 & Logistic regression & Decision tree & 0.0182 \\
+implementation complexity & $\times$1.5 & 0.209 & Logistic regression & Categorical NB & 0.0007 \\
+inference cost & $\times$0.5 & 0.053 & Logistic regression & Decision tree & 0.0204 \\
+inference cost & $\times$1.5 & 0.143 & Logistic regression & Decision tree & 0.0136 \\
+training cost & $\times$0.5 & 0.026 & Logistic regression & Decision tree & 0.0167 \\
+training cost & $\times$1.5 & 0.073 & Logistic regression & Decision tree & 0.0170 \\
+\bottomrule
+\end{tabular}

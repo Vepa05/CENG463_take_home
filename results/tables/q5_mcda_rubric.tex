@@ -1,0 +1,13 @@
+\begin{tabular}{lllllll}
+\toprule
+model & interpretability (1-5) & why & complexity points & components & fitted size & pickle (KB) \\
+\midrule
+Logistic regression & 5 & additive log-odds coefficients; every prediction splits exactly into per-feature contributions & 2 & model + threshold search & 61 coefficients & 49 \\
+Categorical NB & 4 & per-feature probability tables over a few bins, additive in log-odds; the independence assumption makes the probabilities over-confident & 1 & model & 242 table entries & 8 \\
+k-NN & 2 & a prediction can be shown as its nearest patients, but there is no global model and distances over 50 scaled columns are hard to reason about & 3 & model + resampler + ships training data & stores 2,832 training patients & 1378 \\
+Decision tree & 4 & every prediction is one readable if-then rule; the depth-6 tree is too large to read whole & 2 & model + threshold search & 34 leaves & 53 \\
+Random forest & 1 & hundreds of deep trees: only post-hoc explanations, which Q4 showed can mislead & 2 & model + tree ensemble & 200 trees, 49,514 leaves & 7805 \\
+AdaBoost & 1 & hundreds of weighted trees: only post-hoc explanations & 4 & model + threshold search + tree ensemble + sequential fit (size x learning rate) & 800 trees, 3,018 leaves & 737 \\
+Gradient boosting & 1 & hundreds of shallow trees: only post-hoc explanations & 3 & model + tree ensemble + sequential fit (size x learning rate) & 400 trees, 1,590 leaves & 329 \\
+\bottomrule
+\end{tabular}

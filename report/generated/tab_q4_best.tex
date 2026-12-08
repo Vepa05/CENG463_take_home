@@ -1,0 +1,10 @@
+\begin{tabularx}{\linewidth}{lrLrrrr}
+\toprule
+model & configs & best configuration (5-fold CV, Macro-F1, threshold 0.5) & CV Macro-F1 & \makecell[rb]{train\\{}Macro-F1} & \makecell[rb]{CV\\{}ROC-AUC} & \makecell[rb]{search\\{}time (s)} \\
+\midrule
+Decision tree & 1,512 & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=6, min\_samples\_leaf=50 & 0.765 $\pm$ 0.023 & 0.783 & 0.859 & 176 \\
+Random forest & 144 & class\_weight=balanced\_subsample, max\_depth=12, max\_features=0.33, min\_samples\_leaf=5 & 0.784 $\pm$ 0.011 & 0.904 & 0.880 & 113 \\
+AdaBoost & 75 & base.max\_depth=2, learning\_rate=0.1, n\_estimators=800 & 0.769 $\pm$ 0.016 & 0.778 & 0.879 & 99 \\
+Gradient boosting & 160 & learning\_rate=0.1, max\_depth=2, n\_estimators=400, subsample=1.0 & 0.773 $\pm$ 0.013 & 0.839 & 0.874 & 154 \\
+\bottomrule
+\end{tabularx}

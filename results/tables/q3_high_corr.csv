@@ -1,0 +1,16 @@
+feature A,feature B,r
+entropy_fie,entropy_atomic_radius,0.9978126521521677
+wtd_mean_Valence,wtd_gmean_Valence,0.9949073191311723
+entropy_fie,entropy_Valence,0.9927865697337234
+wtd_mean_fie,wtd_gmean_fie,0.9922895865185696
+mean_Valence,gmean_Valence,0.9901009101914533
+entropy_atomic_radius,entropy_Valence,0.9895857757683628
+range_ThermalConductivity,std_ThermalConductivity,0.9876123967456937
+range_FusionHeat,std_FusionHeat,0.9850000990904427
+range_fie,std_fie,0.982119316025372
+wtd_mean_atomic_radius,wtd_gmean_atomic_radius,0.9799527989616236
+range_Valence,std_Valence,0.9742220200885271
+range_ElectronAffinity,std_ElectronAffinity,0.9734857951043161
+number_of_elements,entropy_fie,0.9722649158622548
+entropy_atomic_mass,entropy_atomic_radius,0.9721140013646723
+number_of_elements,entropy_atomic_radius,0.9715630676226488

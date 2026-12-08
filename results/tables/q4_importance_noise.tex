@@ -1,0 +1,16 @@
+\begin{tabular}{llllllll}
+\toprule
+model & noise column & features used (impurity > 0) & impurity share \% & impurity rank & perm. VAL dAUC x100 & VAL sd & perm. TRAIN dAUC x100 \\
+\midrule
+Random forest, sklearn defaults (fully grown) & noise\_cont & 32 & 3.12 & 11.00 & -0.01 & 0.06 & 0.00 \\
+Random forest, sklearn defaults (fully grown) & noise\_bin & 32 & 0.50 & 29.00 & -0.00 & 0.02 & 0.00 \\
+Random forest (tuned) & noise\_cont & 32 & 2.43 & 8.00 & -0.05 & 0.07 & 0.60 \\
+Random forest (tuned) & noise\_bin & 32 & 0.32 & 28.00 & -0.01 & 0.02 & 0.09 \\
+Gradient boosting (tuned) & noise\_cont & 32 & 0.96 & 12.00 & -0.10 & 0.07 & 0.34 \\
+Gradient boosting (tuned) & noise\_bin & 32 & 0.10 & 27.00 & 0.02 & 0.05 & 0.10 \\
+AdaBoost (tuned) & noise\_cont & 30 & 0.00 & 28.00 & 0.00 & 0.00 & 0.00 \\
+AdaBoost (tuned) & noise\_bin & 30 & 0.45 & 15.00 & 0.00 & 0.00 & 0.00 \\
+Decision tree (tuned) & noise\_cont & 12 & 0.90 & 7.00 & 0.03 & 0.11 & 0.20 \\
+Decision tree (tuned) & noise\_bin & 12 & 0.00 & 22.50 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}

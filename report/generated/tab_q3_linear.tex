@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\toprule
+model (fit on TRAIN) & CV RMSE (K) & \makecell[rb]{non-zero\\{}coefficients} & $\lVert\beta\rVert / \lVert\beta_{\mathrm{OLS}}\rVert$ & $\lVert\beta-\beta_{\mathrm{OLS}}\rVert / \lVert\beta_{\mathrm{OLS}}\rVert$ & \makecell[rb]{largest $|\beta|$\\{}(K per sd)} \\
+\midrule
+OLS & 18.058 $\pm$ 0.57 & 81 & 1.000 & 0.000 & 97.1 \\
+Ridge (alpha=0.001) & 18.058 $\pm$ 0.57 & 81 & 0.999 & 0.001 & 97.1 \\
+Ridge 1-SE (alpha=31.6) & 18.245 $\pm$ 0.47 & 81 & 0.334 & 0.842 & 19.7 \\
+Lasso (alpha=0.0001) & 18.058 $\pm$ 0.57 & 81 & 0.982 & 0.024 & 95.5 \\
+Lasso 1-SE (alpha=0.0178) & 18.171 $\pm$ 0.48 & 68 & 0.417 & 0.741 & 32.8 \\
+\bottomrule
+\end{tabular}

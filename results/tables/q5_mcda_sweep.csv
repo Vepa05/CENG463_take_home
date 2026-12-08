@@ -1,0 +1,7 @@
+criterion,base weight,Logistic regression wins for weight in,contiguous,winner changes to
+performance,0.35,"[0.320, 0.620]",True,Decision tree from 0.275; Logistic regression from 0.320; Random forest from 0.625
+interpretability,0.2,"[0.145, 1.000]",True,Decision tree from 0.130; Logistic regression from 0.145
+robustness,0.15,"[0.000, 0.160]",True,Decision tree from 0.165
+implementation complexity,0.15,"[0.000, 0.210]",True,Categorical NB from 0.215
+inference cost,0.1,"[0.000, 0.320]",True,Decision tree from 0.325; Categorical NB from 0.355
+training cost,0.05,"[0.000, 0.120]",True,Categorical NB from 0.125

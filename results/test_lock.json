@@ -1,0 +1,6 @@
+{
+  "frozen_sha256": "4d9bcaacf76697a31488abd4e5061ef89cc017b181cda81cda971e4f0aa82d58",
+  "first_run": "2026-12-05T01:39:19",
+  "reruns": [],
+  "note": "TEST partition unlocked once for Q5e; re-runs only with the identical frozen file"
+}

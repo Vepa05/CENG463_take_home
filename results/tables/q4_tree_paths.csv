@@ -1,0 +1,9 @@
+leaf,rule,n train,% died train,n val,% died val,predicts
+L1,aps <= 53.5 AND scoma <= 31.5 AND prg2m <= 0.53,824,27.66990291262136,307,31.921824104234528,survived
+L2,aps <= 53.5 AND scoma <= 31.5 AND prg2m > 0.53,3018,7.422133863485752,989,7.684529828109201,survived
+L3,aps <= 53.5 AND scoma > 31.5 AND prg6m <= 0.506,435,56.7816091954023,164,53.048780487804876,died
+L4,aps <= 53.5 AND scoma > 31.5 AND prg6m > 0.506,134,19.402985074626866,39,25.641025641025642,survived
+L5,aps > 53.5 AND adlp measured AND prg2m <= 0.725,57,28.07017543859649,26,23.076923076923077,survived
+L6,aps > 53.5 AND adlp measured AND prg2m > 0.725,50,12.0,14,14.285714285714286,survived
+L7,aps > 53.5 AND adlp missing AND prg6m <= 0.1375,293,87.71331058020478,82,86.58536585365853,died
+L8,aps > 53.5 AND adlp missing AND prg6m > 0.1375,652,63.190184049079754,200,61.0,died

@@ -1,0 +1,5 @@
+family,input columns,output columns
+linear,30,60
+knn,30,60
+categorical_nb,30,30
+tree,30,50

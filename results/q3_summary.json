@@ -1,0 +1,1797 @@
+{
+  "sizes": {
+    "train": 12812,
+    "val": 4170,
+    "features": 81
+  },
+  "audit": {
+    "rows (measurements)": "21,263",
+    "features (numeric, computed from the formula)": "81",
+    "missing cells": "0",
+    "negative or non-finite feature values (all features are counts, masses, means, ranges or entropies of element properties, so >= 0)": "0",
+    "rows whose feature vector occurs more than once": "8,521",
+    "distinct formula strings": "15,542",
+    "composition groups (distinct feature vectors)": "15,164",
+    "groups that merge several formula strings": "351",
+    "largest group": "Y1Ba2Cu3O7 (110 rows)",
+    "exact duplicate rows (features and Tc)": "30",
+    "Tc min / median / mean / max (K)": "0.0004 / 20.4 / 34.9 / 185",
+    "Tc sd (K) / skewness": "34.3 / 0.81",
+    "rows with Tc <= 0 K (impossible)": "0",
+    "rows with Tc < 1 K": "587",
+    "largest group: rows, Tc range (K)": "Y1Ba2Cu3O7: 110 rows, 30.3-130.0",
+    "pooled within-composition sd of Tc (K)": "8.58",
+    "features with |skewness| > 1": "30"
+  },
+  "noise_floor_train_K": 8.584978694316824,
+  "split": [
+    {
+      "partition": "TRAIN",
+      "rows": 12812,
+      "share of rows": 0.602549028829422,
+      "composition groups": 9098,
+      "% cuprate (Cu-O)": 50.429285045270056,
+      "Tc mean (K)": 34.92409564002498,
+      "Tc median (K)": 20.4,
+      "Tc sd (K)": 34.270670946876436
+    },
+    {
+      "partition": "VAL",
+      "rows": 4170,
+      "share of rows": 0.19611531768800264,
+      "composition groups": 3033,
+      "% cuprate (Cu-O)": 48.84892086330935,
+      "Tc mean (K)": 34.344423932853715,
+      "Tc median (K)": 19.25,
+      "Tc sd (K)": 34.92879705561256
+    },
+    {
+      "partition": "TEST",
+      "rows": 4281,
+      "share of rows": 0.20133565348257537,
+      "composition groups": 3033,
+      "% cuprate (Cu-O)": 47.51226348983882
+    }
+  ],
+  "corr": {
+    "pairs_gt_0.9": 77,
+    "pairs_gt_0.99": 5,
+    "pairs_gt_0.8": 159,
+    "condition_number_standardised_train": 815.6494158516039
+  },
+  "outliers": {
+    "rows_with_any_feature_robust_z_gt_5": 6853,
+    "features_with_zero_MAD": 0,
+    "top_features": {
+      "range_ThermalConductivity": 6378,
+      "range_fie": 4772,
+      "wtd_gmean_ThermalConductivity": 3198,
+      "gmean_Density": 2526,
+      "gmean_FusionHeat": 2349,
+      "wtd_range_FusionHeat": 1983
+    },
+    "tc_upper_fence_K": 152.5625,
+    "rows_above_fence": 1,
+    "families_above_fence": {
+      "other": 1
+    }
+  },
+  "split_optimism": {
+    "heldout_rows_with_composition_in_training_folds_random_kfold": 0.37308759159881366,
+    "table": [
+      {
+        "model": "OLS",
+        "RMSE, random KFold (K)": 17.8609,
+        "RMSE, GroupKFold (K)": 18.0579,
+        "R2, random": 0.7283,
+        "R2, group": 0.7193,
+        "RMSE understated by (%)": 1.0908
+      },
+      {
+        "model": "Decision tree (unpruned)",
+        "RMSE, random KFold (K)": 13.1309,
+        "RMSE, GroupKFold (K)": 14.5273,
+        "R2, random": 0.8531,
+        "R2, group": 0.8185,
+        "RMSE understated by (%)": 9.6121
+      },
+      {
+        "model": "Random forest",
+        "RMSE, random KFold (K)": 9.9691,
+        "RMSE, GroupKFold (K)": 10.5463,
+        "R2, random": 0.9153,
+        "R2, group": 0.9044,
+        "RMSE understated by (%)": 5.4734
+      }
+    ]
+  },
+  "tuning": [
+    {
+      "model": "Dummy (mean)",
+      "configs": 1,
+      "best": "-",
+      "CV RMSE (K)": 34.238,
+      "CV sd": 1.1055,
+      "CV MAE (K)": 29.492,
+      "CV R2": -0.0069,
+      "train RMSE (K)": 34.2593,
+      "at grid edge": "-",
+      "search time (s)": 0.2145
+    },
+    {
+      "model": "OLS",
+      "configs": 1,
+      "best": "-",
+      "CV RMSE (K)": 18.0579,
+      "CV sd": 0.5664,
+      "CV MAE (K)": 13.735,
+      "CV R2": 0.7193,
+      "train RMSE (K)": 17.7205,
+      "at grid edge": "-",
+      "search time (s)": 0.3109
+    },
+    {
+      "model": "Ridge",
+      "configs": 29,
+      "best": "alpha=0.001",
+      "CV RMSE (K)": 18.0579,
+      "CV sd": 0.5664,
+      "CV MAE (K)": 13.735,
+      "CV R2": 0.7193,
+      "train RMSE (K)": 17.7205,
+      "at grid edge": "alpha (smallest; the OLS limit, CV RMSE +0.0000 K vs OLS)",
+      "search time (s)": 1.6489
+    },
+    {
+      "model": "Lasso",
+      "configs": 21,
+      "best": "alpha=0.0001",
+      "CV RMSE (K)": 18.0578,
+      "CV sd": 0.5665,
+      "CV MAE (K)": 13.7335,
+      "CV R2": 0.7193,
+      "train RMSE (K)": 17.7205,
+      "at grid edge": "alpha (smallest; the OLS limit, CV RMSE -0.0001 K vs OLS)",
+      "search time (s)": 1.7126
+    },
+    {
+      "model": "Decision tree",
+      "configs": 66,
+      "best": "max_depth=16, min_samples_leaf=20",
+      "CV RMSE (K)": 13.6127,
+      "CV sd": 0.8982,
+      "CV MAE (K)": 8.2126,
+      "CV R2": 0.8402,
+      "train RMSE (K)": 10.5718,
+      "at grid edge": "-",
+      "search time (s)": 11.0149
+    },
+    {
+      "model": "Random forest",
+      "configs": 15,
+      "best": "max_features=0.1, min_samples_leaf=1",
+      "CV RMSE (K)": 10.5066,
+      "CV sd": 0.7629,
+      "CV MAE (K)": 6.1924,
+      "CV R2": 0.9051,
+      "train RMSE (K)": 5.5221,
+      "at grid edge": "min_samples_leaf (1 is the smallest possible value)",
+      "search time (s)": 105.3079
+    }
+  ],
+  "lasso_convergence": {
+    "fits": 105,
+    "max_iter": 300000,
+    "fits_reaching_max_iter": 0,
+    "most_iterations_used": 71510
+  },
+  "val": {
+    "rows": [
+      {
+        "model": "Dummy",
+        "MAE": 29.9634,
+        "RMSE": 34.9294,
+        "R2": -0.0003,
+        "mean residual": -0.5797,
+        "max |error|": 101.0759,
+        "train RMSE": 34.2693,
+        "CV RMSE": 34.238,
+        "negative predictions": 0,
+        "inference ms per 1000": 0.6546,
+        "refit s": 0.0186,
+        "MAE lo": 28.8651,
+        "MAE hi": 31.1077,
+        "RMSE lo": 33.4488,
+        "RMSE hi": 36.5646,
+        "R2 lo": -0.0062,
+        "R2 hi": -0.0
+      },
+      {
+        "model": "OLS",
+        "MAE": 13.2137,
+        "RMSE": 17.3756,
+        "R2": 0.7525,
+        "mean residual": -0.0927,
+        "max |error|": 114.6219,
+        "train RMSE": 17.7521,
+        "CV RMSE": 18.0579,
+        "negative predictions": 407,
+        "inference ms per 1000": 0.6836,
+        "refit s": 0.0467,
+        "MAE lo": 12.7487,
+        "MAE hi": 13.7062,
+        "RMSE lo": 16.7827,
+        "RMSE hi": 17.9692,
+        "R2 lo": 0.7277,
+        "R2 hi": 0.7742
+      },
+      {
+        "model": "Ridge",
+        "MAE": 13.2136,
+        "RMSE": 17.3756,
+        "R2": 0.7525,
+        "mean residual": -0.0928,
+        "max |error|": 114.622,
+        "train RMSE": 17.7521,
+        "CV RMSE": 18.0579,
+        "negative predictions": 407,
+        "inference ms per 1000": 0.6868,
+        "refit s": 0.0276,
+        "MAE lo": 12.7486,
+        "MAE hi": 13.7062,
+        "RMSE lo": 16.7827,
+        "RMSE hi": 17.9692,
+        "R2 lo": 0.7277,
+        "R2 hi": 0.7742
+      },
+      {
+        "model": "Lasso",
+        "MAE": 13.211,
+        "RMSE": 17.3739,
+        "R2": 0.7525,
+        "mean residual": -0.0957,
+        "max |error|": 114.5818,
+        "train RMSE": 17.7521,
+        "CV RMSE": 18.0578,
+        "negative predictions": 406,
+        "inference ms per 1000": 0.6702,
+        "refit s": 0.215,
+        "MAE lo": 12.7463,
+        "MAE hi": 13.7033,
+        "RMSE lo": 16.7815,
+        "RMSE hi": 17.9669,
+        "R2 lo": 0.7277,
+        "R2 hi": 0.7742
+      },
+      {
+        "model": "DT",
+        "MAE": 7.737,
+        "RMSE": 12.9938,
+        "R2": 0.8616,
+        "mean residual": 0.4816,
+        "max |error|": 126.5071,
+        "train RMSE": 10.1664,
+        "CV RMSE": 13.6127,
+        "negative predictions": 0,
+        "inference ms per 1000": 0.8152,
+        "refit s": 0.4159,
+        "MAE lo": 7.2881,
+        "MAE hi": 8.275,
+        "RMSE lo": 12.1421,
+        "RMSE hi": 13.9384,
+        "R2 lo": 0.8426,
+        "R2 hi": 0.8795
+      },
+      {
+        "model": "RF",
+        "MAE": 5.8003,
+        "RMSE": 9.9843,
+        "R2": 0.9183,
+        "mean residual": 0.395,
+        "max |error|": 91.9839,
+        "train RMSE": 5.467,
+        "CV RMSE": 10.5066,
+        "negative predictions": 0,
+        "inference ms per 1000": 28.717,
+        "refit s": 9.3333,
+        "MAE lo": 5.4825,
+        "MAE hi": 6.1617,
+        "RMSE lo": 9.4133,
+        "RMSE hi": 10.6026,
+        "R2 lo": 0.9079,
+        "R2 hi": 0.9276
+      },
+      {
+        "model": "Ridge-log",
+        "MAE": 11.9027,
+        "RMSE": 17.3266,
+        "R2": 0.7539,
+        "mean residual": 4.2338,
+        "max |error|": 120.3112,
+        "train RMSE": 18.1528,
+        "CV RMSE": 18.3636,
+        "negative predictions": 13,
+        "inference ms per 1000": 0.8054,
+        "refit s": 0.0229,
+        "MAE lo": 11.3374,
+        "MAE hi": 12.4845,
+        "RMSE lo": 16.6621,
+        "RMSE hi": 17.9918,
+        "R2 lo": 0.7326,
+        "R2 hi": 0.774
+      }
+    ],
+    "selected": "RF",
+    "paired": [
+      {
+        "comparison": "Dummy (mean) - Random forest",
+        "RMSE difference (K) [95% CI]": "24.95 [23.59, 26.46]"
+      },
+      {
+        "comparison": "OLS - Random forest",
+        "RMSE difference (K) [95% CI]": "7.39 [6.78, 7.97]"
+      },
+      {
+        "comparison": "Ridge - Random forest",
+        "RMSE difference (K) [95% CI]": "7.39 [6.78, 7.97]"
+      },
+      {
+        "comparison": "Lasso - Random forest",
+        "RMSE difference (K) [95% CI]": "7.39 [6.78, 7.97]"
+      },
+      {
+        "comparison": "Decision tree - Random forest",
+        "RMSE difference (K) [95% CI]": "3.01 [2.46, 3.59]"
+      }
+    ],
+    "pooled_within_sd_val": 7.696472455384439,
+    "oracle_rmse_val_composition_means": 4.018869686937224,
+    "ridge_log_alpha": 0.31622776601683794
+  },
+  "complexity": {
+    "depth": [
+      {
+        "depth": 1,
+        "train RMSE": 23.591,
+        "CV RMSE": 23.614,
+        "CV sd": 0.508,
+        "VAL RMSE": 23.28
+      },
+      {
+        "depth": 2,
+        "train RMSE": 19.843,
+        "CV RMSE": 20.034,
+        "CV sd": 0.654,
+        "VAL RMSE": 20.247
+      },
+      {
+        "depth": 3,
+        "train RMSE": 18.799,
+        "CV RMSE": 18.99,
+        "CV sd": 0.462,
+        "VAL RMSE": 19.055
+      },
+      {
+        "depth": 4,
+        "train RMSE": 17.377,
+        "CV RMSE": 18.017,
+        "CV sd": 0.453,
+        "VAL RMSE": 17.963
+      },
+      {
+        "depth": 5,
+        "train RMSE": 15.954,
+        "CV RMSE": 16.944,
+        "CV sd": 0.914,
+        "VAL RMSE": 16.713
+      },
+      {
+        "depth": 6,
+        "train RMSE": 14.453,
+        "CV RMSE": 15.783,
+        "CV sd": 0.877,
+        "VAL RMSE": 15.827
+      },
+      {
+        "depth": 7,
+        "train RMSE": 13.206,
+        "CV RMSE": 15.457,
+        "CV sd": 0.856,
+        "VAL RMSE": 15.26
+      },
+      {
+        "depth": 8,
+        "train RMSE": 12.025,
+        "CV RMSE": 14.978,
+        "CV sd": 0.795,
+        "VAL RMSE": 14.713
+      },
+      {
+        "depth": 9,
+        "train RMSE": 10.904,
+        "CV RMSE": 14.613,
+        "CV sd": 0.763,
+        "VAL RMSE": 14.077
+      },
+      {
+        "depth": 10,
+        "train RMSE": 9.796,
+        "CV RMSE": 14.183,
+        "CV sd": 0.693,
+        "VAL RMSE": 13.459
+      },
+      {
+        "depth": 11,
+        "train RMSE": 8.808,
+        "CV RMSE": 14.157,
+        "CV sd": 0.535,
+        "VAL RMSE": 13.594
+      },
+      {
+        "depth": 12,
+        "train RMSE": 7.908,
+        "CV RMSE": 14.259,
+        "CV sd": 0.84,
+        "VAL RMSE": 13.272
+      },
+      {
+        "depth": 13,
+        "train RMSE": 7.152,
+        "CV RMSE": 14.343,
+        "CV sd": 0.689,
+        "VAL RMSE": 13.184
+      },
+      {
+        "depth": 14,
+        "train RMSE": 6.525,
+        "CV RMSE": 14.225,
+        "CV sd": 0.668,
+        "VAL RMSE": 13.291
+      },
+      {
+        "depth": 15,
+        "train RMSE": 6.005,
+        "CV RMSE": 14.329,
+        "CV sd": 0.674,
+        "VAL RMSE": 13.088
+      },
+      {
+        "depth": 16,
+        "train RMSE": 5.59,
+        "CV RMSE": 14.171,
+        "CV sd": 0.665,
+        "VAL RMSE": 13.06
+      },
+      {
+        "depth": 17,
+        "train RMSE": 5.287,
+        "CV RMSE": 14.384,
+        "CV sd": 0.558,
+        "VAL RMSE": 13.02
+      },
+      {
+        "depth": 18,
+        "train RMSE": 5.063,
+        "CV RMSE": 14.309,
+        "CV sd": 0.616,
+        "VAL RMSE": 13.289
+      },
+      {
+        "depth": 19,
+        "train RMSE": 4.898,
+        "CV RMSE": 14.49,
+        "CV sd": 0.635,
+        "VAL RMSE": 13.341
+      },
+      {
+        "depth": 20,
+        "train RMSE": 4.79,
+        "CV RMSE": 14.517,
+        "CV sd": 0.636,
+        "VAL RMSE": 13.305
+      },
+      {
+        "depth": 21,
+        "train RMSE": 4.721,
+        "CV RMSE": 14.205,
+        "CV sd": 0.526,
+        "VAL RMSE": 13.663
+      },
+      {
+        "depth": 22,
+        "train RMSE": 4.682,
+        "CV RMSE": 14.487,
+        "CV sd": 0.618,
+        "VAL RMSE": 13.273
+      },
+      {
+        "depth": 23,
+        "train RMSE": 4.658,
+        "CV RMSE": 14.337,
+        "CV sd": 0.552,
+        "VAL RMSE": 13.752
+      },
+      {
+        "depth": 24,
+        "train RMSE": 4.641,
+        "CV RMSE": 14.375,
+        "CV sd": 0.533,
+        "VAL RMSE": 13.439
+      },
+      {
+        "depth": 25,
+        "train RMSE": 4.627,
+        "CV RMSE": 14.426,
+        "CV sd": 0.673,
+        "VAL RMSE": 12.932
+      },
+      {
+        "depth": 26,
+        "train RMSE": 4.619,
+        "CV RMSE": 14.552,
+        "CV sd": 0.516,
+        "VAL RMSE": 13.521
+      },
+      {
+        "depth": 27,
+        "train RMSE": 4.616,
+        "CV RMSE": 14.595,
+        "CV sd": 0.401,
+        "VAL RMSE": 13.298
+      },
+      {
+        "depth": 28,
+        "train RMSE": 4.614,
+        "CV RMSE": 14.605,
+        "CV sd": 0.579,
+        "VAL RMSE": 13.363
+      },
+      {
+        "depth": 29,
+        "train RMSE": 4.613,
+        "CV RMSE": 14.477,
+        "CV sd": 0.557,
+        "VAL RMSE": 13.439
+      },
+      {
+        "depth": 30,
+        "train RMSE": 4.612,
+        "CV RMSE": 14.514,
+        "CV sd": 0.629,
+        "VAL RMSE": 13.175
+      }
+    ],
+    "fully_grown_depth": 34,
+    "best_cv_depth": 11,
+    "bias_variance": [
+      {
+        "model": "tree, depth 1",
+        "MSE (K^2)": 542.51,
+        "bias^2 + noise (K^2)": 542.05,
+        "variance (K^2)": 0.46,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 2",
+        "MSE (K^2)": 410.44,
+        "bias^2 + noise (K^2)": 402.35,
+        "variance (K^2)": 8.09,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 3",
+        "MSE (K^2)": 364.74,
+        "bias^2 + noise (K^2)": 338.42,
+        "variance (K^2)": 26.32,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 4",
+        "MSE (K^2)": 326.05,
+        "bias^2 + noise (K^2)": 286.71,
+        "variance (K^2)": 39.34,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 5",
+        "MSE (K^2)": 287.29,
+        "bias^2 + noise (K^2)": 231.36,
+        "variance (K^2)": 55.93,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 6",
+        "MSE (K^2)": 256.28,
+        "bias^2 + noise (K^2)": 194.97,
+        "variance (K^2)": 61.3,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 8",
+        "MSE (K^2)": 222.51,
+        "bias^2 + noise (K^2)": 148.8,
+        "variance (K^2)": 73.72,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 10",
+        "MSE (K^2)": 211.06,
+        "bias^2 + noise (K^2)": 123.51,
+        "variance (K^2)": 87.55,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 12",
+        "MSE (K^2)": 211.29,
+        "bias^2 + noise (K^2)": 112.49,
+        "variance (K^2)": 98.8,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 15",
+        "MSE (K^2)": 215.53,
+        "bias^2 + noise (K^2)": 105.7,
+        "variance (K^2)": 109.83,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 20",
+        "MSE (K^2)": 219.09,
+        "bias^2 + noise (K^2)": 102.85,
+        "variance (K^2)": 116.24,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 25",
+        "MSE (K^2)": 220.67,
+        "bias^2 + noise (K^2)": 104.02,
+        "variance (K^2)": 116.65,
+        "training sets": 30
+      },
+      {
+        "model": "tree, depth 30",
+        "MSE (K^2)": 217.94,
+        "bias^2 + noise (K^2)": 102.62,
+        "variance (K^2)": 115.32,
+        "training sets": 30
+      },
+      {
+        "model": "random forest (tuned)",
+        "MSE (K^2)": 111.37,
+        "bias^2 + noise (K^2)": 102.17,
+        "variance (K^2)": 9.2,
+        "training sets": 20
+      }
+    ],
+    "polynomial": [
+      {
+        "top-k features": 10,
+        "degree": 1,
+        "terms": 10,
+        "train RMSE": 21.894,
+        "CV RMSE": 21.958,
+        "CV sd": 0.574,
+        "worst fold CV RMSE": 22.817
+      },
+      {
+        "top-k features": 10,
+        "degree": 2,
+        "terms": 65,
+        "train RMSE": 19.467,
+        "CV RMSE": 19.8,
+        "CV sd": 0.359,
+        "worst fold CV RMSE": 20.399
+      },
+      {
+        "top-k features": 10,
+        "degree": 3,
+        "terms": 285,
+        "train RMSE": 16.504,
+        "CV RMSE": 17.581,
+        "CV sd": 0.5,
+        "worst fold CV RMSE": 18.478
+      },
+      {
+        "top-k features": 10,
+        "degree": 4,
+        "terms": 1000,
+        "train RMSE": 14.189,
+        "CV RMSE": 23.163,
+        "CV sd": 4.303,
+        "worst fold CV RMSE": 28.966
+      },
+      {
+        "top-k features": 20,
+        "degree": 1,
+        "terms": 20,
+        "train RMSE": 20.965,
+        "CV RMSE": 21.091,
+        "CV sd": 0.452,
+        "worst fold CV RMSE": 21.867
+      },
+      {
+        "top-k features": 20,
+        "degree": 2,
+        "terms": 230,
+        "train RMSE": 16.27,
+        "CV RMSE": 16.966,
+        "CV sd": 0.358,
+        "worst fold CV RMSE": 17.374
+      },
+      {
+        "top-k features": 20,
+        "degree": 3,
+        "terms": 1770,
+        "train RMSE": 11.639,
+        "CV RMSE": 25.59,
+        "CV sd": 6.12,
+        "worst fold CV RMSE": 36.571
+      }
+    ],
+    "n_features": [
+      {
+        "features": 1,
+        "train RMSE": 23.762,
+        "CV RMSE": 23.788,
+        "CV sd": 0.448
+      },
+      {
+        "features": 2,
+        "train RMSE": 23.732,
+        "CV RMSE": 23.761,
+        "CV sd": 0.462
+      },
+      {
+        "features": 3,
+        "train RMSE": 22.934,
+        "CV RMSE": 22.998,
+        "CV sd": 0.483
+      },
+      {
+        "features": 4,
+        "train RMSE": 22.512,
+        "CV RMSE": 22.562,
+        "CV sd": 0.616
+      },
+      {
+        "features": 5,
+        "train RMSE": 22.358,
+        "CV RMSE": 22.412,
+        "CV sd": 0.594
+      },
+      {
+        "features": 6,
+        "train RMSE": 22.295,
+        "CV RMSE": 22.354,
+        "CV sd": 0.573
+      },
+      {
+        "features": 8,
+        "train RMSE": 22.036,
+        "CV RMSE": 22.038,
+        "CV sd": 0.591
+      },
+      {
+        "features": 10,
+        "train RMSE": 21.894,
+        "CV RMSE": 21.958,
+        "CV sd": 0.574
+      },
+      {
+        "features": 12,
+        "train RMSE": 21.783,
+        "CV RMSE": 21.847,
+        "CV sd": 0.51
+      },
+      {
+        "features": 15,
+        "train RMSE": 21.531,
+        "CV RMSE": 21.631,
+        "CV sd": 0.572
+      },
+      {
+        "features": 20,
+        "train RMSE": 20.965,
+        "CV RMSE": 21.091,
+        "CV sd": 0.452
+      },
+      {
+        "features": 25,
+        "train RMSE": 20.412,
+        "CV RMSE": 20.59,
+        "CV sd": 0.351
+      },
+      {
+        "features": 30,
+        "train RMSE": 20.031,
+        "CV RMSE": 20.235,
+        "CV sd": 0.475
+      },
+      {
+        "features": 40,
+        "train RMSE": 19.24,
+        "CV RMSE": 19.569,
+        "CV sd": 0.745
+      },
+      {
+        "features": 50,
+        "train RMSE": 18.646,
+        "CV RMSE": 18.855,
+        "CV sd": 0.42
+      },
+      {
+        "features": 60,
+        "train RMSE": 18.272,
+        "CV RMSE": 18.67,
+        "CV sd": 0.697
+      },
+      {
+        "features": 70,
+        "train RMSE": 17.93,
+        "CV RMSE": 18.314,
+        "CV sd": 0.677
+      },
+      {
+        "features": 81,
+        "train RMSE": 17.72,
+        "CV RMSE": 18.058,
+        "CV sd": 0.566
+      }
+    ],
+    "learning_curves": [
+      {
+        "model": "OLS",
+        "train size": 500,
+        "train RMSE": 15.97,
+        "CV RMSE": 20.508,
+        "CV sd": 1.141
+      },
+      {
+        "model": "OLS",
+        "train size": 1001,
+        "train RMSE": 16.579,
+        "CV RMSE": 18.683,
+        "CV sd": 0.551
+      },
+      {
+        "model": "OLS",
+        "train size": 2003,
+        "train RMSE": 17.112,
+        "CV RMSE": 18.425,
+        "CV sd": 0.596
+      },
+      {
+        "model": "OLS",
+        "train size": 3505,
+        "train RMSE": 17.381,
+        "CV RMSE": 18.238,
+        "CV sd": 0.629
+      },
+      {
+        "model": "OLS",
+        "train size": 5008,
+        "train RMSE": 17.454,
+        "CV RMSE": 18.152,
+        "CV sd": 0.615
+      },
+      {
+        "model": "OLS",
+        "train size": 7512,
+        "train RMSE": 17.672,
+        "CV RMSE": 18.081,
+        "CV sd": 0.602
+      },
+      {
+        "model": "OLS",
+        "train size": 10017,
+        "train RMSE": 17.725,
+        "CV RMSE": 18.062,
+        "CV sd": 0.563
+      },
+      {
+        "model": "DT",
+        "train size": 500,
+        "train RMSE": 14.87,
+        "CV RMSE": 19.833,
+        "CV sd": 0.681
+      },
+      {
+        "model": "DT",
+        "train size": 1001,
+        "train RMSE": 13.489,
+        "CV RMSE": 18.231,
+        "CV sd": 0.744
+      },
+      {
+        "model": "DT",
+        "train size": 2003,
+        "train RMSE": 12.472,
+        "CV RMSE": 16.835,
+        "CV sd": 0.424
+      },
+      {
+        "model": "DT",
+        "train size": 3505,
+        "train RMSE": 11.813,
+        "CV RMSE": 15.704,
+        "CV sd": 0.364
+      },
+      {
+        "model": "DT",
+        "train size": 5008,
+        "train RMSE": 11.45,
+        "CV RMSE": 14.838,
+        "CV sd": 0.387
+      },
+      {
+        "model": "DT",
+        "train size": 7512,
+        "train RMSE": 10.92,
+        "CV RMSE": 14.385,
+        "CV sd": 0.68
+      },
+      {
+        "model": "DT",
+        "train size": 10017,
+        "train RMSE": 10.554,
+        "CV RMSE": 13.682,
+        "CV sd": 0.803
+      },
+      {
+        "model": "RF",
+        "train size": 500,
+        "train RMSE": 5.981,
+        "CV RMSE": 15.673,
+        "CV sd": 0.612
+      },
+      {
+        "model": "RF",
+        "train size": 1001,
+        "train RMSE": 5.704,
+        "CV RMSE": 14.072,
+        "CV sd": 0.624
+      },
+      {
+        "model": "RF",
+        "train size": 2003,
+        "train RMSE": 5.599,
+        "CV RMSE": 12.928,
+        "CV sd": 0.756
+      },
+      {
+        "model": "RF",
+        "train size": 3505,
+        "train RMSE": 5.628,
+        "CV RMSE": 12.046,
+        "CV sd": 0.754
+      },
+      {
+        "model": "RF",
+        "train size": 5008,
+        "train RMSE": 5.519,
+        "CV RMSE": 11.514,
+        "CV sd": 0.681
+      },
+      {
+        "model": "RF",
+        "train size": 7512,
+        "train RMSE": 5.518,
+        "CV RMSE": 10.979,
+        "CV sd": 0.703
+      },
+      {
+        "model": "RF",
+        "train size": 10017,
+        "train RMSE": 5.516,
+        "CV RMSE": 10.53,
+        "CV sd": 0.765
+      }
+    ]
+  },
+  "regularization": {
+    "ridge_alpha": 0.001,
+    "ridge_alpha_1se": 31.622776601683793,
+    "lasso_alpha": 0.0001,
+    "lasso_alpha_1se": 0.01778279410038923,
+    "lasso_nonzero_at_best": 81,
+    "stability_B": 200,
+    "pairs": [
+      {
+        "pair": "entropy_fie / entropy_atomic_radius",
+        "r": 0.9978126521521677,
+        "method": "OLS",
+        "coef A mean (sd)": "-31.85 (16.90)",
+        "coef B mean (sd)": "23.84 (15.06)",
+        "A + B mean (sd)": "-8.00 (8.97)",
+        "corr(A, B) over bootstraps": -0.8485502295245461
+      },
+      {
+        "pair": "entropy_fie / entropy_atomic_radius",
+        "r": 0.9978126521521677,
+        "method": "Ridge (alpha=0.001)",
+        "coef A mean (sd)": "-31.81 (16.89)",
+        "coef B mean (sd)": "23.81 (15.05)",
+        "A + B mean (sd)": "-8.00 (8.97)",
+        "corr(A, B) over bootstraps": -0.8484318391689495
+      },
+      {
+        "pair": "entropy_fie / entropy_atomic_radius",
+        "r": 0.9978126521521677,
+        "method": "Ridge 1-SE (alpha=31.6)",
+        "coef A mean (sd)": "2.59 (1.22)",
+        "coef B mean (sd)": "-0.68 (1.58)",
+        "A + B mean (sd)": "1.91 (2.01)",
+        "corr(A, B) over bootstraps": 0.01838515759573205
+      },
+      {
+        "pair": "entropy_fie / entropy_atomic_radius",
+        "r": 0.9978126521521677,
+        "method": "Lasso (alpha=0.0001)",
+        "coef A mean (sd)": "-30.88 (16.60)",
+        "coef B mean (sd)": "22.97 (14.82)",
+        "A + B mean (sd)": "-7.92 (8.94)",
+        "corr(A, B) over bootstraps": -0.844081076341435,
+        "% both kept": 100.0,
+        "% only A": 0.0,
+        "% only B": 0.0,
+        "% neither": 0.0
+      },
+      {
+        "pair": "entropy_fie / entropy_atomic_radius",
+        "r": 0.9978126521521677,
+        "method": "Lasso 1-SE (alpha=0.0178)",
+        "coef A mean (sd)": "0.00 (0.01)",
+        "coef B mean (sd)": "-0.01 (0.11)",
+        "A + B mean (sd)": "-0.01 (0.11)",
+        "corr(A, B) over bootstraps": 0.005025125628140724,
+        "% both kept": 0.0,
+        "% only A": 0.5,
+        "% only B": 0.5,
+        "% neither": 99.0
+      },
+      {
+        "pair": "wtd_mean_Valence / wtd_gmean_Valence",
+        "r": 0.9949073191311723,
+        "method": "OLS",
+        "coef A mean (sd)": "45.07 (11.89)",
+        "coef B mean (sd)": "-48.21 (10.86)",
+        "A + B mean (sd)": "-3.14 (1.84)",
+        "corr(A, B) over bootstraps": -0.9910691641089763
+      },
+      {
+        "pair": "wtd_mean_Valence / wtd_gmean_Valence",
+        "r": 0.9949073191311723,
+        "method": "Ridge (alpha=0.001)",
+        "coef A mean (sd)": "45.01 (11.88)",
+        "coef B mean (sd)": "-48.16 (10.85)",
+        "A + B mean (sd)": "-3.14 (1.84)",
+        "corr(A, B) over bootstraps": -0.9910508411442496
+      },
+      {
+        "pair": "wtd_mean_Valence / wtd_gmean_Valence",
+        "r": 0.9949073191311723,
+        "method": "Ridge 1-SE (alpha=31.6)",
+        "coef A mean (sd)": "-1.38 (0.96)",
+        "coef B mean (sd)": "-2.79 (0.97)",
+        "A + B mean (sd)": "-4.16 (1.11)",
+        "corr(A, B) over bootstraps": -0.33389512435545965
+      },
+      {
+        "pair": "wtd_mean_Valence / wtd_gmean_Valence",
+        "r": 0.9949073191311723,
+        "method": "Lasso (alpha=0.0001)",
+        "coef A mean (sd)": "43.33 (11.88)",
+        "coef B mean (sd)": "-46.58 (10.85)",
+        "A + B mean (sd)": "-3.25 (1.83)",
+        "corr(A, B) over bootstraps": -0.9910871294166591,
+        "% both kept": 100.0,
+        "% only A": 0.0,
+        "% only B": 0.0,
+        "% neither": 0.0
+      },
+      {
+        "pair": "wtd_mean_Valence / wtd_gmean_Valence",
+        "r": 0.9949073191311723,
+        "method": "Lasso 1-SE (alpha=0.0178)",
+        "coef A mean (sd)": "-1.51 (1.87)",
+        "coef B mean (sd)": "-1.97 (1.82)",
+        "A + B mean (sd)": "-3.48 (1.36)",
+        "corr(A, B) over bootstraps": -0.7267062902390962,
+        "% both kept": 16.0,
+        "% only A": 34.5,
+        "% only B": 48.5,
+        "% neither": 1.0
+      },
+      {
+        "pair": "entropy_fie / entropy_Valence",
+        "r": 0.9927865697337234,
+        "method": "OLS",
+        "coef A mean (sd)": "-31.85 (16.90)",
+        "coef B mean (sd)": "23.51 (8.04)",
+        "A + B mean (sd)": "-8.34 (15.01)",
+        "corr(A, B) over bootstraps": -0.4599584093918718
+      },
+      {
+        "pair": "entropy_fie / entropy_Valence",
+        "r": 0.9927865697337234,
+        "method": "Ridge (alpha=0.001)",
+        "coef A mean (sd)": "-31.81 (16.89)",
+        "coef B mean (sd)": "23.50 (8.03)",
+        "A + B mean (sd)": "-8.31 (15.00)",
+        "corr(A, B) over bootstraps": -0.45969733066718427
+      },
+      {
+        "pair": "entropy_fie / entropy_Valence",
+        "r": 0.9927865697337234,
+        "method": "Ridge 1-SE (alpha=31.6)",
+        "coef A mean (sd)": "2.59 (1.22)",
+        "coef B mean (sd)": "8.16 (1.68)",
+        "A + B mean (sd)": "10.75 (2.28)",
+        "corr(A, B) over bootstraps": 0.21628137130676475
+      },
+      {
+        "pair": "entropy_fie / entropy_Valence",
+        "r": 0.9927865697337234,
+        "method": "Lasso (alpha=0.0001)",
+        "coef A mean (sd)": "-30.88 (16.60)",
+        "coef B mean (sd)": "23.41 (7.99)",
+        "A + B mean (sd)": "-7.47 (14.80)",
+        "corr(A, B) over bootstraps": -0.4530947965723221,
+        "% both kept": 100.0,
+        "% only A": 0.0,
+        "% only B": 0.0,
+        "% neither": 0.0
+      },
+      {
+        "pair": "entropy_fie / entropy_Valence",
+        "r": 0.9927865697337234,
+        "method": "Lasso 1-SE (alpha=0.0178)",
+        "coef A mean (sd)": "0.00 (0.01)",
+        "coef B mean (sd)": "11.41 (3.56)",
+        "A + B mean (sd)": "11.41 (3.56)",
+        "corr(A, B) over bootstraps": -0.09098982288817617,
+        "% both kept": 0.5,
+        "% only A": 0.0,
+        "% only B": 99.5,
+        "% neither": 0.0
+      },
+      {
+        "pair": "wtd_mean_fie / wtd_gmean_fie",
+        "r": 0.9922895865185696,
+        "method": "OLS",
+        "coef A mean (sd)": "0.16 (17.49)",
+        "coef B mean (sd)": "2.06 (14.44)",
+        "A + B mean (sd)": "2.22 (3.34)",
+        "corr(A, B) over bootstraps": -0.9962620445256566
+      },
+      {
+        "pair": "wtd_mean_fie / wtd_gmean_fie",
+        "r": 0.9922895865185696,
+        "method": "Ridge (alpha=0.001)",
+        "coef A mean (sd)": "0.20 (17.46)",
+        "coef B mean (sd)": "2.02 (14.42)",
+        "A + B mean (sd)": "2.22 (3.34)",
+        "corr(A, B) over bootstraps": -0.9962501797197616
+      },
+      {
+        "pair": "wtd_mean_fie / wtd_gmean_fie",
+        "r": 0.9922895865185696,
+        "method": "Ridge 1-SE (alpha=31.6)",
+        "coef A mean (sd)": "1.80 (0.82)",
+        "coef B mean (sd)": "-0.74 (0.82)",
+        "A + B mean (sd)": "1.05 (1.12)",
+        "corr(A, B) over bootstraps": -0.06204830454521329
+      },
+      {
+        "pair": "wtd_mean_fie / wtd_gmean_fie",
+        "r": 0.9922895865185696,
+        "method": "Lasso (alpha=0.0001)",
+        "coef A mean (sd)": "0.60 (15.82)",
+        "coef B mean (sd)": "1.70 (13.06)",
+        "A + B mean (sd)": "2.30 (3.08)",
+        "corr(A, B) over bootstraps": -0.9954422851302823,
+        "% both kept": 93.0,
+        "% only A": 4.5,
+        "% only B": 2.5,
+        "% neither": 0.0
+      },
+      {
+        "pair": "wtd_mean_fie / wtd_gmean_fie",
+        "r": 0.9922895865185696,
+        "method": "Lasso 1-SE (alpha=0.0178)",
+        "coef A mean (sd)": "0.64 (0.94)",
+        "coef B mean (sd)": "0.62 (0.90)",
+        "A + B mean (sd)": "1.25 (1.03)",
+        "corr(A, B) over bootstraps": -0.36953297699473836,
+        "% both kept": 9.0,
+        "% only A": 34.0,
+        "% only B": 41.5,
+        "% neither": 15.5
+      }
+    ],
+    "summary": [
+      {
+        "method": "OLS",
+        "median coefficient sd": 2.8647789958010597,
+        "max coefficient sd": 17.487923656358124,
+        "mean |coef|": 14.792720587258346,
+        "features changing sign in >10% of bootstraps": 18,
+        "non-zero coefficients (mean)": 81.0
+      },
+      {
+        "method": "Ridge (alpha=0.001)",
+        "median coefficient sd": 2.8645905925856248,
+        "max coefficient sd": 17.459196536220478,
+        "mean |coef|": 14.785969902678984,
+        "features changing sign in >10% of bootstraps": 18,
+        "non-zero coefficients (mean)": 81.0
+      },
+      {
+        "method": "Ridge 1-SE (alpha=31.6)",
+        "median coefficient sd": 1.2784697157538587,
+        "max coefficient sd": 2.0059950661468404,
+        "mean |coef|": 5.793374062397441,
+        "features changing sign in >10% of bootstraps": 15,
+        "non-zero coefficients (mean)": 81.0
+      },
+      {
+        "method": "Lasso (alpha=0.0001)",
+        "median coefficient sd": 2.8477884351294462,
+        "max coefficient sd": 16.598172544691884,
+        "mean |coef|": 14.549553811240957,
+        "features changing sign in >10% of bootstraps": 18,
+        "non-zero coefficients (mean)": 80.8
+      },
+      {
+        "method": "Lasso 1-SE (alpha=0.0178)",
+        "median coefficient sd": 1.4340256039009283,
+        "max coefficient sd": 10.682734158088001,
+        "mean |coef|": 6.244075993370944,
+        "features changing sign in >10% of bootstraps": 2,
+        "non-zero coefficients (mean)": 67.51
+      }
+    ],
+    "variants": [
+      {
+        "model": "OLS",
+        "CV RMSE (K)": 18.05788004237757,
+        "CV sd": 0.5664082034526066,
+        "non-zero coefficients": 81,
+        "||coef|| / ||coef OLS||": 0.999999999999999,
+        "||coef - coef OLS|| / ||coef OLS||": 2.445191439373587e-15,
+        "largest |coef| (K per sd)": 97.13545756930094
+      },
+      {
+        "model": "Ridge (alpha=0.001)",
+        "CV RMSE (K)": 18.057880335095717,
+        "CV sd": 0.5663865514446121,
+        "non-zero coefficients": 81,
+        "||coef|| / ||coef OLS||": 0.9993467144846777,
+        "||coef - coef OLS|| / ||coef OLS||": 0.0008420779456054272,
+        "largest |coef| (K per sd)": 97.05611093346967
+      },
+      {
+        "model": "Ridge 1-SE (alpha=31.6)",
+        "CV RMSE (K)": 18.244723686140752,
+        "CV sd": 0.47347966342781145,
+        "non-zero coefficients": 81,
+        "||coef|| / ||coef OLS||": 0.33423999033686913,
+        "||coef - coef OLS|| / ||coef OLS||": 0.841991001001531,
+        "largest |coef| (K per sd)": 19.675056596000918
+      },
+      {
+        "model": "Lasso (alpha=0.0001)",
+        "CV RMSE (K)": 18.057766700938807,
+        "CV sd": 0.5664713470047068,
+        "non-zero coefficients": 81,
+        "||coef|| / ||coef OLS||": 0.9822898891656837,
+        "||coef - coef OLS|| / ||coef OLS||": 0.024169452300274768,
+        "largest |coef| (K per sd)": 95.45818136154912
+      },
+      {
+        "model": "Lasso 1-SE (alpha=0.0178)",
+        "CV RMSE (K)": 18.171029557558068,
+        "CV sd": 0.48307609679755714,
+        "non-zero coefficients": 68,
+        "||coef|| / ||coef OLS||": 0.4165934653998097,
+        "||coef - coef OLS|| / ||coef OLS||": 0.7412017760247431,
+        "largest |coef| (K per sd)": 32.83005266601213
+      }
+    ],
+    "ols_coef_norm": 196.5046313225062
+  },
+  "residuals": {
+    "top": [
+      {
+        "material": "Cu1Cr1O2",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 132.0,
+        "Random forest (K)": 40.02,
+        "residual (K)": 91.98,
+        "Ridge (K)": 17.38,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "132.0-132.0",
+        "nearest TRAIN composition": "Cu1Cr0.95Fe0.05O2",
+        "its mean Tc (K)": 117.5,
+        "distance (sd units)": 3.74
+      },
+      {
+        "material": "Y1Ba1.5Sr0.5Cu3O",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 11.0,
+        "Random forest (K)": 77.16,
+        "residual (K)": -66.16,
+        "Ridge (K)": 81.56,
+        "VAL rows of this composition": 5,
+        "their Tc range (K)": "11.0-90.0",
+        "nearest TRAIN composition": "Y1Ba0.5Sr1.5Cu3O",
+        "its mean Tc (K)": 77.67,
+        "distance (sd units)": 0.66
+      },
+      {
+        "material": "Bi2Ba1.8Pb0.2Cu1O6",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 95.0,
+        "Random forest (K)": 33.36,
+        "residual (K)": 61.64,
+        "Ridge (K)": 35.93,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "95.0-95.0",
+        "nearest TRAIN composition": "Bi2Sr1.9Pb0.1Cu1O6",
+        "its mean Tc (K)": 8.0,
+        "distance (sd units)": 1.39
+      },
+      {
+        "material": "Sm0.4Ba0.6Cu1O",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 18.0,
+        "Random forest (K)": 78.75,
+        "residual (K)": -60.75,
+        "Ridge (K)": 69.18,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "18.0-18.0",
+        "nearest TRAIN composition": "Tm0.2Ba0.8Cu1O",
+        "its mean Tc (K)": 80.5,
+        "distance (sd units)": 1.14
+      },
+      {
+        "material": "O2",
+        "family": "elemental",
+        "Tc (K)": 0.65,
+        "Random forest (K)": 60.16,
+        "residual (K)": -59.51,
+        "Ridge (K)": 18.29,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "0.7-0.7",
+        "nearest TRAIN composition": "P1",
+        "its mean Tc (K)": 6.73,
+        "distance (sd units)": 10.36
+      },
+      {
+        "material": "Y1Ba2Cu3O6.19",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 93.2,
+        "Random forest (K)": 33.71,
+        "residual (K)": 59.49,
+        "Ridge (K)": 70.61,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "93.2-93.2",
+        "nearest TRAIN composition": "Y1Ba2Cu3O6.29",
+        "its mean Tc (K)": 21.9,
+        "distance (sd units)": 0.07
+      },
+      {
+        "material": "Bi2Sr3Cu2O8",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 91.5,
+        "Random forest (K)": 32.78,
+        "residual (K)": 58.72,
+        "Ridge (K)": 49.34,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "91.5-91.5",
+        "nearest TRAIN composition": "Bi2Sr2Cu2O7",
+        "its mean Tc (K)": 22.0,
+        "distance (sd units)": 0.83
+      },
+      {
+        "material": "Bi1.64Pb0.36Sr2Ca0.67Y0.33Cu2O8",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 25.0,
+        "Random forest (K)": 82.09,
+        "residual (K)": -57.09,
+        "Ridge (K)": 53.21,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "25.0-25.0",
+        "nearest TRAIN composition": "Bi1.64Pb0.36Sr2Ca0.79Y0.21Cu2O8",
+        "its mean Tc (K)": 86.0,
+        "distance (sd units)": 0.14
+      },
+      {
+        "material": "Nd1.32Ba1.68Cu3O",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 20.0,
+        "Random forest (K)": 74.11,
+        "residual (K)": -54.11,
+        "Ridge (K)": 68.02,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "20.0-20.0",
+        "nearest TRAIN composition": "Nd1.2Ba1.8Cu3O",
+        "its mean Tc (K)": 78.05,
+        "distance (sd units)": 0.16
+      },
+      {
+        "material": "Bi2Sr2Ca0.8Ce0.2Cu2O8",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 17.0,
+        "Random forest (K)": 68.64,
+        "residual (K)": -51.64,
+        "Ridge (K)": 56.0,
+        "VAL rows of this composition": 3,
+        "their Tc range (K)": "17.0-81.0",
+        "nearest TRAIN composition": "Bi2Sr2Ca0.75La0.25Cu2O8",
+        "its mean Tc (K)": 17.4,
+        "distance (sd units)": 0.33
+      },
+      {
+        "material": "Y1Ba2Cu3FeO7",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 92.0,
+        "Random forest (K)": 41.6,
+        "residual (K)": 50.4,
+        "Ridge (K)": 68.87,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "92.0-92.0",
+        "nearest TRAIN composition": "Fe0.5Ba2Y1Cu2.5O7",
+        "its mean Tc (K)": 73.0,
+        "distance (sd units)": 0.81
+      },
+      {
+        "material": "Y1Ba2Cu2.97Gd0.03O7",
+        "family": "cuprate (Cu-O)",
+        "Tc (K)": 40.4,
+        "Random forest (K)": 88.67,
+        "residual (K)": -48.27,
+        "Ridge (K)": 62.58,
+        "VAL rows of this composition": 1,
+        "their Tc range (K)": "40.4-40.4",
+        "nearest TRAIN composition": "Y0.9Tb0.1Ba2Cu3O7",
+        "its mean Tc (K)": 91.0,
+        "distance (sd units)": 0.25
+      }
+    ],
+    "by_family": [
+      {
+        "family": "cuprate (Cu-O)",
+        "model": "Random forest",
+        "rows": 2037,
+        "mean Tc (K)": 61.141,
+        "MAE (K)": 9.293,
+        "RMSE (K)": 13.573,
+        "mean residual (K)": 0.995
+      },
+      {
+        "family": "cuprate (Cu-O)",
+        "model": "Ridge",
+        "rows": 2037,
+        "mean Tc (K)": 61.141,
+        "MAE (K)": 17.802,
+        "RMSE (K)": 21.676,
+        "mean residual (K)": 0.757
+      },
+      {
+        "family": "iron-based",
+        "model": "Random forest",
+        "rows": 336,
+        "mean Tc (K)": 21.743,
+        "MAE (K)": 5.31,
+        "RMSE (K)": 7.411,
+        "mean residual (K)": 1.056
+      },
+      {
+        "family": "iron-based",
+        "model": "Ridge",
+        "rows": 336,
+        "mean Tc (K)": 21.743,
+        "MAE (K)": 10.205,
+        "RMSE (K)": 12.829,
+        "mean residual (K)": 4.214
+      },
+      {
+        "family": "Mg-B",
+        "model": "Random forest",
+        "rows": 49,
+        "mean Tc (K)": 29.69,
+        "MAE (K)": 3.358,
+        "RMSE (K)": 5.912,
+        "mean residual (K)": -1.909
+      },
+      {
+        "family": "Mg-B",
+        "model": "Ridge",
+        "rows": 49,
+        "mean Tc (K)": 29.69,
+        "MAE (K)": 10.94,
+        "RMSE (K)": 12.755,
+        "mean residual (K)": 4.116
+      },
+      {
+        "family": "other oxide",
+        "model": "Random forest",
+        "rows": 161,
+        "mean Tc (K)": 8.622,
+        "MAE (K)": 3.381,
+        "RMSE (K)": 4.854,
+        "mean residual (K)": -1.32
+      },
+      {
+        "family": "other oxide",
+        "model": "Ridge",
+        "rows": 161,
+        "mean Tc (K)": 8.622,
+        "MAE (K)": 15.788,
+        "RMSE (K)": 21.637,
+        "mean residual (K)": -14.228
+      },
+      {
+        "family": "elemental",
+        "model": "Random forest",
+        "rows": 70,
+        "mean Tc (K)": 3.503,
+        "MAE (K)": 3.211,
+        "RMSE (K)": 7.861,
+        "mean residual (K)": -1.72
+      },
+      {
+        "family": "elemental",
+        "model": "Ridge",
+        "rows": 70,
+        "mean Tc (K)": 3.503,
+        "MAE (K)": 6.343,
+        "RMSE (K)": 7.832,
+        "mean residual (K)": -4.707
+      },
+      {
+        "family": "other",
+        "model": "Random forest",
+        "rows": 1517,
+        "mean Tc (K)": 5.457,
+        "MAE (K)": 1.673,
+        "RMSE (K)": 2.831,
+        "mean residual (K)": -0.203
+      },
+      {
+        "family": "other",
+        "model": "Ridge",
+        "rows": 1517,
+        "mean Tc (K)": 5.457,
+        "MAE (K)": 7.836,
+        "RMSE (K)": 10.236,
+        "mean residual (K)": -0.611
+      }
+    ],
+    "by_tc": [
+      {
+        "model": "Random forest",
+        "true Tc band (K)": "[0, 10)",
+        "rows": 1570,
+        "mean residual (K)": -1.498,
+        "RMSE (K)": 4.367
+      },
+      {
+        "model": "Random forest",
+        "true Tc band (K)": "[10, 30)",
+        "rows": 863,
+        "mean residual (K)": -2.638,
+        "RMSE (K)": 10.558
+      },
+      {
+        "model": "Random forest",
+        "true Tc band (K)": "[30, 60)",
+        "rows": 645,
+        "mean residual (K)": -1.605,
+        "RMSE (K)": 12.567
+      },
+      {
+        "model": "Random forest",
+        "true Tc band (K)": "[60, 90)",
+        "rows": 674,
+        "mean residual (K)": 4.026,
+        "RMSE (K)": 10.468
+      },
+      {
+        "model": "Random forest",
+        "true Tc band (K)": "[90, 200)",
+        "rows": 418,
+        "mean residual (K)": 10.998,
+        "RMSE (K)": 16.501
+      },
+      {
+        "model": "Ridge",
+        "true Tc band (K)": "[0, 10)",
+        "rows": 1570,
+        "mean residual (K)": -3.96,
+        "RMSE (K)": 12.939
+      },
+      {
+        "model": "Ridge",
+        "true Tc band (K)": "[10, 30)",
+        "rows": 863,
+        "mean residual (K)": -7.51,
+        "RMSE (K)": 19.242
+      },
+      {
+        "model": "Ridge",
+        "true Tc band (K)": "[30, 60)",
+        "rows": 645,
+        "mean residual (K)": -6.899,
+        "RMSE (K)": 18.421
+      },
+      {
+        "model": "Ridge",
+        "true Tc band (K)": "[60, 90)",
+        "rows": 674,
+        "mean residual (K)": 10.219,
+        "RMSE (K)": 15.644
+      },
+      {
+        "model": "Ridge",
+        "true Tc band (K)": "[90, 200)",
+        "rows": 418,
+        "mean residual (K)": 23.618,
+        "RMSE (K)": 26.465
+      },
+      {
+        "model": "Ridge, log(1+Tc) target (diagnostic)",
+        "true Tc band (K)": "[0, 10)",
+        "rows": 1570,
+        "mean residual (K)": -2.237,
+        "RMSE (K)": 6.584
+      },
+      {
+        "model": "Ridge, log(1+Tc) target (diagnostic)",
+        "true Tc band (K)": "[10, 30)",
+        "rows": 863,
+        "mean residual (K)": -2.923,
+        "RMSE (K)": 14.913
+      },
+      {
+        "model": "Ridge, log(1+Tc) target (diagnostic)",
+        "true Tc band (K)": "[30, 60)",
+        "rows": 645,
+        "mean residual (K)": -0.069,
+        "RMSE (K)": 17.146
+      },
+      {
+        "model": "Ridge, log(1+Tc) target (diagnostic)",
+        "true Tc band (K)": "[60, 90)",
+        "rows": 674,
+        "mean residual (K)": 17.734,
+        "RMSE (K)": 22.755
+      },
+      {
+        "model": "Ridge, log(1+Tc) target (diagnostic)",
+        "true Tc band (K)": "[90, 200)",
+        "rows": 418,
+        "mean residual (K)": 28.183,
+        "RMSE (K)": 32.931
+      }
+    ]
+  },
+  "frozen": {
+    "question": "CENG463 Q3: frozen regression candidates (Superconductivity, critical_temp in K)",
+    "candidates": [
+      {
+        "model": "Dummy",
+        "params": {},
+        "sha256": "376318a57d315715785ca9d561226fa6efb5e0913d07b11d660a68f1d65ac8b0",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: DummyRegressor",
+          "effective_params": {},
+          "all_params_sha256": "7d3adca2503892f6733adc63090b0d751cd214dff89027bcce670ef1ae98ad97"
+        }
+      },
+      {
+        "model": "OLS",
+        "params": {},
+        "sha256": "06c9cb2e8c109ffe23895d8313abb8eb170cf7fb41f062004aaac2ddbbe7ec6d",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: LinearRegression",
+          "effective_params": {},
+          "all_params_sha256": "a0a7fc20228e5b44512c09ad16e2a5b8f35824c4eca124fa29054ca67a3ee7fc"
+        }
+      },
+      {
+        "model": "Ridge",
+        "params": {
+          "reg__alpha": 0.001
+        },
+        "sha256": "d729f453125cd20ff5fc7d189d2054d9559264cd5af0ad7d863d1dab39235768",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: Ridge",
+          "effective_params": {
+            "reg__alpha": 0.001
+          },
+          "all_params_sha256": "83f8a8eb9db36d076c5446724b5668a681ba1acfcba51b3ac7cecde3a4a8bfb1"
+        }
+      },
+      {
+        "model": "Lasso",
+        "params": {
+          "reg__alpha": 0.0001
+        },
+        "sha256": "1a2174f17edd6170b5dab65bb261ed1d3e8933586009fac4f973c85bd3df3ecb",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: Lasso",
+          "effective_params": {
+            "reg__alpha": 0.0001
+          },
+          "all_params_sha256": "fcb8d4dec6be6143c7440c0f394373a717660f9455f415bed7eb7b205d3c703d"
+        }
+      },
+      {
+        "model": "DT",
+        "params": {
+          "reg__max_depth": 16,
+          "reg__min_samples_leaf": 20
+        },
+        "sha256": "408830bf72547c20cd6a23d9ecd47ec1a6cbc7dd9d065b08098066e32c964540",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: DecisionTreeRegressor",
+          "effective_params": {
+            "reg__max_depth": 16,
+            "reg__min_samples_leaf": 20
+          },
+          "all_params_sha256": "047987fb47d6dd1cc01bf2f2ef43f0f2ba9a92f13c38f6b9ade54b3f079e8e91"
+        }
+      },
+      {
+        "model": "RF",
+        "params": {
+          "reg__max_features": 0.1,
+          "reg__min_samples_leaf": 1
+        },
+        "sha256": "cd9218c496bfcdb6daaa9356dd487f7c0ba8deeb566ee508427971a53ac2dfc8",
+        "built": {
+          "structure": "scale: StandardScaler -> reg: RandomForestRegressor",
+          "effective_params": {
+            "reg__max_features": 0.1,
+            "reg__min_samples_leaf": 1
+          },
+          "all_params_sha256": "13b5f0a8eec6b1f4f175692898da0a79a5c92c4cc0e4ce1bb76005283886d4c3"
+        }
+      }
+    ],
+    "selection_rule": "lowest 5-fold GroupKFold CV RMSE on TRAIN (groups = composition, shuffled, seed 463)",
+    "selected": "RF",
+    "final_protocol": {
+      "refit_on": "TRAIN+VAL",
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "R2"
+      ],
+      "unit": "K",
+      "intervals": {
+        "method": "cluster percentile bootstrap",
+        "unit": "composition group",
+        "B": 2000,
+        "seed": 463
+      }
+    },
+    "hashes": {
+      "data": "87f4490d73390ff94ee01dbf0d7d32abc80b22f2c803d471765cfc46a9f6371e",
+      "split": "80b11898ff13a347cfed8f244055a54bb32fe17787aa8da525ec8a378f6af2ea",
+      "candidates": "21705cbc5c49a30440b8ec03517649706be05bd5f7d149e10115675b3f11afd4"
+    },
+    "versions": {
+      "python": "3.12.10",
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1"
+    },
+    "seed": 463
+  },
+  "runtime_s": 346.4,
+  "seed": 463
+}

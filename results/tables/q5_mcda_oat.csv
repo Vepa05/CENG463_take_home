@@ -1,0 +1,13 @@
+criterion,change,weight after renorm.,winner,runner-up,margin,selected still wins
+performance,x0.5,0.21212121212121213,Categorical NB,Decision tree,0.007263947317234787,False
+performance,x1.5,0.44680851063829785,Logistic regression,Random forest,0.0518347746762019,True
+interpretability,x0.5,0.11111111111111112,Random forest,Decision tree,0.012964182999403606,False
+interpretability,x1.5,0.27272727272727276,Logistic regression,Decision tree,0.038031472981207126,True
+robustness,x0.5,0.08108108108108107,Logistic regression,Categorical NB,0.08306569856106472,True
+robustness,x1.5,0.20930232558139533,Decision tree,Categorical NB,0.030469892813979604,False
+implementation complexity,x0.5,0.08108108108108107,Logistic regression,Decision tree,0.018199589491165402,True
+implementation complexity,x1.5,0.20930232558139533,Logistic regression,Categorical NB,0.0006630354527168425,True
+inference cost,x0.5,0.052631578947368425,Logistic regression,Decision tree,0.02044104694686888,True
+inference cost,x1.5,0.14285714285714288,Logistic regression,Decision tree,0.01357166281821931,True
+training cost,x0.5,0.025641025641025644,Logistic regression,Decision tree,0.016701522635465205,True
+training cost,x1.5,0.0731707317073171,Logistic regression,Decision tree,0.016961225355197174,True

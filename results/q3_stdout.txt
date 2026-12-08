@@ -1,0 +1,19 @@
+C:\Users\Vepa\Desktop\code\take_home\src\q3_regression.py:219: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp = axes[2].boxplot([tr.loc[tr["family"] == f, T] for f in fams], vert=False, widths=0.6, patch_artist=True,
+[     3s] audit done
+[    61s] split optimism: 37.3% of held-out rows seen in training under random KFold
+[    62s] tuned Dummy: CV RMSE 34.238 ({})
+[    62s] tuned OLS: CV RMSE 18.058 ({})
+[    64s] tuned Ridge: CV RMSE 18.058 ({'alpha': np.float64(0.001)})
+[    65s] tuned Lasso: CV RMSE 18.058 ({'alpha': np.float64(0.0001)})
+[    76s] tuned DT: CV RMSE 13.613 ({'max_depth': 16, 'min_samples_leaf': 20})
+[   182s] tuned RF: CV RMSE 10.507 ({'max_features': 0.1, 'min_samples_leaf': 1})
+[   188s] Lasso convergence: 0 of 105 fold fits reached max_iter (most used 71510)
+[   190s] VAL comparison done; selected by CV RMSE: RF; oracle RMSE on VAL 4.02 K
+[   198s] depth curve done (fully grown depth 34)
+[   270s] bias-variance done
+[   286s] polynomial curve done
+[   306s] learning curves done
+[   343s] regularization: ridge alpha 0.001 (1-SE 31.6), lasso alpha 0.0001 (1-SE 0.0178)
+[   346s] wrote q3_frozen.json: selected RF
+[   346s] done

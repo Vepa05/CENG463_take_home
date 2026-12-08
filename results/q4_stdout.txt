@@ -1,0 +1,274 @@
+[   176s] grid DT: 1512 configs in 176s, best CV Macro-F1 0.7647
+[   289s] grid RF: 144 configs in 113s, best CV Macro-F1 0.7835
+[   389s] grid AdaBoost: 75 configs in 99s, best CV Macro-F1 0.7693
+[   543s] grid GB: 160 configs in 154s, best CV Macro-F1 0.7727
+[   546s] decision tree analysis done
+[   556s] random forest analysis done
+[   594s] staged curves done
+[   594s] nested OOF-threshold CV for DT: 0.7668
+[   612s] nested OOF-threshold CV for RF: 0.7805
+[   683s] nested OOF-threshold CV for AdaBoost: 0.7775
+[   713s] nested OOF-threshold CV for GB: 0.7722
+[   801s] comparison done
+[   806s] permutation importance DT done
+[   811s] permutation importance RF done
+[   833s] permutation importance AdaBoost done
+[   835s] permutation importance GB done
+[   836s] permutation importance LR done
+[   969s] noise-column diagnostic done
+[   989s] done
+{
+ "sizes": {
+  "train": 5463,
+  "val": 1821,
+  "features": 30
+ },
+ "tuning": [
+  {
+   "model": "Decision tree",
+   "configs": 1512,
+   "best configuration": "ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=6, min_samples_leaf=50",
+   "CV Macro-F1": 0.7647,
+   "sd": 0.0226,
+   "train Macro-F1": 0.7829,
+   "CV ROC-AUC": 0.8594,
+   "CV PR-AUC": 0.6904,
+   "search time (s)": 175.9684
+  },
+  {
+   "model": "Random forest",
+   "configs": 144,
+   "best configuration": "class_weight=balanced_subsample, max_depth=12, max_features=0.33, min_samples_leaf=5",
+   "CV Macro-F1": 0.7835,
+   "sd": 0.011,
+   "train Macro-F1": 0.9036,
+   "CV ROC-AUC": 0.8796,
+   "CV PR-AUC": 0.7337,
+   "search time (s)": 113.4286
+  },
+  {
+   "model": "AdaBoost",
+   "configs": 75,
+   "best configuration": "base.max_depth=2, learning_rate=0.1, n_estimators=800",
+   "CV Macro-F1": 0.7693,
+   "sd": 0.0159,
+   "train Macro-F1": 0.7784,
+   "CV ROC-AUC": 0.8792,
+   "CV PR-AUC": 0.7372,
+   "search time (s)": 99.3421
+  },
+  {
+   "model": "Gradient boosting",
+   "configs": 160,
+   "best configuration": "learning_rate=0.1, max_depth=2, n_estimators=400, subsample=1.0",
+   "CV Macro-F1": 0.7727,
+   "sd": 0.0128,
+   "train Macro-F1": 0.8393,
+   "CV ROC-AUC": 0.8739,
+   "CV PR-AUC": 0.7271,
+   "search time (s)": 154.1356
+  }
+ ],
+ "dt_criteria": {
+  "table": [
+   {
+    "criterion": "gini",
+    "best configuration": "ccp_alpha=0.0, class_weight=None, max_depth=6, min_samples_leaf=50",
+    "CV Macro-F1": 0.7647,
+    "sd": 0.0226,
+    "train Macro-F1": 0.7829,
+    "CV ROC-AUC": 0.8594,
+    "leaves": 34,
+    "depth": 6
+   },
+   {
+    "criterion": "entropy",
+    "best configuration": "ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10",
+    "CV Macro-F1": 0.7575,
+    "sd": 0.0201,
+    "train Macro-F1": 0.7737,
+    "CV ROC-AUC": 0.8521,
+    "leaves": 19,
+    "depth": 6
+   },
+   {
+    "criterion": "log_loss",
+    "best configuration": "ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10 (entropy-best settings rerun)",
+    "CV Macro-F1": 0.7575,
+    "sd": 0.0201,
+    "train Macro-F1": 0.7737,
+    "CV ROC-AUC": 0.8521,
+    "leaves": 19,
+    "depth": 6
+   }
+  ],
+  "log_loss_vs_entropy_max_abs_cv_diff": 0.0,
+  "log_loss_vs_entropy_identical_trees": "9/9",
+  "gini_vs_entropy_mean_abs_cv_diff": 0.009686537283005935,
+  "gini_vs_entropy_max_abs_cv_diff": 0.05784935803043256,
+  "gini_vs_entropy_share_of_configs_differing": 1.0
+ },
+ "dt_pruning_leaves": {
+  "0": "630",
+  "0.0002": "521",
+  "0.0005": "157",
+  "0.001": "23",
+  "0.002": "13",
+  "0.005": "6",
+  "0.01": "3"
+ },
+ "small_tree": {
+  "params": {
+   "clf__ccp_alpha": 0.0,
+   "clf__class_weight": "None",
+   "clf__criterion": "gini",
+   "clf__max_depth": 3,
+   "clf__min_samples_leaf": 50
+  },
+  "leaves": [
+   {
+    "leaf": "L1",
+    "depth": 3,
+    "rule": "aps <= 53.5 AND scoma <= 31.5 AND prg2m <= 0.53",
+    "n train": 824,
+    "% died train": 27.7,
+    "n val": 307,
+    "% died val": 31.9,
+    "predicts": "survived"
+   },
+   {
+    "leaf": "L2",
+    "depth": 3,
+    "rule": "aps <= 53.5 AND scoma <= 31.5 AND prg2m > 0.53",
+    "n train": 3018,
+    "% died train": 7.4,
+    "n val": 989,
+    "% died val": 7.7,
+    "predicts": "survived"
+   },
+   {
+    "leaf": "L3",
+    "depth": 3,
+    "rule": "aps <= 53.5 AND scoma > 31.5 AND prg6m <= 0.506",
+    "n train": 435,
+    "% died train": 56.8,
+    "n val": 164,
+    "% died val": 53.0,
+    "predicts": "died"
+   },
+   {
+    "leaf": "L4",
+    "depth": 3,
+    "rule": "aps <= 53.5 AND scoma > 31.5 AND prg6m > 0.506",
+    "n train": 134,
+    "% died train": 19.4,
+    "n val": 39,
+    "% died val": 25.6,
+    "predicts": "survived"
+   },
+   {
+    "leaf": "L5",
+    "depth": 3,
+    "rule": "aps > 53.5 AND adlp measured AND prg2m <= 0.725",
+    "n train": 57,
+    "% died train": 28.1,
+    "n val": 26,
+    "% died val": 23.1,
+    "predicts": "survived"
+   },
+   {
+    "leaf": "L6",
+    "depth": 3,
+    "rule": "aps > 53.5 AND adlp measured AND prg2m > 0.725",
+    "n train": 50,
+    "% died train": 12.0,
+    "n val": 14,
+    "% died val": 14.3,
+    "predicts": "survived"
+   },
+   {
+    "leaf": "L7",
+    "depth": 3,
+    "rule": "aps > 53.5 AND adlp missing AND prg6m <= 0.1375",
+    "n train": 293,
+    "% died train": 87.7,
+    "n val": 82,
+    "% died val": 86.6,
+    "predicts": "died"
+   },
+   {
+    "leaf": "L8",
+    "depth": 3,
+    "rule": "aps > 53.5 AND adlp missing AND prg6m > 0.1375",
+    "n train": 652,
+    "% died train": 63.2,
+    "n val": 200,
+    "% died val": 61.0,
+    "predicts": "died"
+   }
+  ]
+ },
+ "rf_trees": {
+  "tuned_n_estimators": 200,
+  "grid_cv_macro_f1": 0.7835250904882665,
+  "table": [
+   {
+    "trees": 10,
+    "OOB Macro-F1": 0.7531,
+    "OOB ROC-AUC": 0.8315,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.8841,
+    "VAL Macro-F1": 0.7735,
+    "VAL ROC-AUC": 0.8675
+   },
+   {
+    "trees": 20,
+    "OOB Macro-F1": 0.762,
+    "OOB ROC-AUC": 0.8586,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.8927,
+    "VAL Macro-F1": 0.7828,
+    "VAL ROC-AUC": 0.8734
+   },
+   {
+    "trees": 50,
+    "OOB Macro-F1": 0.7717,
+    "OOB ROC-AUC": 0.8732,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.8981,
+    "VAL Macro-F1": 0.7786,
+    "VAL ROC-AUC": 0.8823
+   },
+   {
+    "trees": 100,
+    "OOB Macro-F1": 0.7788,
+    "OOB ROC-AUC": 0.8765,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.8987,
+    "VAL Macro-F1": 0.7802,
+    "VAL ROC-AUC": 0.8849
+   },
+   {
+    "trees": 200,
+    "OOB Macro-F1": 0.7775,
+    "OOB ROC-AUC": 0.8796,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.9004,
+    "VAL Macro-F1": 0.7853,
+    "VAL ROC-AUC": 0.8874
+   },
+   {
+    "trees": 300,
+    "OOB Macro-F1": 0.7787,
+    "OOB ROC-AUC": 0.8805,
+    "rows with OOB vote %": 100.0,
+    "train Macro-F1": 0.8982,
+    "VAL Macro-F1": 0.785,
+    "VAL ROC-AUC": 0.8873
+   },
+   {
+    "trees": 500,
+    "OOB Macro-F1": 0.7788,
+    "OOB ROC-AUC": 0.8814,
+    "rows with OOB vote %": 100.0,
+    "train Macr

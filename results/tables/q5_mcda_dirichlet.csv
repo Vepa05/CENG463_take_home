@@ -1,0 +1,8 @@
+model,"uniform Dirichlet(1,...,1)",centred Dirichlet(20 x base)
+Logistic regression,0.1799,0.4829
+Categorical NB,0.5559,0.151
+k-NN,0.0,0.0
+Decision tree,0.2115,0.2153
+Random forest,0.0527,0.1508
+AdaBoost,0.0,0.0
+Gradient boosting,0.0,0.0

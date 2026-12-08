@@ -1,0 +1,18 @@
+scope,item,value
+"all rows, label-free",rows (measurements),"21,263"
+"all rows, label-free","features (numeric, computed from the formula)",81
+"all rows, label-free",missing cells,0
+"all rows, label-free","negative or non-finite feature values (all features are counts, masses, means, ranges or entropies of element properties, so >= 0)",0
+"all rows, label-free",rows whose feature vector occurs more than once,"8,521"
+"all rows, label-free",distinct formula strings,"15,542"
+"all rows, label-free",composition groups (distinct feature vectors),"15,164"
+"all rows, label-free",groups that merge several formula strings,351
+"all rows, label-free",largest group,Y1Ba2Cu3O7 (110 rows)
+TRAIN,exact duplicate rows (features and Tc),30
+TRAIN,Tc min / median / mean / max (K),0.0004 / 20.4 / 34.9 / 185
+TRAIN,Tc sd (K) / skewness,34.3 / 0.81
+TRAIN,rows with Tc <= 0 K (impossible),0
+TRAIN,rows with Tc < 1 K,587
+TRAIN,"largest group: rows, Tc range (K)","Y1Ba2Cu3O7: 110 rows, 30.3-130.0"
+TRAIN,pooled within-composition sd of Tc (K),8.58
+TRAIN,features with |skewness| > 1,30

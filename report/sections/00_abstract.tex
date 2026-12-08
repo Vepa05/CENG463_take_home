@@ -1,0 +1,19 @@
+\begin{abstract}
+\noindent
+I predicted in-hospital death for \R{q1.rows} critically ill adults in SUPPORT2 using \R{q1.features}
+features that are available on day~3 (Questions 1, 2, 4, 5), and the critical temperature $T_c$ of
+\R{q3.rows} superconductors using \R{q3.features} composition features (Question 3). Each dataset was split
+once into \R{m.split} (seed \R{seed}). All preprocessing was done inside scikit-learn pipelines, all tuning
+used CV on TRAIN, and each test set was read only once, after the candidates and the selection rule had been
+frozen and hashed.
+(i)~Columns recorded after day~3 raised \emph{validation} ROC-AUC by up to \R{q1.gain.dtime.hgb}, and the
+validation set could not detect this.
+(ii)~Logistic regression, the random forest and AdaBoost were statistically tied on SUPPORT2. A weighted
+decision table picked logistic regression (test Macro-F1 \R{q5.test.lr.f1ci}), but this choice changes
+easily when the weights change, and logistic regression was the model most affected by missing lab values.
+(iii)~For $T_c$, a random forest reached a test RMSE of \R{q3.test.rf.rmseci}\,K ($R^2=\R{q3.test.rf.r2}$).
+Ridge and Lasso did not beat OLS, because the error of the linear model comes from bias rather than
+variance. Repeated compositions set a noise floor of about \R{q3.floor.test}--\R{q3.floor.train}\,K and
+required a group-aware split.
+(iv)~Every classifier scored lower on TEST than on VAL.
+\end{abstract}

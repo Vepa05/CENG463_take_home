@@ -1,0 +1,12 @@
+\begin{tabular}{lll}
+\toprule
+model & searched & fixed \\
+\midrule
+Dummy (mean) & (none) & strategy=mean \\
+OLS & (none) & fit\_intercept=True \\
+Ridge & alpha: logspace -3..4 (29 values) & solver=auto \\
+Lasso & alpha: logspace -4..1 (21 values) & max\_iter=300000, precompute=True (Gram matrix) \\
+Decision tree & max\_depth: 2, 4, 6, 8, 10, 12, 14, 16, 20, 25, None; min\_samples\_leaf: 1, 2, 5, 10, 20, 50 & criterion=squared\_error, random\_state=463 \\
+Random forest & max\_features: 0.05, 0.1, 0.2, 0.33, 0.5; min\_samples\_leaf: 1, 3, 10 & n\_estimators=200, bootstrap=True, random\_state=463 \\
+\bottomrule
+\end{tabular}

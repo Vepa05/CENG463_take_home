@@ -1,0 +1,11 @@
+{
+  "model": "LR",
+  "intervention": "oof threshold",
+  "cv_macro_f1": 0.7775236204610483,
+  "params": {
+    "clf__C": 0.01,
+    "clf__class_weight": "balanced",
+    "pre__num__impute__strategy": "median"
+  },
+  "rule": "highest 5-fold CV Macro-F1 on TRAIN among tuned models and imbalance variants"
+}

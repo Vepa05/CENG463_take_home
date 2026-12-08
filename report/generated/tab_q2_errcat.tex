@@ -1,0 +1,17 @@
+\begin{tabularx}{\linewidth}{lP{3.6cm}rrrrrL}
+\toprule
+ & category (rules use model inputs only) & n & \makecell[rb]{\% of\\{}type} & \makecell[rb]{median\\{}P(died)} & \makecell[rb]{[diag.]\\{}DNR\\{}later \%} & \makecell[rb]{[diag.]\\{}stay\\{}(days)} & proposed improvement \\
+\midrule
+FN & stable-looking at day 3 (APS < death median, no coma, prg2m >= 0.5) & 66 & 48.5 & 0.15 & 77 & 17 & not recoverable from day-3 inputs; needs time-updated physiology or care-limitation information at the time of prediction \\
+ & borderline (|p - t| < 0.10) & 48 & 35.3 & 0.30 & 77 & 14 & report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm \\
+ & other & 13 & 9.6 & 0.17 & 54 & 13 & no single input explains these; more data or richer features \\
+ & sparse record (6+ labs/vitals missing) & 6 & 4.4 & 0.11 & 67 & 16 & model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation \\
+ & low-mortality disease group & 3 & 2.2 & 0.24 & 67 & 7 & disease-group prior pulls risk down; group-specific calibration or interaction terms (disease group x APS) \\
+\midrule
+FP & high-acuity survivor (APS >= death median or coma) & 87 & 50.9 & 0.63 & 33 & 28 & non-linear effects / interactions (APS x disease group, coma x age): tree ensembles in Q4 \\
+ & borderline (|p - t| < 0.10) & 64 & 37.4 & 0.39 & 27 & 22 & report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm \\
+ & pessimistic prognosis (metastatic or prg2m <= 0.25) & 12 & 7.0 & 0.56 & 50 & 16 & separate in-hospital risk from long-term prognosis: in-hospital death is not 6-month death \\
+ & other & 7 & 4.1 & 0.57 & 29 & 30 & no single input explains these; more data or richer features \\
+ & sparse record (6+ labs/vitals missing) & 1 & 0.6 & 0.47 & 0 & 50 & model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation \\
+\bottomrule
+\end{tabularx}

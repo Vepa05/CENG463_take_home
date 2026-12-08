@@ -1,0 +1,11 @@
+\begin{tabularx}{\linewidth}{P{2.4cm}LLL}
+\toprule
+failure mode & why the result becomes invalid & evidence in this study & safeguard used \\
+\midrule
+Post-outcome feature in the inputs & Information that only exists after the outcome is present in training AND evaluation rows, so held-out scores are inflated too; the model fails at deployment time. & Adding d.time raises validation AUC by +0.102 (HistGB); dnrday is a copy of slos for patients without DNR. & Column-role audit against the day-3 baseline; 13 leaky columns excluded before any fitting. \\
+Data-dependent step fitted outside the CV loop & Feature selection (or target encoding) sees the CV validation folds, so CV scores are optimistic and model selection is biased toward the leak. & On 2,000 pure-noise columns: CV AUC 0.605 vs validation AUC 0.501. & All imputation, scaling, encoding, selection inside one Pipeline refit per fold. \\
+Resampling before splitting & Copies of the same minority patient land in both CV-train and CV-validation folds; memorising models look excellent, and folds no longer have the real class ratio. & Unpruned tree: CV Macro-F1 0.882 vs validation 0.668; kNN CV AUC 0.876 vs 0.774. & Oversampling only inside imblearn pipelines, i.e. inside each training fold. \\
+Unrepresentative partitions & With few samples, random splits can shift the class ratio or a subgroup's share, so per-split metrics differ for reasons unrelated to the model. & Random 60/20/20 split of n=300: class rate off by up to 19.3 pp; y-stratification leaves Coma share drifting (0.89 pp, 95th pct). & Stratified split and folds; report fold SD and bootstrap CIs; subgroup error analysis. \\
+Test-set reuse for decisions & Choosing models, thresholds or weights after seeing test results turns the test set into a second validation set; the reported score is then a maximum over attempts. & Procedural (no experiment run, to keep the test set untouched). & Test indices readable only by final\_test.py; frozen config hashed; lock file blocks re-runs. \\
+\bottomrule
+\end{tabularx}

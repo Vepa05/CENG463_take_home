@@ -1,0 +1,16 @@
+\begin{tabular}{llllllllllll}
+\toprule
+model & decision rule & threshold & CV Macro-F1 & CV sd & CV ROC-AUC & VAL Accuracy & VAL Macro-F1 & VAL ROC-AUC & VAL PR-AUC & Recall died & Recall survived \\
+\midrule
+Decision tree & grid best (t = 0.5) & 0.500 & 0.765 & 0.023 & 0.859 & 0.815 & 0.729 & 0.849 & 0.650 & 0.485 & 0.930 \\
+Decision tree & OOF threshold & 0.430 & 0.767 & 0.012 & 0.859 & 0.823 & 0.772 & 0.849 & 0.650 & 0.672 & 0.876 \\
+Random forest & grid best (t = 0.5) & 0.500 & 0.784 & 0.011 & 0.880 & 0.831 & 0.785 & 0.887 & 0.738 & 0.710 & 0.874 \\
+Random forest & OOF threshold & 0.500 & 0.781 & 0.012 & 0.880 & 0.831 & 0.785 & 0.887 & 0.738 & 0.710 & 0.874 \\
+AdaBoost & grid best (t = 0.5) & 0.500 & 0.769 & 0.016 & 0.879 & 0.836 & 0.768 & 0.885 & 0.733 & 0.570 & 0.929 \\
+AdaBoost & OOF threshold & 0.440 & 0.778 & 0.013 & 0.879 & 0.832 & 0.786 & 0.885 & 0.733 & 0.714 & 0.873 \\
+Gradient boosting & grid best (t = 0.5) & 0.500 & 0.773 & 0.013 & 0.874 & 0.834 & 0.770 & 0.883 & 0.726 & 0.591 & 0.919 \\
+Gradient boosting & OOF threshold & 0.410 & 0.772 & 0.010 & 0.874 & 0.834 & 0.782 & 0.883 & 0.726 & 0.672 & 0.890 \\
+Logistic regression (Q2 ref.) & OOF threshold & 0.350 & 0.778 & 0.009 & 0.881 & 0.831 & 0.786 & 0.887 & 0.732 & 0.712 & 0.873 \\
+Decision tree, depth 3 & grid best (t = 0.5) & 0.500 & 0.748 & 0.021 & 0.819 & 0.803 & 0.739 & 0.812 & 0.587 & 0.593 & 0.877 \\
+\bottomrule
+\end{tabular}

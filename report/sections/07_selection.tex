@@ -1,0 +1,122 @@
+\section{Final model-selection rationale and test-set evaluation}
+\label{sec:selection}
+
+\subsection{Multi-criteria decision \qref{Q5d}}
+\label{sec:mcda}
+Since the forest, AdaBoost and logistic regression could not be separated on performance, the choice was
+made using six criteria whose weights were fixed and justified \emph{before} any scoring
+(Table~\ref{tab:weights}). Performance had the largest weight but not a majority. Interpretability came
+second, because a flagged patient should come with a reason that a clinician can check. Interpretability
+and complexity were scored with a fixed rubric (Table~\ref{tab:rubric}), times entered on a log scale, and
+each criterion was min-max normalized (1 = best).
+
+\begin{table}[ht]
+\centering
+\caption{MCDA criteria and weights, fixed before scoring.}
+\label{tab:weights}
+\xtab[\footnotesize]{q5_weights}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Interpretability and complexity rubric.}
+\label{tab:rubric}
+\xtab[\footnotesize]{q5_rubric}
+\end{table}
+
+\R{q5.mcda.selected} scored highest (\R{q5.mcda.lr.score}, Table~\ref{tab:mcda}), ahead of the
+\R{q5.mcda.second} (\R{q5.mcda.dt.score}) and categorical NB (\R{q5.mcda.cnb.score}). It had near-top
+performance, the best interpretability and a low cost, but the worst robustness. The choice is fragile
+(Figure~\ref{fig:mcda}). It holds only for a performance weight between \R{q5.sweep.perf.lo} and
+\R{q5.sweep.perf.hi} and a robustness weight of at most \R{q5.sweep.robust.hi} (base \R{q5.w.robust}), and
+logistic regression won \R{q5.dir.cen.lr}\% of weight vectors drawn around the base weights but only
+\R{q5.dir.uni.lr}\% of uniformly drawn ones. In short, \emph{the top three were equivalent on performance, so
+the simplest and most interpretable one was chosen. If robustness to missing labs mattered more, the tree or
+the forest would have been the better choice.}
+
+\begin{table}[ht]
+\centering
+\caption{Decision table under the base weights, with raw values, normalized values (1 = best) and the
+weighted score.}
+\label{tab:mcda}
+\gtab[\footnotesize]{q5_mcda}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q5_mcda.pdf}
+\caption{MCDA sensitivity: (a,b) score vs the performance or interpretability weight; (c) share of
+\R{m.q5.b} random weight vectors won by each candidate.}
+\label{fig:mcda}
+\end{figure}
+
+\subsection{Final test evaluation: SUPPORT2 \qref{Q5e}}
+\label{sec:t-q5}
+All candidates were refit on TRAIN+VAL (\R{q5.test.ntv} patients) and evaluated once on the \R{q5.test.n}
+test patients (\R{q5.test.deaths} deaths). The selected logistic regression (threshold \R{q5.test.lr.thr},
+chosen again on TRAIN+VAL) got a Macro-F1 of \R{q5.test.lr.f1ci} and a ROC-AUC of \R{q5.test.lr.aucci}
+(Table~\ref{tab:q5test}), with \R{q5.conf.tp} deaths caught, \R{q5.conf.fn} missed and \R{q5.conf.fp} false
+alarms. It was the best of the seven on TEST, but the paired bootstrap (Table~\ref{tab:q5testpair}) did not
+separate it from the forest, AdaBoost or gradient boosting, which confirms the conclusion reached during
+development.
+
+Every candidate scored lower on TEST than on VAL (Table~\ref{tab:vsdev}). The largest drop was the
+\R{q5.vd.maxdrop.model}'s, and logistic regression lost \R{q5.vd.lr.drop}. VAL was never used to make a
+choice, but it was looked at often, and its scores happened to be near the high end of the range of the CV
+fold scores. The order of the top three also changed, within the uncertainty.
+
+\begin{table}[ht]
+\centering
+\caption{TEST results of the seven frozen candidates, refit on TRAIN+VAL (patient bootstrap, B = \R{m.q5.b}).}
+\label{tab:q5test}
+\gtab[\footnotesize]{q5_test}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Paired test bootstrap of the selected logistic regression against each other candidate.}
+\label{tab:q5testpair}
+\gtab[\footnotesize]{q5_testpair}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Development estimates compared with TEST (TRAIN fit and TRAIN+VAL refit).}
+\label{tab:vsdev}
+\gtab[\footnotesize]{q5_vsdev}
+\end{table}
+
+\subsection{Final test evaluation: Superconductivity \qref{Q3e}}
+\label{sec:t-q3}
+The frozen rule picked the random forest. After it was refit on TRAIN+VAL and evaluated once on the
+\R{q3.test.rows} test rows (\R{q3.test.groups} groups, Table~\ref{tab:q3test}), it got an RMSE of
+\R{q3.test.rf.rmseci}\,K, an MAE of \R{q3.test.rf.mae}\,K and $R^2=\R{q3.test.rf.r2}$. It beat the tree by
+\R{q3.testpair.dt}\,K and the linear models by \R{q3.testpair.ols}\,K. The ranking matched the CV and VAL
+rankings. The test RMSE was \emph{lower} than the development estimates, because the refit had more data (a
+gain of \R{q3.test.rf.gain}\,K) and TEST had less replicate noise (within-group sd \R{q3.floor.test}\,K vs
+\R{q3.floor.train}\,K on TRAIN).
+
+\begin{table}[ht]
+\centering
+\caption{Superconductivity TEST results of the TRAIN+VAL refits (cluster bootstrap, B = \R{q3.test.b}).}
+\label{tab:q3test}
+\gtab[\footnotesize]{q3_test}
+\end{table}
+
+\subsection{Threats to validity and limitations \qref{Q5e}}
+\label{sec:threats}
+\paragraph{Internal.} The grid sizes differed (from \R{q2.lr.configs} to \R{q4.grid.dt.configs}
+configurations), so the larger grids had more selection optimism, and repeated CV on new folds only partly
+corrects for this. VAL was looked at often, and the consistent drop from VAL to TEST suggests that this had
+a cost. The MCDA weights are a judgement call. There was one split and one seed, and the bootstrap is
+conditional on the fitted models. The indicator scaling problem in logistic regression was found after the
+freeze and was left unfixed, to avoid using TEST twice.
+
+\paragraph{External.} SUPPORT2 is a single 1989--94 cohort from five US hospitals. Clinical practice and case
+mix have changed since then, so the model would need to be recalibrated and revalidated. Superconductivity
+lacks pressure, doping and processing variables, and near-identical compositions can still end up on both
+sides of the group split.
+
+\paragraph{Construct.} In-hospital death is partly administrative (a discharge to hospice counts as
+survival), and Macro-F1 treats both kinds of error as equally costly. A real cost ratio could change the
+threshold and even the selected model.

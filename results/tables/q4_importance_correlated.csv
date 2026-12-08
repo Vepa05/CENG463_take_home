@@ -1,0 +1,24 @@
+experiment,model,permuted,dAUC x100,sd
+natural pair (r = 0.89),Decision tree,prg2m alone,3.611875871643768,0.5294931318848991
+natural pair (r = 0.89),Decision tree,prg6m alone,3.5575748200173325,0.8553129976391228
+natural pair (r = 0.89),Decision tree,both jointly,7.692154263673021,1.0215843378805616
+natural pair (r = 0.89),Random forest,prg2m alone,2.0547313766631827,0.2547443670649192
+natural pair (r = 0.89),Random forest,prg6m alone,1.0207341282305753,0.18152799457813595
+natural pair (r = 0.89),Random forest,both jointly,6.1676021786382815,0.4535379466709745
+natural pair (r = 0.89),AdaBoost,prg2m alone,2.4247677187119017,0.31853219263992016
+natural pair (r = 0.89),AdaBoost,prg6m alone,0.5962593132389249,0.12601153833394857
+natural pair (r = 0.89),AdaBoost,both jointly,5.32869215740472,0.40857616550728537
+natural pair (r = 0.89),Gradient boosting,prg2m alone,2.580528891457598,0.28840811028645685
+natural pair (r = 0.89),Gradient boosting,prg6m alone,0.6355146938724421,0.10871873447555869
+natural pair (r = 0.89),Gradient boosting,both jointly,5.443894410172022,0.40815940946195545
+natural pair (r = 0.89),Logistic regression (Q2 ref.),prg2m alone,1.5686996645349414,0.18442922786432414
+natural pair (r = 0.89),Logistic regression (Q2 ref.),prg6m alone,0.9284262667889638,0.15219893092205347
+natural pair (r = 0.89),Logistic regression (Q2 ref.),both jointly,5.581095852546147,0.3416906120275431
+exact copy of aps,Random forest,aps (model without copy),6.89782764382907,0.5484636237215272
+exact copy of aps,Random forest,aps alone (copy present),1.7813179253935674,0.23210834482031723
+exact copy of aps,Random forest,copy alone,1.4925604025580714,0.23093111817640619
+exact copy of aps,Random forest,aps + copy jointly,8.383941023482548,0.5597309908501422
+exact copy of aps,Gradient boosting,aps (model without copy),9.22405642597783,0.6503544955756775
+exact copy of aps,Gradient boosting,aps alone (copy present),2.323755198452088,0.27205030305522465
+exact copy of aps,Gradient boosting,copy alone,1.8333417094897675,0.26519559187364505
+exact copy of aps,Gradient boosting,aps + copy jointly,9.206395823648403,0.6684775484159421

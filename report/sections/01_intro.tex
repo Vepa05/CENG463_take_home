@@ -1,0 +1,72 @@
+\section{Introduction, research questions, and datasets}
+\label{sec:intro}
+
+A good score only matters if it holds on new data, so most of the effort went into the evaluation
+protocol. This meant controlling what each model sees, when each decision is made, and how large a difference
+has to be before it is accepted as real.
+
+\subsection{Research questions}
+\begin{description}[leftmargin=1.2em,style=nextline]
+\item[RQ1 (Q1)] Which columns and procedures leak information in SUPPORT2, and by how much do they inflate
+  CV and validation scores?
+\item[RQ2 (Q2)] How do logistic regression, naive Bayes and $k$-NN compare on mixed, incomplete clinical
+  data, and what changes when imbalance handling and the threshold choice are added?
+\item[RQ3 (Q3)] How do complexity and regularization affect the error on $T_c$, and what sets a lower bound
+  on that error?
+\item[RQ4 (Q4)] What do trees, bagging and boosting add over the best non-tree model, and can their feature
+  importances be trusted?
+\item[RQ5 (Q5)] Which model should be deployed when the leading models are within noise of each other, and
+  how does it perform on untouched data?
+\end{description}
+
+\subsection{Datasets}
+\label{sec:datasets}
+\textbf{SUPPORT2}~\cite{knaus1995,uci-support2} contains \R{q1.rows} seriously ill adults from five US
+teaching hospitals (1989--94), with \R{q1.cols} columns. The target \code{hospdead} is positive for
+\R{q1.posrate}\% of patients (about 3:1). After the audit (Section~\ref{sec:audit}), \R{q1.features}
+baseline features were kept (\R{q1.ftype.numeric} numeric, \R{q1.ftype.categorical} categorical,
+\R{q1.ftype.binary} binary), with up to \R{q1.miss.adlp}\% missing values and no duplicate rows.
+\textbf{Superconductivity}~\cite{hamidieh2018,uci-supercon} contains \R{q3.rows} materials with
+\R{q3.features} numeric features derived from the chemical formula, and its target $T_c$ is right-skewed
+(median \R{q3.tc.median}\,K, max \R{q3.tc.max}\,K on TRAIN). It was chosen because its features are heavily
+collinear, which gives Ridge and Lasso something to work on. The formula file was used only to label errors.
+Table~\ref{tab:datasets} summarizes both datasets, and Table~\ref{tab:map} shows where each part of each
+question is answered.
+
+\begin{table}[ht]
+\centering\small
+\caption{The two datasets and their fixed partitions (seed \R{seed}).}
+\label{tab:datasets}
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+ & SUPPORT2 (Q1, Q2, Q4, Q5) & Superconductivity (Q3) \\
+\midrule
+target & \code{hospdead} (binary), \R{q1.posrate}\% positive & $T_c$ in K (continuous) \\
+rows & \R{q1.rows} patients, \R{q1.cols} columns & \R{q3.rows} rows, \R{q3.groups} distinct feature vectors \\
+inputs & \R{q1.features} day-3 features, mixed types, missing values & \R{q3.features} numeric, none missing \\
+partition & stratified: \R{q1.n.train} / \R{q1.n.val} / \R{q1.n.test} & by composition group: \R{q3.n.train} / \R{q3.n.val} / \R{q3.n.test} \\
+selection metric & Macro-F1 (5-fold stratified CV on TRAIN) & RMSE (5-fold GroupKFold CV on TRAIN) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Where each part of each question is answered.}
+\label{tab:map}
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+question & sections \\
+\midrule
+Q1 data and leakage & a)~\ref{sec:datasets}, \ref{sec:audit}; b)~\ref{sec:splits}; c)~\ref{sec:preproc};
+  d)~\ref{sec:leakage}; e)~\ref{sec:protocol} \\
+Q2 classifiers & a--c)~\ref{sec:m-q2}, \ref{sec:r-q2}; d)~\ref{sec:r-imbalance}; e)~\ref{sec:e-q2} \\
+Q3 regression & a)~\ref{sec:q3audit}; b)~\ref{sec:r-q3}; c)~\ref{sec:r-complexity};
+  d)~\ref{sec:r-regularization}; e)~\ref{sec:e-q3}, \ref{sec:t-q3} \\
+Q4 trees and ensembles & a)~\ref{sec:m-q4}; b)~\ref{sec:r-dt}; c)~\ref{sec:r-rf}; d)~\ref{sec:r-boost};
+  e)~\ref{sec:r-cmp}, \ref{sec:r-importance} \\
+Q5 selection & a)~\ref{sec:r-q5cv}; b)~\ref{sec:e-robust}; c)~\ref{sec:e-boot}; d)~\ref{sec:mcda};
+  e)~\ref{sec:t-q5}, \ref{sec:threats} \\
+\bottomrule
+\end{tabularx}
+\end{table}

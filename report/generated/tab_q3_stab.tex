@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\toprule
+model & \makecell[rb]{median\\{}coef. sd} & \makecell[rb]{max\\{}coef. sd} & \makecell[rb]{mean\\{}$|\beta|$} & \makecell[rb]{features flipping\\{}sign in $>$10\%} & \makecell[rb]{non-zero\\{}coef. (mean)} \\
+\midrule
+OLS & 2.86 & 17.5 & 14.8 & 18 & 81.0 \\
+Ridge (alpha=0.001) & 2.86 & 17.5 & 14.8 & 18 & 81.0 \\
+Ridge 1-SE (alpha=31.6) & 1.28 & 2.0 & 5.8 & 15 & 81.0 \\
+Lasso (alpha=0.0001) & 2.85 & 16.6 & 14.5 & 18 & 80.8 \\
+Lasso 1-SE (alpha=0.0178) & 1.43 & 10.7 & 6.2 & 2 & 67.5 \\
+\bottomrule
+\end{tabular}

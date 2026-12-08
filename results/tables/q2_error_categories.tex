@@ -1,0 +1,16 @@
+\begin{tabular}{llllllll}
+\toprule
+error & category & n & share of this error type, \% & median P(died) & [diag.] DNR after entry, \% & [diag.] median stay (days) & proposed fix \\
+\midrule
+FN & stable-looking at day 3 (APS < death median, no coma, prg2m >= 0.5) & 66 & 48.53 & 0.15 & 77.27 & 17.00 & not recoverable from day-3 inputs; needs time-updated physiology or care-limitation information at the time of prediction \\
+FN & borderline (|p - t| < 0.10) & 48 & 35.29 & 0.30 & 77.08 & 14.00 & report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm \\
+FN & other & 13 & 9.56 & 0.17 & 53.85 & 13.00 & no single input explains these; more data or richer features \\
+FN & sparse record (6+ labs/vitals missing) & 6 & 4.41 & 0.11 & 66.67 & 16.50 & model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation \\
+FN & low-mortality disease group & 3 & 2.21 & 0.24 & 66.67 & 7.00 & disease-group prior pulls risk down; group-specific calibration or interaction terms (disease group x APS) \\
+FP & high-acuity survivor (APS >= death median or coma) & 87 & 50.88 & 0.63 & 33.33 & 28.00 & non-linear effects / interactions (APS x disease group, coma x age): tree ensembles in Q4 \\
+FP & borderline (|p - t| < 0.10) & 64 & 37.43 & 0.39 & 26.56 & 22.00 & report calibrated probabilities instead of a hard label; choose t by clinical cost of a miss vs a false alarm \\
+FP & pessimistic prognosis (metastatic or prg2m <= 0.25) & 12 & 7.02 & 0.56 & 50.00 & 16.00 & separate in-hospital risk from long-term prognosis: in-hospital death is not 6-month death \\
+FP & other & 7 & 4.09 & 0.57 & 28.57 & 30.00 & no single input explains these; more data or richer features \\
+FP & sparse record (6+ labs/vitals missing) & 1 & 0.58 & 0.47 & 0.00 & 50.00 & model missingness patterns explicitly (indicator interactions, NaN-aware trees in Q4); clinical-normal imputation \\
+\bottomrule
+\end{tabular}

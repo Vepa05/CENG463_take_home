@@ -1,0 +1,9 @@
+\begin{tabular}{lrrrrr}
+\toprule
+model (5-fold CV on TRAIN) & \makecell[rb]{RMSE (K)\\{}random KFold} & \makecell[rb]{RMSE (K)\\{}GroupKFold} & \makecell[rb]{$R^2$\\{}random} & \makecell[rb]{$R^2$\\{}group} & \makecell[rb]{RMSE under-\\{}stated by \%} \\
+\midrule
+OLS & 17.86 & 18.06 & 0.728 & 0.719 & 1.1 \\
+Decision tree (unpruned) & 13.13 & 14.53 & 0.853 & 0.819 & 9.6 \\
+Random forest & 9.97 & 10.55 & 0.915 & 0.904 & 5.5 \\
+\bottomrule
+\end{tabular}

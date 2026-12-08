@@ -1,0 +1,22 @@
+{
+  "LR": {
+    "clf__C": 0.01,
+    "clf__class_weight": "balanced",
+    "pre__num__impute__strategy": "median"
+  },
+  "CategoricalNB": {
+    "clf__alpha": 10.0,
+    "pre__n_bins": 3,
+    "pre__strategy": "uniform"
+  },
+  "GaussianNB": {
+    "clf__var_smoothing": 0.3,
+    "pre__num__impute__strategy": "median"
+  },
+  "kNN": {
+    "clf__n_neighbors": 9,
+    "clf__p": 1,
+    "clf__weights": "uniform",
+    "pre__num__impute__add_indicator": true
+  }
+}

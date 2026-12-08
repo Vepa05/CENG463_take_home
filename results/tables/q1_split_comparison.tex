@@ -1,0 +1,13 @@
+\begin{tabular}{lllllll}
+\toprule
+scenario & method & mean |dev| y (pp) & 95th pct |dev| y (pp) & max |dev| y (pp) & mean |dev| Coma share (pp) & 95th pct |dev| Coma share (pp) \\
+\midrule
+full data (n=9,105) & random & 0.58 & 1.59 & 3.13 & 0.33 & 0.94 \\
+full data (n=9,105) & stratified (y) & 0.00 & 0.00 & 0.00 & 0.32 & 0.89 \\
+full data (n=9,105) & stratified (y x dzgroup) & 0.01 & 0.05 & 0.05 & 0.01 & 0.04 \\
+subsample (n=300) & random & 3.21 & 9.00 & 19.33 & -- & -- \\
+subsample (n=300) & stratified (y) & 0.36 & 1.00 & 1.00 & -- & -- \\
+5-fold CV on train & random & 0.92 & 2.29 & 3.81 & -- & -- \\
+5-fold CV on train & stratified (y) & 0.03 & 0.06 & 0.06 & -- & -- \\
+\bottomrule
+\end{tabular}

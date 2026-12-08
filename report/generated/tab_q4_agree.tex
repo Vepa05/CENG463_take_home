@@ -1,0 +1,10 @@
+\begin{tabular}{lrrl}
+\toprule
+model & \makecell[rb]{Spearman $\rho$\\{}(impurity vs perm.)} & \makecell[rb]{top-5\\{}overlap} & in impurity top 10, permutation $\approx 0$ \\
+\midrule
+Decision tree & 0.47 & 5 & \texttt{age, meanbp, pafi, urine} \\
+Random forest & 0.71 & 5 & \texttt{wblc, pafi} \\
+AdaBoost & 0.60 & 4 & \texttt{wblc, pafi, glucose} \\
+Gradient boosting & 0.70 & 5 & \texttt{meanbp, wblc, alb} \\
+\bottomrule
+\end{tabular}

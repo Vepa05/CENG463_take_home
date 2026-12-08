@@ -1,0 +1,4 @@
+[     0s] frozen selection verified (sha256 4d9bcaacf766...), lock taken; reruns so far: 0
+[    62s] all candidates refit and scored
+[    66s] TRAIN-only refits reproduce the Q5 VAL scores: yes
+[    67s] done

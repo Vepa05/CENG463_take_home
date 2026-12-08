@@ -1,0 +1,1441 @@
+{
+  "sizes": {
+    "train": 5463,
+    "val": 1821,
+    "features": 30
+  },
+  "tuning": [
+    {
+      "model": "Decision tree",
+      "configs": 1512,
+      "best configuration": "ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=6, min_samples_leaf=50",
+      "CV Macro-F1": 0.7647,
+      "sd": 0.0226,
+      "train Macro-F1": 0.7829,
+      "CV ROC-AUC": 0.8594,
+      "CV PR-AUC": 0.6904,
+      "search time (s)": 175.9684
+    },
+    {
+      "model": "Random forest",
+      "configs": 144,
+      "best configuration": "class_weight=balanced_subsample, max_depth=12, max_features=0.33, min_samples_leaf=5",
+      "CV Macro-F1": 0.7835,
+      "sd": 0.011,
+      "train Macro-F1": 0.9036,
+      "CV ROC-AUC": 0.8796,
+      "CV PR-AUC": 0.7337,
+      "search time (s)": 113.4286
+    },
+    {
+      "model": "AdaBoost",
+      "configs": 75,
+      "best configuration": "base.max_depth=2, learning_rate=0.1, n_estimators=800",
+      "CV Macro-F1": 0.7693,
+      "sd": 0.0159,
+      "train Macro-F1": 0.7784,
+      "CV ROC-AUC": 0.8792,
+      "CV PR-AUC": 0.7372,
+      "search time (s)": 99.3421
+    },
+    {
+      "model": "Gradient boosting",
+      "configs": 160,
+      "best configuration": "learning_rate=0.1, max_depth=2, n_estimators=400, subsample=1.0",
+      "CV Macro-F1": 0.7727,
+      "sd": 0.0128,
+      "train Macro-F1": 0.8393,
+      "CV ROC-AUC": 0.8739,
+      "CV PR-AUC": 0.7271,
+      "search time (s)": 154.1356
+    }
+  ],
+  "dt_criteria": {
+    "table": [
+      {
+        "criterion": "gini",
+        "best configuration": "ccp_alpha=0.0, class_weight=None, max_depth=6, min_samples_leaf=50",
+        "CV Macro-F1": 0.7647,
+        "sd": 0.0226,
+        "train Macro-F1": 0.7829,
+        "CV ROC-AUC": 0.8594,
+        "leaves": 34,
+        "depth": 6
+      },
+      {
+        "criterion": "entropy",
+        "best configuration": "ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10",
+        "CV Macro-F1": 0.7575,
+        "sd": 0.0201,
+        "train Macro-F1": 0.7737,
+        "CV ROC-AUC": 0.8521,
+        "leaves": 19,
+        "depth": 6
+      },
+      {
+        "criterion": "log_loss",
+        "best configuration": "ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10 (entropy-best settings rerun)",
+        "CV Macro-F1": 0.7575,
+        "sd": 0.0201,
+        "train Macro-F1": 0.7737,
+        "CV ROC-AUC": 0.8521,
+        "leaves": 19,
+        "depth": 6
+      }
+    ],
+    "log_loss_vs_entropy_max_abs_cv_diff": 0.0,
+    "log_loss_vs_entropy_identical_trees": "9/9",
+    "gini_vs_entropy_mean_abs_cv_diff": 0.009686537283005935,
+    "gini_vs_entropy_max_abs_cv_diff": 0.05784935803043256,
+    "gini_vs_entropy_share_of_configs_differing": 1.0
+  },
+  "dt_pruning_leaves": {
+    "0": "630",
+    "0.0002": "521",
+    "0.0005": "157",
+    "0.001": "23",
+    "0.002": "13",
+    "0.005": "6",
+    "0.01": "3"
+  },
+  "small_tree": {
+    "params": {
+      "clf__ccp_alpha": 0.0,
+      "clf__class_weight": "None",
+      "clf__criterion": "gini",
+      "clf__max_depth": 3,
+      "clf__min_samples_leaf": 50
+    },
+    "leaves": [
+      {
+        "leaf": "L1",
+        "depth": 3,
+        "rule": "aps <= 53.5 AND scoma <= 31.5 AND prg2m <= 0.53",
+        "n train": 824,
+        "% died train": 27.7,
+        "n val": 307,
+        "% died val": 31.9,
+        "predicts": "survived"
+      },
+      {
+        "leaf": "L2",
+        "depth": 3,
+        "rule": "aps <= 53.5 AND scoma <= 31.5 AND prg2m > 0.53",
+        "n train": 3018,
+        "% died train": 7.4,
+        "n val": 989,
+        "% died val": 7.7,
+        "predicts": "survived"
+      },
+      {
+        "leaf": "L3",
+        "depth": 3,
+        "rule": "aps <= 53.5 AND scoma > 31.5 AND prg6m <= 0.506",
+        "n train": 435,
+        "% died train": 56.8,
+        "n val": 164,
+        "% died val": 53.0,
+        "predicts": "died"
+      },
+      {
+        "leaf": "L4",
+        "depth": 3,
+        "rule": "aps <= 53.5 AND scoma > 31.5 AND prg6m > 0.506",
+        "n train": 134,
+        "% died train": 19.4,
+        "n val": 39,
+        "% died val": 25.6,
+        "predicts": "survived"
+      },
+      {
+        "leaf": "L5",
+        "depth": 3,
+        "rule": "aps > 53.5 AND adlp measured AND prg2m <= 0.725",
+        "n train": 57,
+        "% died train": 28.1,
+        "n val": 26,
+        "% died val": 23.1,
+        "predicts": "survived"
+      },
+      {
+        "leaf": "L6",
+        "depth": 3,
+        "rule": "aps > 53.5 AND adlp measured AND prg2m > 0.725",
+        "n train": 50,
+        "% died train": 12.0,
+        "n val": 14,
+        "% died val": 14.3,
+        "predicts": "survived"
+      },
+      {
+        "leaf": "L7",
+        "depth": 3,
+        "rule": "aps > 53.5 AND adlp missing AND prg6m <= 0.1375",
+        "n train": 293,
+        "% died train": 87.7,
+        "n val": 82,
+        "% died val": 86.6,
+        "predicts": "died"
+      },
+      {
+        "leaf": "L8",
+        "depth": 3,
+        "rule": "aps > 53.5 AND adlp missing AND prg6m > 0.1375",
+        "n train": 652,
+        "% died train": 63.2,
+        "n val": 200,
+        "% died val": 61.0,
+        "predicts": "died"
+      }
+    ]
+  },
+  "rf_trees": {
+    "tuned_n_estimators": 200,
+    "grid_cv_macro_f1": 0.7835250904882665,
+    "table": [
+      {
+        "trees": 10,
+        "OOB Macro-F1": 0.7531,
+        "OOB ROC-AUC": 0.8315,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8841,
+        "VAL Macro-F1": 0.7735,
+        "VAL ROC-AUC": 0.8675
+      },
+      {
+        "trees": 20,
+        "OOB Macro-F1": 0.762,
+        "OOB ROC-AUC": 0.8586,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8927,
+        "VAL Macro-F1": 0.7828,
+        "VAL ROC-AUC": 0.8734
+      },
+      {
+        "trees": 50,
+        "OOB Macro-F1": 0.7717,
+        "OOB ROC-AUC": 0.8732,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8981,
+        "VAL Macro-F1": 0.7786,
+        "VAL ROC-AUC": 0.8823
+      },
+      {
+        "trees": 100,
+        "OOB Macro-F1": 0.7788,
+        "OOB ROC-AUC": 0.8765,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8987,
+        "VAL Macro-F1": 0.7802,
+        "VAL ROC-AUC": 0.8849
+      },
+      {
+        "trees": 200,
+        "OOB Macro-F1": 0.7775,
+        "OOB ROC-AUC": 0.8796,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.9004,
+        "VAL Macro-F1": 0.7853,
+        "VAL ROC-AUC": 0.8874
+      },
+      {
+        "trees": 300,
+        "OOB Macro-F1": 0.7787,
+        "OOB ROC-AUC": 0.8805,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8982,
+        "VAL Macro-F1": 0.785,
+        "VAL ROC-AUC": 0.8873
+      },
+      {
+        "trees": 500,
+        "OOB Macro-F1": 0.7788,
+        "OOB ROC-AUC": 0.8814,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": NaN,
+        "VAL Macro-F1": NaN,
+        "VAL ROC-AUC": NaN
+      },
+      {
+        "trees": 1000,
+        "OOB Macro-F1": 0.7792,
+        "OOB ROC-AUC": 0.8814,
+        "rows with OOB vote %": 100.0,
+        "train Macro-F1": 0.8981,
+        "VAL Macro-F1": 0.7842,
+        "VAL ROC-AUC": 0.8876
+      }
+    ]
+  },
+  "rf_correlation": [
+    {
+      "max_features": "1",
+      "features per split": 1,
+      "corr. of tree P(died)": 0.2787,
+      "corr. of tree margins": 0.1617,
+      "strength s": 0.3416,
+      "single tree VAL Macro-F1": 0.6188,
+      "single tree sd": 0.056,
+      "single tree VAL ROC-AUC": 0.6964,
+      "forest VAL Macro-F1": 0.7605,
+      "forest VAL ROC-AUC": 0.8755,
+      "forest train Macro-F1": 0.8249
+    },
+    {
+      "max_features": "0.1",
+      "features per split": 5,
+      "corr. of tree P(died)": 0.4722,
+      "corr. of tree margins": 0.2731,
+      "strength s": 0.4608,
+      "single tree VAL Macro-F1": 0.6841,
+      "single tree sd": 0.0158,
+      "single tree VAL ROC-AUC": 0.7639,
+      "forest VAL Macro-F1": 0.7838,
+      "forest VAL ROC-AUC": 0.8885,
+      "forest train Macro-F1": 0.8696
+    },
+    {
+      "max_features": "sqrt",
+      "features per split": 7,
+      "corr. of tree P(died)": 0.4971,
+      "corr. of tree margins": 0.2946,
+      "strength s": 0.4787,
+      "single tree VAL Macro-F1": 0.6924,
+      "single tree sd": 0.013,
+      "single tree VAL ROC-AUC": 0.7686,
+      "forest VAL Macro-F1": 0.783,
+      "forest VAL ROC-AUC": 0.8888,
+      "forest train Macro-F1": 0.8758
+    },
+    {
+      "max_features": "0.25",
+      "features per split": 12,
+      "corr. of tree P(died)": 0.5189,
+      "corr. of tree margins": 0.3141,
+      "strength s": 0.4921,
+      "single tree VAL Macro-F1": 0.6985,
+      "single tree sd": 0.0127,
+      "single tree VAL ROC-AUC": 0.7715,
+      "forest VAL Macro-F1": 0.7797,
+      "forest VAL ROC-AUC": 0.8886,
+      "forest train Macro-F1": 0.8902
+    },
+    {
+      "max_features": "0.5",
+      "features per split": 25,
+      "corr. of tree P(died)": 0.5304,
+      "corr. of tree margins": 0.3313,
+      "strength s": 0.4998,
+      "single tree VAL Macro-F1": 0.7008,
+      "single tree sd": 0.0114,
+      "single tree VAL ROC-AUC": 0.7666,
+      "forest VAL Macro-F1": 0.7811,
+      "forest VAL ROC-AUC": 0.8841,
+      "forest train Macro-F1": 0.9047
+    },
+    {
+      "max_features": "0.75",
+      "features per split": 37,
+      "corr. of tree P(died)": 0.532,
+      "corr. of tree margins": 0.3403,
+      "strength s": 0.5036,
+      "single tree VAL Macro-F1": 0.7025,
+      "single tree sd": 0.0109,
+      "single tree VAL ROC-AUC": 0.763,
+      "forest VAL Macro-F1": 0.775,
+      "forest VAL ROC-AUC": 0.8821,
+      "forest train Macro-F1": 0.9079
+    },
+    {
+      "max_features": "1.0",
+      "features per split": 50,
+      "corr. of tree P(died)": 0.5271,
+      "corr. of tree margins": 0.3413,
+      "strength s": 0.5052,
+      "single tree VAL Macro-F1": 0.7024,
+      "single tree sd": 0.0116,
+      "single tree VAL ROC-AUC": 0.7586,
+      "forest VAL Macro-F1": 0.7716,
+      "forest VAL ROC-AUC": 0.8821,
+      "forest train Macro-F1": 0.9108
+    }
+  ],
+  "boosting_stages": [
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.05,
+      "best stage (CV Macro-F1)": 400,
+      "CV Macro-F1 at best stage": 0.7647,
+      "CV Macro-F1 at 1000": 0.7622,
+      "best stage (CV ROC-AUC)": 1000,
+      "CV ROC-AUC max": 0.8789,
+      "CV ROC-AUC at 1000": 0.8789
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.1,
+      "best stage (CV Macro-F1)": 800,
+      "CV Macro-F1 at best stage": 0.7693,
+      "CV Macro-F1 at 1000": 0.7683,
+      "best stage (CV ROC-AUC)": 1000,
+      "CV ROC-AUC max": 0.8792,
+      "CV ROC-AUC at 1000": 0.8792
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.3,
+      "best stage (CV Macro-F1)": 800,
+      "CV Macro-F1 at best stage": 0.7647,
+      "CV Macro-F1 at 1000": 0.7644,
+      "best stage (CV ROC-AUC)": 588,
+      "CV ROC-AUC max": 0.8783,
+      "CV ROC-AUC at 1000": 0.8773
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.5,
+      "best stage (CV Macro-F1)": 29,
+      "CV Macro-F1 at best stage": 0.7651,
+      "CV Macro-F1 at 1000": 0.7635,
+      "best stage (CV ROC-AUC)": 289,
+      "CV ROC-AUC max": 0.8743,
+      "CV ROC-AUC at 1000": 0.8726
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 1.0,
+      "best stage (CV Macro-F1)": 70,
+      "CV Macro-F1 at best stage": 0.7575,
+      "CV Macro-F1 at 1000": 0.7543,
+      "best stage (CV ROC-AUC)": 49,
+      "CV ROC-AUC max": 0.8667,
+      "CV ROC-AUC at 1000": 0.8628
+    },
+    {
+      "model": "Gradient boosting",
+      "learning_rate": 0.01,
+      "best stage (CV Macro-F1)": 702,
+      "CV Macro-F1 at best stage": 0.7672,
+      "CV Macro-F1 at 1000": 0.766,
+      "best stage (CV ROC-AUC)": 1000,
+      "CV ROC-AUC max": 0.8798,
+      "CV ROC-AUC at 1000": 0.8798
+    },
+    {
+      "model": "Gradient boosting",
+      "learning_rate": 0.05,
+      "best stage (CV Macro-F1)": 492,
+      "CV Macro-F1 at best stage": 0.7691,
+      "CV Macro-F1 at 1000": 0.7668,
+      "best stage (CV ROC-AUC)": 200,
+      "CV ROC-AUC max": 0.88,
+      "CV ROC-AUC at 1000": 0.8723
+    },
+    {
+      "model": "Gradient boosting",
+      "learning_rate": 0.1,
+      "best stage (CV Macro-F1)": 412,
+      "CV Macro-F1 at best stage": 0.7734,
+      "CV Macro-F1 at 1000": 0.7625,
+      "best stage (CV ROC-AUC)": 119,
+      "CV ROC-AUC max": 0.8794,
+      "CV ROC-AUC at 1000": 0.8655
+    },
+    {
+      "model": "Gradient boosting",
+      "learning_rate": 0.3,
+      "best stage (CV Macro-F1)": 24,
+      "CV Macro-F1 at best stage": 0.7707,
+      "CV Macro-F1 at 1000": 0.752,
+      "best stage (CV ROC-AUC)": 29,
+      "CV ROC-AUC max": 0.8799,
+      "CV ROC-AUC at 1000": 0.8497
+    },
+    {
+      "model": "Gradient boosting",
+      "learning_rate": 1.0,
+      "best stage (CV Macro-F1)": 4,
+      "CV Macro-F1 at best stage": 0.7667,
+      "CV Macro-F1 at 1000": 0.7377,
+      "best stage (CV ROC-AUC)": 8,
+      "CV ROC-AUC max": 0.8681,
+      "CV ROC-AUC at 1000": 0.8266
+    }
+  ],
+  "comparison": [
+    {
+      "model": "DT",
+      "rule": "oof threshold",
+      "threshold": 0.43,
+      "cv_f1": 0.7668,
+      "cv_sd": 0.0122,
+      "cv_auc": 0.8594,
+      "Accuracy": 0.8232,
+      "Balanced acc.": 0.7739,
+      "Macro-F1": 0.7716,
+      "ROC-AUC": 0.8495,
+      "PR-AUC": 0.6497,
+      "Brier": 0.1296,
+      "Log-loss": 0.433,
+      "P survived": 0.8841,
+      "R survived": 0.8762,
+      "F1 survived": 0.8801,
+      "P died": 0.655,
+      "R died": 0.6716,
+      "F1 died": 0.6632,
+      "fit_s": 0.0335,
+      "fit_all_s": 0.2175,
+      "inference_ms_per_1000": 2.5507,
+      "size": 34,
+      "Macro-F1 lo": 0.7482,
+      "Macro-F1 hi": 0.7925,
+      "ROC-AUC lo": 0.8286,
+      "ROC-AUC hi": 0.8691
+    },
+    {
+      "model": "RF",
+      "rule": "grid best",
+      "threshold": 0.5,
+      "cv_f1": 0.7835,
+      "cv_sd": 0.011,
+      "cv_auc": 0.8796,
+      "Accuracy": 0.8314,
+      "Balanced acc.": 0.7919,
+      "Macro-F1": 0.7853,
+      "ROC-AUC": 0.8874,
+      "PR-AUC": 0.7377,
+      "Brier": 0.12,
+      "Log-loss": 0.3779,
+      "P survived": 0.8959,
+      "R survived": 0.874,
+      "F1 survived": 0.8848,
+      "P died": 0.6634,
+      "R died": 0.7097,
+      "F1 died": 0.6858,
+      "fit_s": 1.7938,
+      "fit_all_s": 1.7938,
+      "inference_ms_per_1000": 17.374,
+      "size": 49514,
+      "Macro-F1 lo": 0.7627,
+      "Macro-F1 hi": 0.8059,
+      "ROC-AUC lo": 0.8707,
+      "ROC-AUC hi": 0.9026
+    },
+    {
+      "model": "AdaBoost",
+      "rule": "oof threshold",
+      "threshold": 0.44,
+      "cv_f1": 0.7775,
+      "cv_sd": 0.0132,
+      "cv_auc": 0.8792,
+      "Accuracy": 0.832,
+      "Balanced acc.": 0.7936,
+      "Macro-F1": 0.7864,
+      "ROC-AUC": 0.8848,
+      "PR-AUC": 0.7335,
+      "Brier": 0.1494,
+      "Log-loss": 0.4778,
+      "P survived": 0.8972,
+      "R survived": 0.8732,
+      "F1 survived": 0.885,
+      "P died": 0.6634,
+      "R died": 0.714,
+      "F1 died": 0.6878,
+      "fit_s": 7.1181,
+      "fit_all_s": 35.5667,
+      "inference_ms_per_1000": 62.5841,
+      "size": 3018,
+      "Macro-F1 lo": 0.764,
+      "Macro-F1 hi": 0.8069,
+      "ROC-AUC lo": 0.8673,
+      "ROC-AUC hi": 0.9002
+    },
+    {
+      "model": "GB",
+      "rule": "grid best",
+      "threshold": 0.5,
+      "cv_f1": 0.7727,
+      "cv_sd": 0.0128,
+      "cv_auc": 0.8739,
+      "Accuracy": 0.8342,
+      "Balanced acc.": 0.7552,
+      "Macro-F1": 0.7701,
+      "ROC-AUC": 0.8828,
+      "PR-AUC": 0.7261,
+      "Brier": 0.1174,
+      "Log-loss": 0.3693,
+      "P survived": 0.8653,
+      "R survived": 0.9192,
+      "F1 survived": 0.8914,
+      "P died": 0.7191,
+      "R died": 0.5911,
+      "F1 died": 0.6488,
+      "fit_s": 3.0604,
+      "fit_all_s": 3.0604,
+      "inference_ms_per_1000": 4.0956,
+      "size": 1590,
+      "Macro-F1 lo": 0.7468,
+      "Macro-F1 hi": 0.7923,
+      "ROC-AUC lo": 0.866,
+      "ROC-AUC hi": 0.8982
+    },
+    {
+      "model": "LR",
+      "rule": "oof threshold",
+      "threshold": 0.35,
+      "cv_f1": 0.7775,
+      "cv_sd": 0.0093,
+      "cv_auc": 0.8808,
+      "Accuracy": 0.8314,
+      "Balanced acc.": 0.7926,
+      "Macro-F1": 0.7856,
+      "ROC-AUC": 0.8865,
+      "PR-AUC": 0.7322,
+      "Brier": 0.1162,
+      "Log-loss": 0.3653,
+      "P survived": 0.8965,
+      "R survived": 0.8732,
+      "F1 survived": 0.8847,
+      "P died": 0.6627,
+      "R died": 0.7119,
+      "F1 died": 0.6864,
+      "fit_s": 0.0263,
+      "fit_all_s": 0.1639,
+      "inference_ms_per_1000": 2.8326,
+      "size": 61,
+      "Macro-F1 lo": 0.7636,
+      "Macro-F1 hi": 0.8055,
+      "ROC-AUC lo": 0.8696,
+      "ROC-AUC hi": 0.9017
+    },
+    {
+      "model": "DT3",
+      "rule": "grid best",
+      "threshold": 0.5,
+      "cv_f1": 0.7483,
+      "cv_sd": 0.0213,
+      "cv_auc": 0.8186,
+      "Accuracy": 0.8034,
+      "Balanced acc.": 0.7351,
+      "Macro-F1": 0.7393,
+      "ROC-AUC": 0.8117,
+      "PR-AUC": 0.5869,
+      "Brier": 0.1371,
+      "Log-loss": 0.4308,
+      "P survived": 0.8604,
+      "R survived": 0.8769,
+      "F1 survived": 0.8686,
+      "P died": 0.6278,
+      "R died": 0.5932,
+      "F1 died": 0.61,
+      "fit_s": 0.0222,
+      "fit_all_s": 0.0222,
+      "inference_ms_per_1000": 2.5072,
+      "size": 8,
+      "Macro-F1 lo": 0.7154,
+      "Macro-F1 hi": 0.7611,
+      "ROC-AUC lo": 0.7876,
+      "ROC-AUC hi": 0.833
+    }
+  ],
+  "finalized": {
+    "rule": "per model, the decision rule (0.5 vs OOF-chosen threshold) with the higher 5-fold CV Macro-F1 on TRAIN; VAL plays no part",
+    "models": {
+      "DT": {
+        "params": {
+          "clf__ccp_alpha": 0.0,
+          "clf__class_weight": null,
+          "clf__criterion": "gini",
+          "clf__max_depth": 6,
+          "clf__min_samples_leaf": 50
+        },
+        "decision_rule": "oof threshold",
+        "cv_macro_f1": 0.7667547936689892,
+        "cv_sd": 0.012221096752846381,
+        "threshold_on_full_train": 0.43
+      },
+      "RF": {
+        "params": {
+          "clf__class_weight": "balanced_subsample",
+          "clf__max_depth": 12,
+          "clf__max_features": 0.33,
+          "clf__min_samples_leaf": 5
+        },
+        "decision_rule": "grid best",
+        "cv_macro_f1": 0.7835250904882665,
+        "cv_sd": 0.010981352496019335,
+        "threshold_on_full_train": 0.5
+      },
+      "AdaBoost": {
+        "params": {
+          "clf__estimator__max_depth": 2,
+          "clf__learning_rate": 0.1,
+          "clf__n_estimators": 800
+        },
+        "decision_rule": "oof threshold",
+        "cv_macro_f1": 0.7775499441093995,
+        "cv_sd": 0.013189687965677573,
+        "threshold_on_full_train": 0.44
+      },
+      "GB": {
+        "params": {
+          "clf__learning_rate": 0.1,
+          "clf__max_depth": 2,
+          "clf__n_estimators": 400,
+          "clf__subsample": 1.0
+        },
+        "decision_rule": "grid best",
+        "cv_macro_f1": 0.7726937852694628,
+        "cv_sd": 0.012801571656410472,
+        "threshold_on_full_train": 0.5
+      }
+    },
+    "reference": {
+      "model": "LR",
+      "source": "results/q2_finalized.json",
+      "decision_rule": "oof threshold"
+    }
+  },
+  "individual_learners": {
+    "RF": {
+      "first_10_mean_auc": 0.7705927805907703,
+      "last_10_mean_auc": 0.7717461773316078,
+      "all_mean_auc": 0.7700234754871781,
+      "ensemble_auc": 0.8874150343631817
+    },
+    "AdaBoost": {
+      "first_10_mean_auc": 0.7752486933195966,
+      "last_10_mean_auc": 0.5205016898895604,
+      "all_mean_auc": 0.5433610191478937,
+      "ensemble_auc": 0.8848205199080297,
+      "weighted_error_first_10": 0.25900091142304643,
+      "weighted_error_last_10": 0.49508066654203164
+    },
+    "GB": {
+      "first_10_mean_auc": 0.7641966428365016,
+      "last_10_mean_auc": 0.512113178625724,
+      "all_mean_auc": 0.5483938176898141,
+      "ensemble_auc": 0.8828447940093731
+    }
+  },
+  "importance_agreement": [
+    {
+      "model": "Decision tree",
+      "Spearman (impurity vs permutation)": 0.471,
+      "top-5 overlap": 5,
+      "impurity top-10 but permutation ~0": "age, meanbp, pafi, urine"
+    },
+    {
+      "model": "Random forest",
+      "Spearman (impurity vs permutation)": 0.71,
+      "top-5 overlap": 5,
+      "impurity top-10 but permutation ~0": "wblc, pafi"
+    },
+    {
+      "model": "AdaBoost",
+      "Spearman (impurity vs permutation)": 0.598,
+      "top-5 overlap": 4,
+      "impurity top-10 but permutation ~0": "wblc, pafi, glucose"
+    },
+    {
+      "model": "Gradient boosting",
+      "Spearman (impurity vs permutation)": 0.701,
+      "top-5 overlap": 5,
+      "impurity top-10 but permutation ~0": "meanbp, wblc, alb"
+    }
+  ],
+  "importance_top": {
+    "DT": [
+      {
+        "feature": "aps",
+        "perm dAUC": 0.0887,
+        "impurity share": 0.5257
+      },
+      {
+        "feature": "adlp",
+        "perm dAUC": 0.0462,
+        "impurity share": 0.0924
+      },
+      {
+        "feature": "prg6m",
+        "perm dAUC": 0.036,
+        "impurity share": 0.0814
+      },
+      {
+        "feature": "prg2m",
+        "perm dAUC": 0.0328,
+        "impurity share": 0.0968
+      },
+      {
+        "feature": "scoma",
+        "perm dAUC": 0.0315,
+        "impurity share": 0.1742
+      },
+      {
+        "feature": "hday",
+        "perm dAUC": 0.0038,
+        "impurity share": 0.0072
+      },
+      {
+        "feature": "meanbp",
+        "perm dAUC": 0.0018,
+        "impurity share": 0.0123
+      },
+      {
+        "feature": "num.co",
+        "perm dAUC": 0.0,
+        "impurity share": 0.0
+      }
+    ],
+    "RF": [
+      {
+        "feature": "aps",
+        "perm dAUC": 0.0677,
+        "impurity share": 0.2171
+      },
+      {
+        "feature": "adlp",
+        "perm dAUC": 0.0356,
+        "impurity share": 0.1354
+      },
+      {
+        "feature": "prg2m",
+        "perm dAUC": 0.0206,
+        "impurity share": 0.1195
+      },
+      {
+        "feature": "scoma",
+        "perm dAUC": 0.0155,
+        "impurity share": 0.0756
+      },
+      {
+        "feature": "prg6m",
+        "perm dAUC": 0.01,
+        "impurity share": 0.0656
+      },
+      {
+        "feature": "hday",
+        "perm dAUC": 0.0086,
+        "impurity share": 0.0394
+      },
+      {
+        "feature": "age",
+        "perm dAUC": 0.0022,
+        "impurity share": 0.0275
+      },
+      {
+        "feature": "hrt",
+        "perm dAUC": 0.002,
+        "impurity share": 0.0238
+      }
+    ],
+    "AdaBoost": [
+      {
+        "feature": "aps",
+        "perm dAUC": 0.086,
+        "impurity share": 0.367
+      },
+      {
+        "feature": "adlp",
+        "perm dAUC": 0.0478,
+        "impurity share": 0.1719
+      },
+      {
+        "feature": "prg2m",
+        "perm dAUC": 0.0236,
+        "impurity share": 0.121
+      },
+      {
+        "feature": "scoma",
+        "perm dAUC": 0.0091,
+        "impurity share": 0.0648
+      },
+      {
+        "feature": "hday",
+        "perm dAUC": 0.0059,
+        "impurity share": 0.0284
+      },
+      {
+        "feature": "prg6m",
+        "perm dAUC": 0.0058,
+        "impurity share": 0.0322
+      },
+      {
+        "feature": "dzgroup",
+        "perm dAUC": 0.0035,
+        "impurity share": 0.0309
+      },
+      {
+        "feature": "age",
+        "perm dAUC": 0.0013,
+        "impurity share": 0.0102
+      }
+    ],
+    "GB": [
+      {
+        "feature": "aps",
+        "perm dAUC": 0.0891,
+        "impurity share": 0.3952
+      },
+      {
+        "feature": "adlp",
+        "perm dAUC": 0.0282,
+        "impurity share": 0.0955
+      },
+      {
+        "feature": "prg2m",
+        "perm dAUC": 0.0255,
+        "impurity share": 0.1638
+      },
+      {
+        "feature": "scoma",
+        "perm dAUC": 0.0185,
+        "impurity share": 0.1166
+      },
+      {
+        "feature": "hday",
+        "perm dAUC": 0.0081,
+        "impurity share": 0.0365
+      },
+      {
+        "feature": "prg6m",
+        "perm dAUC": 0.0059,
+        "impurity share": 0.0286
+      },
+      {
+        "feature": "dzgroup",
+        "perm dAUC": 0.0043,
+        "impurity share": 0.0118
+      },
+      {
+        "feature": "age",
+        "perm dAUC": 0.0037,
+        "impurity share": 0.0175
+      }
+    ],
+    "LR": [
+      {
+        "feature": "aps",
+        "perm dAUC": 0.0751,
+        "impurity share": NaN
+      },
+      {
+        "feature": "adlp",
+        "perm dAUC": 0.0274,
+        "impurity share": NaN
+      },
+      {
+        "feature": "scoma",
+        "perm dAUC": 0.0153,
+        "impurity share": NaN
+      },
+      {
+        "feature": "prg2m",
+        "perm dAUC": 0.015,
+        "impurity share": NaN
+      },
+      {
+        "feature": "prg6m",
+        "perm dAUC": 0.0086,
+        "impurity share": NaN
+      },
+      {
+        "feature": "age",
+        "perm dAUC": 0.0038,
+        "impurity share": NaN
+      },
+      {
+        "feature": "hday",
+        "perm dAUC": 0.0032,
+        "impurity share": NaN
+      },
+      {
+        "feature": "dzgroup",
+        "perm dAUC": 0.0027,
+        "impurity share": NaN
+      }
+    ]
+  },
+  "importance_noise": [
+    {
+      "model": "Random forest, sklearn defaults (fully grown)",
+      "noise column": "noise_cont",
+      "impurity share %": 3.12,
+      "impurity rank": 11.0,
+      "perm. VAL dAUC x100": -0.007,
+      "VAL sd": 0.063,
+      "perm. VAL rank": 26.0,
+      "perm. TRAIN dAUC x100": 0.002,
+      "perm. TRAIN rank": 9.0,
+      "perm. VAL share %": -0.046,
+      "perm. VAL share sd": 0.421,
+      "perm. TRAIN share %": 0.075,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "Random forest, sklearn defaults (fully grown)",
+      "noise column": "noise_bin",
+      "impurity share %": 0.498,
+      "impurity rank": 29.0,
+      "perm. VAL dAUC x100": -0.004,
+      "VAL sd": 0.021,
+      "perm. VAL rank": 25.0,
+      "perm. TRAIN dAUC x100": 0.0,
+      "perm. TRAIN rank": 30.0,
+      "perm. VAL share %": -0.025,
+      "perm. VAL share sd": 0.139,
+      "perm. TRAIN share %": 0.0,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "Random forest (tuned)",
+      "noise column": "noise_cont",
+      "impurity share %": 2.428,
+      "impurity rank": 8.0,
+      "perm. VAL dAUC x100": -0.053,
+      "VAL sd": 0.074,
+      "perm. VAL rank": 31.0,
+      "perm. TRAIN dAUC x100": 0.598,
+      "perm. TRAIN rank": 9.0,
+      "perm. VAL share %": -0.32,
+      "perm. VAL share sd": 0.444,
+      "perm. TRAIN share %": 1.86,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "Random forest (tuned)",
+      "noise column": "noise_bin",
+      "impurity share %": 0.324,
+      "impurity rank": 28.0,
+      "perm. VAL dAUC x100": -0.009,
+      "VAL sd": 0.023,
+      "perm. VAL rank": 29.0,
+      "perm. TRAIN dAUC x100": 0.09,
+      "perm. TRAIN rank": 27.0,
+      "perm. VAL share %": -0.055,
+      "perm. VAL share sd": 0.137,
+      "perm. TRAIN share %": 0.28,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "Gradient boosting (tuned)",
+      "noise column": "noise_cont",
+      "impurity share %": 0.961,
+      "impurity rank": 12.0,
+      "perm. VAL dAUC x100": -0.099,
+      "VAL sd": 0.071,
+      "perm. VAL rank": 32.0,
+      "perm. TRAIN dAUC x100": 0.344,
+      "perm. TRAIN rank": 11.0,
+      "perm. VAL share %": -0.521,
+      "perm. VAL share sd": 0.371,
+      "perm. TRAIN share %": 1.641,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "Gradient boosting (tuned)",
+      "noise column": "noise_bin",
+      "impurity share %": 0.104,
+      "impurity rank": 27.0,
+      "perm. VAL dAUC x100": 0.017,
+      "VAL sd": 0.05,
+      "perm. VAL rank": 21.0,
+      "perm. TRAIN dAUC x100": 0.103,
+      "perm. TRAIN rank": 25.0,
+      "perm. VAL share %": 0.087,
+      "perm. VAL share sd": 0.263,
+      "perm. TRAIN share %": 0.494,
+      "features used (impurity > 0)": 32,
+      "of": 32
+    },
+    {
+      "model": "AdaBoost (tuned)",
+      "noise column": "noise_cont",
+      "impurity share %": 0.0,
+      "impurity rank": 28.0,
+      "perm. VAL dAUC x100": 0.0,
+      "VAL sd": 0.0,
+      "perm. VAL rank": 22.0,
+      "perm. TRAIN dAUC x100": 0.0,
+      "perm. TRAIN rank": 27.0,
+      "perm. VAL share %": 0.0,
+      "perm. VAL share sd": 0.0,
+      "perm. TRAIN share %": 0.0,
+      "features used (impurity > 0)": 30,
+      "of": 32
+    },
+    {
+      "model": "AdaBoost (tuned)",
+      "noise column": "noise_bin",
+      "impurity share %": 0.451,
+      "impurity rank": 15.0,
+      "perm. VAL dAUC x100": 0.0,
+      "VAL sd": 0.0,
+      "perm. VAL rank": 22.0,
+      "perm. TRAIN dAUC x100": 0.0,
+      "perm. TRAIN rank": 27.0,
+      "perm. VAL share %": 0.0,
+      "perm. VAL share sd": 0.0,
+      "perm. TRAIN share %": 0.0,
+      "features used (impurity > 0)": 30,
+      "of": 32
+    },
+    {
+      "model": "Decision tree (tuned)",
+      "noise column": "noise_cont",
+      "impurity share %": 0.897,
+      "impurity rank": 7.0,
+      "perm. VAL dAUC x100": 0.027,
+      "VAL sd": 0.11,
+      "perm. VAL rank": 8.0,
+      "perm. TRAIN dAUC x100": 0.201,
+      "perm. TRAIN rank": 9.0,
+      "perm. VAL share %": 0.111,
+      "perm. VAL share sd": 0.453,
+      "perm. TRAIN share %": 0.691,
+      "features used (impurity > 0)": 12,
+      "of": 32
+    },
+    {
+      "model": "Decision tree (tuned)",
+      "noise column": "noise_bin",
+      "impurity share %": 0.0,
+      "impurity rank": 22.5,
+      "perm. VAL dAUC x100": 0.0,
+      "VAL sd": 0.0,
+      "perm. VAL rank": 18.5,
+      "perm. TRAIN dAUC x100": 0.0,
+      "perm. TRAIN rank": 22.5,
+      "perm. VAL share %": 0.0,
+      "perm. VAL share sd": 0.0,
+      "perm. TRAIN share %": 0.0,
+      "features used (impurity > 0)": 12,
+      "of": 32
+    }
+  ],
+  "importance_correlated": {
+    "prg2m_prg6m_r_train": 0.8937949661097246,
+    "table": [
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Decision tree",
+        "model key": "DT",
+        "permuted": "prg2m alone",
+        "dAUC x100": 3.612,
+        "sd": 0.529
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Decision tree",
+        "model key": "DT",
+        "permuted": "prg6m alone",
+        "dAUC x100": 3.558,
+        "sd": 0.855
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Decision tree",
+        "model key": "DT",
+        "permuted": "both jointly",
+        "dAUC x100": 7.692,
+        "sd": 1.022
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "prg2m alone",
+        "dAUC x100": 2.055,
+        "sd": 0.255
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "prg6m alone",
+        "dAUC x100": 1.021,
+        "sd": 0.182
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "both jointly",
+        "dAUC x100": 6.168,
+        "sd": 0.454
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "AdaBoost",
+        "model key": "AdaBoost",
+        "permuted": "prg2m alone",
+        "dAUC x100": 2.425,
+        "sd": 0.319
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "AdaBoost",
+        "model key": "AdaBoost",
+        "permuted": "prg6m alone",
+        "dAUC x100": 0.596,
+        "sd": 0.126
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "AdaBoost",
+        "model key": "AdaBoost",
+        "permuted": "both jointly",
+        "dAUC x100": 5.329,
+        "sd": 0.409
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "prg2m alone",
+        "dAUC x100": 2.581,
+        "sd": 0.288
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "prg6m alone",
+        "dAUC x100": 0.636,
+        "sd": 0.109
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "both jointly",
+        "dAUC x100": 5.444,
+        "sd": 0.408
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Logistic regression (Q2 ref.)",
+        "model key": "LR",
+        "permuted": "prg2m alone",
+        "dAUC x100": 1.569,
+        "sd": 0.184
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Logistic regression (Q2 ref.)",
+        "model key": "LR",
+        "permuted": "prg6m alone",
+        "dAUC x100": 0.928,
+        "sd": 0.152
+      },
+      {
+        "experiment": "natural pair (r = 0.89)",
+        "model": "Logistic regression (Q2 ref.)",
+        "model key": "LR",
+        "permuted": "both jointly",
+        "dAUC x100": 5.581,
+        "sd": 0.342
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "aps (model without copy)",
+        "dAUC x100": 6.898,
+        "sd": 0.548
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "aps alone (copy present)",
+        "dAUC x100": 1.781,
+        "sd": 0.232
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "copy alone",
+        "dAUC x100": 1.493,
+        "sd": 0.231
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Random forest",
+        "model key": "RF",
+        "permuted": "aps + copy jointly",
+        "dAUC x100": 8.384,
+        "sd": 0.56
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "aps (model without copy)",
+        "dAUC x100": 9.224,
+        "sd": 0.65
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "aps alone (copy present)",
+        "dAUC x100": 2.324,
+        "sd": 0.272
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "copy alone",
+        "dAUC x100": 1.833,
+        "sd": 0.265
+      },
+      {
+        "experiment": "exact copy of aps",
+        "model": "Gradient boosting",
+        "model key": "GB",
+        "permuted": "aps + copy jointly",
+        "dAUC x100": 9.206,
+        "sd": 0.668
+      }
+    ],
+    "duplicate_impurity": [
+      {
+        "model": "Random forest",
+        "aps impurity % (no copy)": 21.71,
+        "aps impurity % (with copy)": 15.39,
+        "copy impurity % (with copy)": 14.14,
+        "aps + copy %": 29.53
+      },
+      {
+        "model": "Gradient boosting",
+        "aps impurity % (no copy)": 39.52,
+        "aps impurity % (with copy)": 21.9,
+        "copy impurity % (with copy)": 17.63,
+        "aps + copy %": 39.52
+      }
+    ]
+  },
+  "q2_followup": {
+    "lr_errors_reproduced": true,
+    "table": [
+      {
+        "LR error": "all",
+        "category": "all LR errors",
+        "n": 307,
+        "Decision tree": 21.5,
+        "Random forest": 17.59,
+        "AdaBoost": 17.59,
+        "Gradient boosting": 24.1
+      },
+      {
+        "LR error": "FN",
+        "category": "borderline (|p - t| < 0.10)",
+        "n": 48,
+        "Decision tree": 29.17,
+        "Random forest": 29.17,
+        "AdaBoost": 33.33,
+        "Gradient boosting": 10.42
+      },
+      {
+        "LR error": "FN",
+        "category": "low-mortality disease group",
+        "n": 3,
+        "Decision tree": 33.33,
+        "Random forest": 0.0,
+        "AdaBoost": 0.0,
+        "Gradient boosting": 0.0
+      },
+      {
+        "LR error": "FN",
+        "category": "other",
+        "n": 13,
+        "Decision tree": 15.38,
+        "Random forest": 0.0,
+        "AdaBoost": 0.0,
+        "Gradient boosting": 0.0
+      },
+      {
+        "LR error": "FN",
+        "category": "sparse record (6+ labs/vitals missing)",
+        "n": 6,
+        "Decision tree": 16.67,
+        "Random forest": 16.67,
+        "AdaBoost": 16.67,
+        "Gradient boosting": 0.0
+      },
+      {
+        "LR error": "FN",
+        "category": "stable-looking at day 3 (APS < death median, no coma, prg2m >= 0.5)",
+        "n": 66,
+        "Decision tree": 0.0,
+        "Random forest": 0.0,
+        "AdaBoost": 3.03,
+        "Gradient boosting": 0.0
+      },
+      {
+        "LR error": "FP",
+        "category": "borderline (|p - t| < 0.10)",
+        "n": 64,
+        "Decision tree": 57.81,
+        "Random forest": 48.44,
+        "AdaBoost": 43.75,
+        "Gradient boosting": 73.44
+      },
+      {
+        "LR error": "FP",
+        "category": "high-acuity survivor (APS >= death median or coma)",
+        "n": 87,
+        "Decision tree": 6.9,
+        "Random forest": 4.6,
+        "AdaBoost": 3.45,
+        "Gradient boosting": 16.09
+      },
+      {
+        "LR error": "FP",
+        "category": "other",
+        "n": 7,
+        "Decision tree": 14.29,
+        "Random forest": 14.29,
+        "AdaBoost": 28.57,
+        "Gradient boosting": 42.86
+      },
+      {
+        "LR error": "FP",
+        "category": "pessimistic prognosis (metastatic or prg2m <= 0.25)",
+        "n": 12,
+        "Decision tree": 33.33,
+        "Random forest": 25.0,
+        "AdaBoost": 16.67,
+        "Gradient boosting": 41.67
+      },
+      {
+        "LR error": "FP",
+        "category": "sparse record (6+ labs/vitals missing)",
+        "n": 1,
+        "Decision tree": 0.0,
+        "Random forest": 0.0,
+        "AdaBoost": 0.0,
+        "Gradient boosting": 0.0
+      },
+      {
+        "LR error": "none",
+        "category": "LR correct: % the tree model gets wrong",
+        "n": 1514,
+        "Decision tree": 5.35,
+        "Random forest": 3.57,
+        "AdaBoost": 3.5,
+        "Gradient boosting": 4.56
+      }
+    ]
+  },
+  "runtime_s": 989.2,
+  "seed": 463
+}

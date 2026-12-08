@@ -1,0 +1,35 @@
+\begin{tabular}{lllllllllll}
+\toprule
+scenario & procedure & model & CV AUC & CV AUC sd & CV Macro-F1 & CV Macro-F1 sd & VAL AUC & VAL Macro-F1 & optimism (CV-VAL AUC) & optimism (CV-VAL F1) \\
+\midrule
+reference & VALID: preprocessing inside CV & LR & 0.880 & 0.009 & 0.765 & 0.013 & 0.887 & 0.766 & -0.007 & -0.001 \\
+I0 global preprocessing & INVALID: impute/scale fit on train+val before CV & LR & 0.880 & 0.009 & 0.764 & 0.013 & 0.887 & 0.767 & -0.007 & -0.002 \\
+I1 selection on pure noise & VALID: SelectKBest inside CV & LR & 0.515 & 0.014 & 0.430 & 0.004 & 0.501 & 0.429 & 0.014 & 0.001 \\
+I1 selection on pure noise & INVALID: SelectKBest fit on all train rows before CV & LR & 0.605 & 0.022 & 0.430 & 0.003 & 0.501 & 0.429 & 0.104 & 0.001 \\
+reference & VALID: preprocessing inside CV & HistGB & 0.870 & 0.012 & 0.753 & 0.006 & 0.881 & 0.767 & -0.011 & -0.014 \\
+I2 + slos (length of stay) & INVALID: post-outcome / model-derived feature & LR & 0.880 & 0.011 & 0.778 & 0.007 & 0.886 & 0.777 & -0.006 & 0.001 \\
+I2 + slos (length of stay) & INVALID: post-outcome / model-derived feature & HistGB & 0.893 & 0.010 & 0.789 & 0.007 & 0.893 & 0.785 & 0.000 & 0.003 \\
+I2 + d.time & INVALID: post-outcome / model-derived feature & LR & 0.978 & 0.002 & 0.909 & 0.002 & 0.977 & 0.911 & 0.001 & -0.002 \\
+I2 + d.time & INVALID: post-outcome / model-derived feature & HistGB & 0.983 & 0.002 & 0.921 & 0.009 & 0.983 & 0.922 & -0.000 & -0.001 \\
+I2 + death & INVALID: post-outcome / model-derived feature & LR & 0.933 & 0.005 & 0.830 & 0.009 & 0.935 & 0.827 & -0.002 & 0.003 \\
+I2 + death & INVALID: post-outcome / model-derived feature & HistGB & 0.929 & 0.007 & 0.815 & 0.013 & 0.928 & 0.817 & 0.001 & -0.002 \\
+I2 + dnrday & INVALID: post-outcome / model-derived feature & LR & 0.883 & 0.011 & 0.782 & 0.011 & 0.887 & 0.784 & -0.004 & -0.002 \\
+I2 + dnrday & INVALID: post-outcome / model-derived feature & HistGB & 0.887 & 0.012 & 0.787 & 0.007 & 0.892 & 0.775 & -0.005 & 0.011 \\
+I2 + raw dnr & INVALID: post-outcome / model-derived feature & LR & 0.926 & 0.007 & 0.838 & 0.010 & 0.929 & 0.827 & -0.003 & 0.011 \\
+I2 + raw dnr & INVALID: post-outcome / model-derived feature & HistGB & 0.926 & 0.007 & 0.834 & 0.008 & 0.928 & 0.832 & -0.002 & 0.002 \\
+I2 + charges, totcst, totmcst & INVALID: post-outcome / model-derived feature & LR & 0.881 & 0.009 & 0.774 & 0.011 & 0.886 & 0.766 & -0.006 & 0.008 \\
+I2 + charges, totcst, totmcst & INVALID: post-outcome / model-derived feature & HistGB & 0.881 & 0.009 & 0.761 & 0.004 & 0.890 & 0.764 & -0.009 & -0.003 \\
+I2 + avtisst & INVALID: post-outcome / model-derived feature & LR & 0.908 & 0.007 & 0.809 & 0.009 & 0.913 & 0.800 & -0.005 & 0.009 \\
+I2 + avtisst & INVALID: post-outcome / model-derived feature & HistGB & 0.904 & 0.008 & 0.805 & 0.012 & 0.913 & 0.815 & -0.009 & -0.010 \\
+I2 + sfdm2 & INVALID: post-outcome / model-derived feature & LR & 0.972 & 0.003 & 0.903 & 0.007 & 0.970 & 0.900 & 0.002 & 0.002 \\
+I2 + sfdm2 & INVALID: post-outcome / model-derived feature & HistGB & 0.970 & 0.004 & 0.899 & 0.009 & 0.967 & 0.896 & 0.003 & 0.003 \\
+I2 + surv2m, surv6m, sps & INVALID: post-outcome / model-derived feature & LR & 0.884 & 0.007 & 0.767 & 0.013 & 0.891 & 0.780 & -0.007 & -0.012 \\
+I2 + surv2m, surv6m, sps & INVALID: post-outcome / model-derived feature & HistGB & 0.877 & 0.008 & 0.764 & 0.012 & 0.885 & 0.767 & -0.008 & -0.003 \\
+I3 oversampling & VALID: oversample inside each training fold & LR & 0.879 & 0.010 & 0.766 & 0.008 & 0.888 & 0.773 & -0.009 & -0.007 \\
+I3 oversampling & INVALID: oversample all train rows, then CV & LR & 0.884 & 0.007 & 0.807 & 0.009 & 0.888 & 0.773 & -0.004 & 0.033 \\
+I3 oversampling & VALID: oversample inside each training fold & kNN (k=5) & 0.785 & 0.010 & 0.699 & 0.013 & 0.781 & 0.683 & 0.004 & 0.016 \\
+I3 oversampling & INVALID: oversample all train rows, then CV & kNN (k=5) & 0.876 & 0.008 & 0.791 & 0.008 & 0.774 & 0.673 & 0.102 & 0.118 \\
+I3 oversampling & VALID: oversample inside each training fold & Tree (unpruned) & 0.691 & 0.010 & 0.692 & 0.010 & 0.656 & 0.658 & 0.035 & 0.035 \\
+I3 oversampling & INVALID: oversample all train rows, then CV & Tree (unpruned) & 0.882 & 0.013 & 0.882 & 0.013 & 0.665 & 0.668 & 0.217 & 0.213 \\
+\bottomrule
+\end{tabular}

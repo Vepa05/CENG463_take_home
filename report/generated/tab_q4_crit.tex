@@ -1,0 +1,9 @@
+\begin{tabularx}{\linewidth}{lLrrrrr}
+\toprule
+criterion & best configuration & CV Macro-F1 & \makecell[rb]{train\\{}Macro-F1} & \makecell[rb]{CV\\{}ROC-AUC} & leaves & depth \\
+\midrule
+gini & ccp\_alpha=0.0, class\_weight=None, max\_depth=6, min\_samples\_leaf=50 & 0.7647 $\pm$ 0.023 & 0.783 & 0.859 & 34 & 6 \\
+entropy & ccp\_alpha=0.002, class\_weight=None, max\_depth=6, min\_samples\_leaf=10 & 0.7575 $\pm$ 0.020 & 0.774 & 0.852 & 19 & 6 \\
+log\_loss & ccp\_alpha=0.002, class\_weight=None, max\_depth=6, min\_samples\_leaf=10 (entropy-best settings rerun) & 0.7575 $\pm$ 0.020 & 0.774 & 0.852 & 19 & 6 \\
+\bottomrule
+\end{tabularx}

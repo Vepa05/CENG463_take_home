@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{VAL Macro-F1, Gaussian noise (in TRAIN sd)} &  &  &  \\
+\cmidrule(lr){2-6}
+model & 0 sd & 0.1 sd & 0.25 sd & 0.5 sd & 1 sd & \makecell[rb]{mean\\{}drop} & \makecell[rb]{recall died\\{}clean} & \makecell[rb]{recall died\\{}at max.} \\
+\midrule
+Logistic regression & 0.786 & 0.786 $\pm$ 0.001 & 0.785 $\pm$ 0.001 & 0.784 $\pm$ 0.003 & 0.784 $\pm$ 0.003 & 0.001 & 0.71 & 0.71 \\
+Categorical NB & 0.760 & 0.760 $\pm$ 0.001 & 0.760 $\pm$ 0.002 & 0.760 $\pm$ 0.002 & 0.757 $\pm$ 0.003 & 0.001 & 0.68 & 0.70 \\
+k-NN & 0.748 & 0.750 $\pm$ 0.003 & 0.749 $\pm$ 0.004 & 0.746 $\pm$ 0.003 & 0.741 $\pm$ 0.007 & 0.002 & 0.75 & 0.74 \\
+Decision tree & 0.772 & 0.772 $\pm$ 0.000 & 0.772 $\pm$ 0.000 & 0.772 $\pm$ 0.000 & 0.772 $\pm$ 0.000 & 0.000 & 0.67 & 0.67 \\
+Random forest & 0.785 & 0.784 $\pm$ 0.001 & 0.785 $\pm$ 0.002 & 0.783 $\pm$ 0.003 & 0.784 $\pm$ 0.004 & 0.001 & 0.71 & 0.69 \\
+AdaBoost & 0.786 & 0.787 $\pm$ 0.001 & 0.787 $\pm$ 0.002 & 0.787 $\pm$ 0.002 & 0.787 $\pm$ 0.002 & 0.000 & 0.71 & 0.72 \\
+Gradient boosting & 0.770 & 0.770 $\pm$ 0.003 & 0.766 $\pm$ 0.003 & 0.760 $\pm$ 0.004 & 0.748 $\pm$ 0.006 & 0.009 & 0.59 & 0.54 \\
+\midrule
+LR without missing indicators (diagnostic) & 0.784 & 0.785 $\pm$ 0.001 & 0.785 $\pm$ 0.002 & 0.784 $\pm$ 0.003 & 0.782 $\pm$ 0.004 & 0.000 & 0.69 & 0.69 \\
+\bottomrule
+\end{tabular}

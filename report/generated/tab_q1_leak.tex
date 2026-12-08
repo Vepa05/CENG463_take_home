@@ -1,0 +1,21 @@
+\begin{tabularx}{\linewidth}{P{2.1cm}Llrrrrr}
+\toprule
+experiment & procedure & model & \makecell[rb]{CV\\{}AUC} & \makecell[rb]{VAL\\{}AUC} & \makecell[rb]{CV\\{}Macro-F1} & \makecell[rb]{VAL\\{}Macro-F1} & \makecell[rb]{CV $-$ VAL\\{}Macro-F1} \\
+\midrule
+reference & valid: preprocessing inside CV & LR & 0.880 & 0.887 & 0.765 & 0.766 & \textminus{}0.001 \\
+\midrule
+I0 global preprocessing & \textbf{INVALID}: impute/scale fit on train+val before CV & LR & 0.880 & 0.887 & 0.764 & 0.767 & \textminus{}0.002 \\
+\midrule
+I1 selection on pure noise & valid: SelectKBest inside CV & LR & 0.515 & 0.501 & 0.430 & 0.429 & +0.001 \\
+ & \textbf{INVALID}: SelectKBest fit on all train rows before CV & LR & 0.605 & 0.501 & 0.430 & 0.429 & +0.001 \\
+\midrule
+reference & valid: preprocessing inside CV & HistGB & 0.870 & 0.881 & 0.753 & 0.767 & \textminus{}0.014 \\
+\midrule
+I3 oversampling & valid: oversample inside each training fold & LR & 0.879 & 0.888 & 0.766 & 0.773 & \textminus{}0.007 \\
+ & \textbf{INVALID}: oversample all train rows, then CV & LR & 0.884 & 0.888 & 0.807 & 0.773 & +0.033 \\
+ & valid: oversample inside each training fold & kNN (k=5) & 0.785 & 0.781 & 0.699 & 0.683 & +0.016 \\
+ & \textbf{INVALID}: oversample all train rows, then CV & kNN (k=5) & 0.876 & 0.774 & 0.791 & 0.673 & +0.118 \\
+ & valid: oversample inside each training fold & Tree (unpruned) & 0.691 & 0.656 & 0.692 & 0.658 & +0.035 \\
+ & \textbf{INVALID}: oversample all train rows, then CV & Tree (unpruned) & 0.882 & 0.665 & 0.882 & 0.668 & +0.213 \\
+\bottomrule
+\end{tabularx}

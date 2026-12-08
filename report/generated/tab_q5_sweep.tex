@@ -1,0 +1,12 @@
+\begin{tabularx}{\linewidth}{lrrL}
+\toprule
+\makecell[lb]{criterion swept 0 $\to$ 1\\{}(others rescaled)} & \makecell[rb]{base\\{}weight} & \makecell[rb]{LR wins for\\{}weight in} & winner changes to \\
+\midrule
+performance & 0.35 & [0.320, 0.620] & Decision tree from 0.275; Logistic regression from 0.320; Random forest from 0.625 \\
+interpretability & 0.20 & [0.145, 1.000] & Decision tree from 0.130; Logistic regression from 0.145 \\
+robustness & 0.15 & [0.000, 0.160] & Decision tree from 0.165 \\
+implementation complexity & 0.15 & [0.000, 0.210] & Categorical NB from 0.215 \\
+inference cost & 0.10 & [0.000, 0.320] & Decision tree from 0.325; Categorical NB from 0.355 \\
+training cost & 0.05 & [0.000, 0.120] & Categorical NB from 0.125 \\
+\bottomrule
+\end{tabularx}

@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+model & \makecell[rb]{learning\\{}rate} & \makecell[rb]{best stage\\{}(Macro-F1)} & \makecell[rb]{CV Macro-F1\\{}at best} & \makecell[rb]{CV Macro-F1\\{}at 1000} & \makecell[rb]{best stage\\{}(ROC-AUC)} & \makecell[rb]{CV ROC-AUC\\{}max} & \makecell[rb]{CV ROC-AUC\\{}at 1000} \\
+\midrule
+AdaBoost & 0.05 & 400 & 0.765 & 0.762 & 1,000 & 0.879 & 0.879 \\
+ & 0.10 & 800 & 0.769 & 0.768 & 1,000 & 0.879 & 0.879 \\
+ & 0.30 & 800 & 0.765 & 0.764 & 588 & 0.878 & 0.877 \\
+ & 0.50 & 29 & 0.765 & 0.763 & 289 & 0.874 & 0.873 \\
+ & 1.00 & 70 & 0.757 & 0.754 & 49 & 0.867 & 0.863 \\
+\midrule
+Gradient boosting & 0.01 & 702 & 0.767 & 0.766 & 1,000 & 0.880 & 0.880 \\
+ & 0.05 & 492 & 0.769 & 0.767 & 200 & 0.880 & 0.872 \\
+ & 0.10 & 412 & 0.773 & 0.762 & 119 & 0.879 & 0.866 \\
+ & 0.30 & 24 & 0.771 & 0.752 & 29 & 0.880 & 0.850 \\
+ & 1.00 & 4 & 0.767 & 0.738 & 8 & 0.868 & 0.827 \\
+\bottomrule
+\end{tabular}

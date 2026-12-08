@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+max\_features & \makecell[rb]{features\\{}per split} & \makecell[rb]{corr.\ of tree\\{}P(died)} & \makecell[rb]{corr.\ of tree\\{}margins} & \makecell[rb]{strength\\{}$s$} & \makecell[rb]{single tree\\{}VAL Macro-F1} & \makecell[rb]{forest VAL\\{}Macro-F1} & \makecell[rb]{forest VAL\\{}ROC-AUC} & \makecell[rb]{forest train\\{}Macro-F1} \\
+\midrule
+1 & 1 & 0.279 & 0.162 & 0.342 & 0.619 $\pm$ 0.056 & 0.760 & 0.875 & 0.825 \\
+0.1 & 5 & 0.472 & 0.273 & 0.461 & 0.684 $\pm$ 0.016 & 0.784 & 0.888 & 0.870 \\
+sqrt & 7 & 0.497 & 0.295 & 0.479 & 0.692 $\pm$ 0.013 & 0.783 & 0.889 & 0.876 \\
+0.25 & 12 & 0.519 & 0.314 & 0.492 & 0.699 $\pm$ 0.013 & 0.780 & 0.889 & 0.890 \\
+0.5 & 25 & 0.530 & 0.331 & 0.500 & 0.701 $\pm$ 0.011 & 0.781 & 0.884 & 0.905 \\
+0.75 & 37 & 0.532 & 0.340 & 0.504 & 0.703 $\pm$ 0.011 & 0.775 & 0.882 & 0.908 \\
+1.0 & 50 & 0.527 & 0.341 & 0.505 & 0.702 $\pm$ 0.012 & 0.772 & 0.882 & 0.911 \\
+\bottomrule
+\end{tabular}

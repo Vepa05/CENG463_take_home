@@ -1,0 +1,18 @@
+\begin{tabular}{lllllll}
+\toprule
+LR error & category & n & Decision tree & Random forest & AdaBoost & Gradient boosting \\
+\midrule
+all & all LR errors & 307 & 21.5 & 17.6 & 17.6 & 24.1 \\
+FN & borderline (|p - t| < 0.10) & 48 & 29.2 & 29.2 & 33.3 & 10.4 \\
+FN & low-mortality disease group & 3 & 33.3 & 0.0 & 0.0 & 0.0 \\
+FN & other & 13 & 15.4 & 0.0 & 0.0 & 0.0 \\
+FN & sparse record (6+ labs/vitals missing) & 6 & 16.7 & 16.7 & 16.7 & 0.0 \\
+FN & stable-looking at day 3 (APS < death median, no coma, prg2m >= 0.5) & 66 & 0.0 & 0.0 & 3.0 & 0.0 \\
+FP & borderline (|p - t| < 0.10) & 64 & 57.8 & 48.4 & 43.8 & 73.4 \\
+FP & high-acuity survivor (APS >= death median or coma) & 87 & 6.9 & 4.6 & 3.4 & 16.1 \\
+FP & other & 7 & 14.3 & 14.3 & 28.6 & 42.9 \\
+FP & pessimistic prognosis (metastatic or prg2m <= 0.25) & 12 & 33.3 & 25.0 & 16.7 & 41.7 \\
+FP & sparse record (6+ labs/vitals missing) & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+none & LR correct: \% the tree model gets wrong & 1514 & 5.4 & 3.6 & 3.5 & 4.6 \\
+\bottomrule
+\end{tabular}

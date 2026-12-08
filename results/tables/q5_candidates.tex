@@ -1,0 +1,13 @@
+\begin{tabular}{lllll}
+\toprule
+model & rule & hyperparameters & selected in & CV Macro-F1 at selection \\
+\midrule
+Logistic regression & OOF-chosen threshold & C=0.01, class\_weight=balanced, pre\_\_num\_\_impute\_\_strategy=median & Q2 & 0.7775 \\
+Categorical NB & threshold 0.5 & alpha=10.0, pre\_\_n\_bins=3, pre\_\_strategy=uniform & Q2 & 0.7610 \\
+k-NN & in-fold undersampling & n\_neighbors=9, p=1, weights=uniform, pre\_\_num\_\_impute\_\_add\_indicator=True & Q2 & 0.7372 \\
+Decision tree & OOF-chosen threshold & ccp\_alpha=0.0, class\_weight=None, criterion=gini, max\_depth=6, min\_samples\_leaf=50 & Q4 & 0.7668 \\
+Random forest & threshold 0.5 & class\_weight=balanced\_subsample, max\_depth=12, max\_features=0.33, min\_samples\_leaf=5 & Q4 & 0.7835 \\
+AdaBoost & OOF-chosen threshold & base.max\_depth=2, learning\_rate=0.1, n\_estimators=800 & Q4 & 0.7775 \\
+Gradient boosting & threshold 0.5 & learning\_rate=0.1, max\_depth=2, n\_estimators=400, subsample=1.0 & Q4 & 0.7727 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,61 @@
+\section{Methods and experimental design (Questions 1--5)}
+\label{sec:methods}
+
+\subsection{Shared conventions}
+\label{sec:m-shared}
+Every model is a scikit-learn~\cite{pedregosa2011} \code{Pipeline} that starts with the preprocessor of its
+model family, so all fitted statistics were relearned in every fit. Classifiers were tuned and selected on
+Macro-F1, which gives both classes equal weight. Accuracy, balanced accuracy, ROC-AUC, PR-AUC and Brier
+score were reported as well. Regressors used RMSE, along with MAE and $R^2$. The search was done with
+\code{GridSearchCV} using \R{m.folds}-fold CV on TRAIN, and grids whose best value landed on an edge were
+widened. The optional \emph{out-of-fold threshold} was chosen inside each fit by an inner \R{m.folds}-fold CV
+over $\{\R{m.thr.lo},\dots,\R{m.thr.hi}\}$, so the outer CV around it stayed honest. A single seed
+(\R{seed}) controlled all randomness.
+
+\subsection{Question 2: linear, probabilistic and distance-based classifiers}
+\label{sec:m-q2}
+The models were a majority-class dummy, L2 logistic regression (tuning $C$, class weights, and median vs
+clinical-normal imputation), categorical naive Bayes on binned features with missing values as their own bin
+(tuning the number of bins, the binning rule and the smoothing $\alpha$), and $k$-NN on standardized one-hot
+inputs (tuning $k$, the weighting, $p\in\{1,2\}$, and whether the indicators enter the distance). Gaussian
+NB was included only as a reference, because \R{q2.nb.skewed} of the \R{q2.nb.numeric} numeric features are
+skewed and most of its inputs are 0/1. On VAL its log-loss was \R{q2.nbv.gnb.logloss}, compared with
+\R{q2.nbv.cnb.logloss} for categorical NB. For imbalance (Q2d), the following options were compared one at
+a time inside the folds: class weights or a uniform prior, in-fold over- or undersampling
+(\code{imblearn}~\cite{lemaitre2017}), and the out-of-fold threshold. The option with the best CV Macro-F1
+became the finalized form of each model.
+
+\subsection{Question 3: regression models}
+\label{sec:m-q3}
+The models were a dummy, OLS, Ridge~\cite{hoerl1970}, Lasso~\cite{tibshirani1996}, a regression tree and a
+random forest, all placed after a \code{StandardScaler}. Along with the CV-best penalty, the
+\emph{one-standard-error} penalty~\cite{hastie2009} is also reported. The selection rule was fixed in advance
+as the lowest GroupKFold CV RMSE.
+
+\subsection{Question 4: trees and ensembles}
+\label{sec:m-q4}
+All tree models shared the same preprocessing, namely median imputation with indicators, ordinal categories
+and no scaling. The models were a decision tree (CART~\cite{breiman1984}, tuning the criterion, depth, leaf
+size, pruning $\alpha$ and class weights), a random forest~\cite{breiman2001} (depth, \code{max\_features},
+leaf size and class weights, with the number of trees studied separately using OOB curves up to
+\R{m.q4.nmax}), AdaBoost~\cite{freund1997,zhu2009} and gradient boosting~\cite{friedman2001} (rounds,
+learning rate, depth and subsampling). Each model then chose between threshold 0.5 and the out-of-fold
+threshold using CV. Importance was measured in two ways, impurity importance on TRAIN and permutation
+importance on VAL (\R{m.q4.perm} repeats, measured as the drop in ROC-AUC), with a pure-noise column added as
+a control.
+
+\subsection{Question 5: candidates, robustness, statistics and selection}
+\label{sec:m-q5}
+One frozen candidate was taken from each model family in Q2 and Q4 (Table~\ref{tab:cand}). Q5a used
+repeated stratified CV (\R{m.q5.splits}$\times$\R{m.q5.repeats}, with new folds). For Q5b, lab and
+vital-sign values on VAL were blanked at random (\R{m.q5.missing}\%, with the same nested masks for all
+models), and Gaussian noise was also added. Q5c used a paired patient bootstrap (B = \R{m.q5.b}), and Q5d
+used a six-criterion decision table with weights fixed before scoring. For Q5e, everything was written to
+\code{frozen\_selection.json} together with the estimator hashes before TEST was opened.
+
+\begin{table}[ht]
+\centering
+\caption{The seven frozen candidates, with hyperparameters as built and the CV Macro-F1 that selected them.}
+\label{tab:cand}
+\xtab[\footnotesize]{q5_cand}
+\end{table}

@@ -1,0 +1,14 @@
+\begin{tabularx}{\linewidth}{lLrrrrl}
+\toprule
+leaf & decision path (numeric splits on median-imputed values) & \makecell[rb]{n\\{}TRAIN} & \makecell[rb]{\% died\\{}TRAIN} & \makecell[rb]{n\\{}VAL} & \makecell[rb]{\% died\\{}VAL} & predicts \\
+\midrule
+L1 & aps $\le$ 53.5 $\wedge$ scoma $\le$ 31.5 $\wedge$ prg2m $\le$ 0.53 & 824 & 27.7 & 307 & 31.9 & survived \\
+L2 & aps $\le$ 53.5 $\wedge$ scoma $\le$ 31.5 $\wedge$ prg2m $>$ 0.53 & 3,018 & 7.4 & 989 & 7.7 & survived \\
+L3 & aps $\le$ 53.5 $\wedge$ scoma $>$ 31.5 $\wedge$ prg6m $\le$ 0.506 & 435 & 56.8 & 164 & 53.0 & died \\
+L4 & aps $\le$ 53.5 $\wedge$ scoma $>$ 31.5 $\wedge$ prg6m $>$ 0.506 & 134 & 19.4 & 39 & 25.6 & survived \\
+L5 & aps $>$ 53.5 $\wedge$ adlp measured $\wedge$ prg2m $\le$ 0.725 & 57 & 28.1 & 26 & 23.1 & survived \\
+L6 & aps $>$ 53.5 $\wedge$ adlp measured $\wedge$ prg2m $>$ 0.725 & 50 & 12.0 & 14 & 14.3 & survived \\
+L7 & aps $>$ 53.5 $\wedge$ adlp missing $\wedge$ prg6m $\le$ 0.1375 & 293 & 87.7 & 82 & 86.6 & died \\
+L8 & aps $>$ 53.5 $\wedge$ adlp missing $\wedge$ prg6m $>$ 0.1375 & 652 & 63.2 & 200 & 61.0 & died \\
+\bottomrule
+\end{tabularx}

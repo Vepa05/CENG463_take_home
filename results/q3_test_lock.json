@@ -1,0 +1,6 @@
+{
+  "frozen_sha256": "d0af9fe4839a7178186e1d5a7bdd91bbbcb55756fdeaca774f36d1166a1c7da4",
+  "first_run": "2026-12-05T17:19:42",
+  "reruns": [],
+  "note": "Q3 TEST partition unlocked once; re-runs only with the identical frozen file"
+}

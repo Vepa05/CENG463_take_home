@@ -1,0 +1,4 @@
+criterion,best configuration,CV Macro-F1,sd,train Macro-F1,CV ROC-AUC,leaves,depth
+gini,"ccp_alpha=0.0, class_weight=None, max_depth=6, min_samples_leaf=50",0.7647051573239484,0.022567974913568885,0.7829307687786226,0.8593702621294703,34,6
+entropy,"ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10",0.7574528417840894,0.02007055447557801,0.7736632704041607,0.8521415469570413,19,6
+log_loss,"ccp_alpha=0.002, class_weight=None, max_depth=6, min_samples_leaf=10 (entropy-best settings rerun)",0.7574528417840894,0.02007055447557801,0.7736632704041607,0.8521415469570413,19,6

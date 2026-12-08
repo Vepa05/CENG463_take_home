@@ -1,0 +1,14 @@
+\begin{tabular}{lllllll}
+\toprule
+leaf & rule & n train & \% died train & n val & \% died val & predicts \\
+\midrule
+L1 & aps <= 53.5 AND scoma <= 31.5 AND prg2m <= 0.53 & 824 & 27.7 & 307 & 31.9 & survived \\
+L2 & aps <= 53.5 AND scoma <= 31.5 AND prg2m > 0.53 & 3018 & 7.4 & 989 & 7.7 & survived \\
+L3 & aps <= 53.5 AND scoma > 31.5 AND prg6m <= 0.506 & 435 & 56.8 & 164 & 53.0 & died \\
+L4 & aps <= 53.5 AND scoma > 31.5 AND prg6m > 0.506 & 134 & 19.4 & 39 & 25.6 & survived \\
+L5 & aps > 53.5 AND adlp measured AND prg2m <= 0.725 & 57 & 28.1 & 26 & 23.1 & survived \\
+L6 & aps > 53.5 AND adlp measured AND prg2m > 0.725 & 50 & 12.0 & 14 & 14.3 & survived \\
+L7 & aps > 53.5 AND adlp missing AND prg6m <= 0.1375 & 293 & 87.7 & 82 & 86.6 & died \\
+L8 & aps > 53.5 AND adlp missing AND prg6m > 0.1375 & 652 & 63.2 & 200 & 61.0 & died \\
+\bottomrule
+\end{tabular}

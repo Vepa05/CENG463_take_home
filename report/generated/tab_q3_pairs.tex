@@ -1,0 +1,19 @@
+\begin{tabular}{lrrrrr}
+\toprule
+model & \makecell[rb]{coef.\ A\\{}mean (sd)} & \makecell[rb]{coef.\ B\\{}mean (sd)} & \makecell[rb]{A + B\\{}mean (sd)} & \makecell[rb]{corr(A, B)\\{}over refits} & \makecell[rb]{\% kept: both / only A /\\{}only B / neither} \\
+\midrule
+\multicolumn{6}{l}{\textit{A = \texttt{entropy\_fie}, B = \texttt{entropy\_atomic\_radius}, correlation on TRAIN $r = 0.998$}} \\
+OLS & \textminus{}31.85 (16.90) & 23.84 (15.06) & \textminus{}8.00 (8.97) & \textminus{}0.85 &  \\
+Ridge (alpha=0.001) & \textminus{}31.81 (16.89) & 23.81 (15.05) & \textminus{}8.00 (8.97) & \textminus{}0.85 &  \\
+Ridge 1-SE (alpha=31.6) & 2.59 (1.22) & \textminus{}0.68 (1.58) & 1.91 (2.01) & 0.02 &  \\
+Lasso (alpha=0.0001) & \textminus{}30.88 (16.60) & 22.97 (14.82) & \textminus{}7.92 (8.94) & \textminus{}0.84 & 100.0 / 0.0 / 0.0 / 0.0 \\
+Lasso 1-SE (alpha=0.0178) & 0.00 (0.01) & \textminus{}0.01 (0.11) & \textminus{}0.01 (0.11) & 0.01 & 0.0 / 0.5 / 0.5 / 99.0 \\
+\midrule
+\multicolumn{6}{l}{\textit{A = \texttt{wtd\_mean\_Valence}, B = \texttt{wtd\_gmean\_Valence}, correlation on TRAIN $r = 0.995$}} \\
+OLS & 45.07 (11.89) & \textminus{}48.21 (10.86) & \textminus{}3.14 (1.84) & \textminus{}0.99 &  \\
+Ridge (alpha=0.001) & 45.01 (11.88) & \textminus{}48.16 (10.85) & \textminus{}3.14 (1.84) & \textminus{}0.99 &  \\
+Ridge 1-SE (alpha=31.6) & \textminus{}1.38 (0.96) & \textminus{}2.79 (0.97) & \textminus{}4.16 (1.11) & \textminus{}0.33 &  \\
+Lasso (alpha=0.0001) & 43.33 (11.88) & \textminus{}46.58 (10.85) & \textminus{}3.25 (1.83) & \textminus{}0.99 & 100.0 / 0.0 / 0.0 / 0.0 \\
+Lasso 1-SE (alpha=0.0178) & \textminus{}1.51 (1.87) & \textminus{}1.97 (1.82) & \textminus{}3.48 (1.36) & \textminus{}0.73 & 16.0 / 34.5 / 48.5 / 1.0 \\
+\bottomrule
+\end{tabular}

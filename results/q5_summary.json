@@ -1,0 +1,1292 @@
+{
+  "candidates": [
+    {
+      "model": "LR",
+      "params": {
+        "clf__C": 0.01,
+        "clf__class_weight": "balanced",
+        "pre__num__impute__strategy": "median"
+      },
+      "rule": "oof threshold",
+      "source": "Q2: tuned model, best of 4-5 imbalance variants (results/q2_summary.json)",
+      "selection CV Macro-F1": 0.7775,
+      "selection VAL Macro-F1": 0.7856,
+      "sha256": "566f10217597b3cc0d612e3e858001cdff517ae5651670246a481f832d1b8220"
+    },
+    {
+      "model": "CategoricalNB",
+      "params": {
+        "clf__alpha": 10.0,
+        "pre__n_bins": 3,
+        "pre__strategy": "uniform"
+      },
+      "rule": "none",
+      "source": "Q2: tuned model, best of 4-5 imbalance variants (results/q2_summary.json)",
+      "selection CV Macro-F1": 0.761,
+      "selection VAL Macro-F1": 0.76,
+      "sha256": "4f4fb108e65cff92e8f8369ad7377242ce9513f3ba8ec47f34f1f01c94cd5540"
+    },
+    {
+      "model": "kNN",
+      "params": {
+        "clf__n_neighbors": 9,
+        "clf__p": 1,
+        "clf__weights": "uniform",
+        "pre__num__impute__add_indicator": true
+      },
+      "rule": "undersample",
+      "source": "Q2: tuned model, best of 4-5 imbalance variants (results/q2_summary.json)",
+      "selection CV Macro-F1": 0.7372,
+      "selection VAL Macro-F1": 0.7481,
+      "sha256": "c75cc83ed14270a3adb41b7706a20da917622e6b0513893dc9e06ddbc67897c1"
+    },
+    {
+      "model": "DT",
+      "params": {
+        "clf__ccp_alpha": 0.0,
+        "clf__class_weight": null,
+        "clf__criterion": "gini",
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 50
+      },
+      "rule": "oof threshold",
+      "source": "Q4: tuned tree model, better of two decision rules (results/q4_finalized.json)",
+      "selection CV Macro-F1": 0.7668,
+      "selection VAL Macro-F1": 0.7716,
+      "sha256": "1046900e080ad4b4647a9bdfd173619830bef418594ac2f925abad0d8b9be3b9"
+    },
+    {
+      "model": "RF",
+      "params": {
+        "clf__class_weight": "balanced_subsample",
+        "clf__max_depth": 12,
+        "clf__max_features": 0.33,
+        "clf__min_samples_leaf": 5
+      },
+      "rule": "grid best",
+      "source": "Q4: tuned tree model, better of two decision rules (results/q4_finalized.json)",
+      "selection CV Macro-F1": 0.7835,
+      "selection VAL Macro-F1": 0.7853,
+      "sha256": "10cae0549f8afa8237842133553a44514eeb1eb6ad3cc142eb7d4cc936f8c0cc"
+    },
+    {
+      "model": "AdaBoost",
+      "params": {
+        "clf__estimator__max_depth": 2,
+        "clf__learning_rate": 0.1,
+        "clf__n_estimators": 800
+      },
+      "rule": "oof threshold",
+      "source": "Q4: tuned tree model, better of two decision rules (results/q4_finalized.json)",
+      "selection CV Macro-F1": 0.7775,
+      "selection VAL Macro-F1": 0.7864,
+      "sha256": "958d521b5adddeced2f93f2f1a996571962ae4e62cc10499b87daeefae5d77f0"
+    },
+    {
+      "model": "GB",
+      "params": {
+        "clf__learning_rate": 0.1,
+        "clf__max_depth": 2,
+        "clf__n_estimators": 400,
+        "clf__subsample": 1.0
+      },
+      "rule": "grid best",
+      "source": "Q4: tuned tree model, better of two decision rules (results/q4_finalized.json)",
+      "selection CV Macro-F1": 0.7727,
+      "selection VAL Macro-F1": 0.7701,
+      "sha256": "300026f4f2119a58327fad47466876be28505da5aa5e86c914bc107ee0f1a7f6"
+    }
+  ],
+  "repeated_cv": {
+    "order": [
+      "RF",
+      "AdaBoost",
+      "LR",
+      "GB",
+      "DT",
+      "CategoricalNB",
+      "kNN"
+    ],
+    "n_train_per_fold": 4371,
+    "n_test_per_fold": 1092,
+    "table": [
+      {
+        "rank": 1,
+        "candidate": "Random forest (threshold 0.5)",
+        "Macro-F1": "0.780 +/- 0.013",
+        "min-max over folds": "0.742-0.805",
+        "sd of the 5 repeat means": 0.002613624735621686,
+        "ROC-AUC": "0.880 +/- 0.013",
+        "Accuracy": "0.825 +/- 0.009",
+        "Balanced acc.": "0.790 +/- 0.016",
+        "Recall died": "0.718 +/- 0.034",
+        "mean threshold": 0.5,
+        "CV Macro-F1 at selection": 0.7835
+      },
+      {
+        "rank": 2,
+        "candidate": "AdaBoost (OOF-chosen threshold)",
+        "Macro-F1": "0.777 +/- 0.012",
+        "min-max over folds": "0.742-0.797",
+        "sd of the 5 repeat means": 0.0017857280583469077,
+        "ROC-AUC": "0.879 +/- 0.013",
+        "Accuracy": "0.825 +/- 0.009",
+        "Balanced acc.": "0.784 +/- 0.017",
+        "Recall died": "0.698 +/- 0.044",
+        "mean threshold": 0.4532,
+        "CV Macro-F1 at selection": 0.7775
+      },
+      {
+        "rank": 3,
+        "candidate": "Logistic regression (OOF-chosen threshold)",
+        "Macro-F1": "0.776 +/- 0.012",
+        "min-max over folds": "0.746-0.799",
+        "sd of the 5 repeat means": 0.0021080777589206653,
+        "ROC-AUC": "0.880 +/- 0.013",
+        "Accuracy": "0.822 +/- 0.010",
+        "Balanced acc.": "0.786 +/- 0.016",
+        "Recall died": "0.710 +/- 0.041",
+        "mean threshold": 0.354,
+        "CV Macro-F1 at selection": 0.7775
+      },
+      {
+        "rank": 4,
+        "candidate": "Gradient boosting (threshold 0.5)",
+        "Macro-F1": "0.767 +/- 0.013",
+        "min-max over folds": "0.736-0.793",
+        "sd of the 5 repeat means": 0.0032352653452773225,
+        "ROC-AUC": "0.874 +/- 0.012",
+        "Accuracy": "0.831 +/- 0.009",
+        "Balanced acc.": "0.754 +/- 0.014",
+        "Recall died": "0.595 +/- 0.029",
+        "mean threshold": 0.5,
+        "CV Macro-F1 at selection": 0.7727
+      },
+      {
+        "rank": 5,
+        "candidate": "Decision tree (OOF-chosen threshold)",
+        "Macro-F1": "0.762 +/- 0.016",
+        "min-max over folds": "0.724-0.792",
+        "sd of the 5 repeat means": 0.0036967360177582874,
+        "ROC-AUC": "0.857 +/- 0.015",
+        "Accuracy": "0.816 +/- 0.015",
+        "Balanced acc.": "0.764 +/- 0.016",
+        "Recall died": "0.657 +/- 0.041",
+        "mean threshold": 0.3968,
+        "CV Macro-F1 at selection": 0.7668
+      },
+      {
+        "rank": 6,
+        "candidate": "Categorical NB (threshold 0.5)",
+        "Macro-F1": "0.759 +/- 0.013",
+        "min-max over folds": "0.736-0.789",
+        "sd of the 5 repeat means": 0.0015864510737071832,
+        "ROC-AUC": "0.859 +/- 0.012",
+        "Accuracy": "0.807 +/- 0.010",
+        "Balanced acc.": "0.770 +/- 0.015",
+        "Recall died": "0.692 +/- 0.032",
+        "mean threshold": 0.5,
+        "CV Macro-F1 at selection": 0.761
+      },
+      {
+        "rank": 7,
+        "candidate": "k-NN (in-fold undersampling)",
+        "Macro-F1": "0.740 +/- 0.012",
+        "min-max over folds": "0.719-0.770",
+        "sd of the 5 repeat means": 0.0023289881002630424,
+        "ROC-AUC": "0.843 +/- 0.012",
+        "Accuracy": "0.782 +/- 0.012",
+        "Balanced acc.": "0.768 +/- 0.013",
+        "Recall died": "0.740 +/- 0.026",
+        "mean threshold": 0.5,
+        "CV Macro-F1 at selection": 0.7372
+      }
+    ],
+    "ttest": [
+      {
+        "comparison": "Random forest - AdaBoost",
+        "mean diff": 0.003323959933839973,
+        "sd of fold diffs": 0.005913542666517448,
+        "t (corrected)": 1.0440891077533663,
+        "p (corrected)": 0.30684725825742937,
+        "t (naive)": 2.8104641509228263,
+        "p (naive)": 0.009690614681754781,
+        "folds": 25
+      },
+      {
+        "comparison": "Random forest - Logistic regression",
+        "mean diff": 0.004358129598667349,
+        "sd of fold diffs": 0.006794300369726886,
+        "t (corrected)": 1.1914749541912604,
+        "p (corrected)": 0.24511701417859416,
+        "t (naive)": 3.207195267731838,
+        "p (naive)": 0.0037743446348794895,
+        "folds": 25
+      },
+      {
+        "comparison": "Random forest - Gradient boosting",
+        "mean diff": 0.01305853660606818,
+        "sd of fold diffs": 0.00924078102956932,
+        "t (corrected)": 2.624915642700445,
+        "p (corrected)": 0.0148428371213534,
+        "t (naive)": 7.06571044389134,
+        "p (naive)": 2.641957522995192e-07,
+        "folds": 25
+      },
+      {
+        "comparison": "Random forest - Decision tree",
+        "mean diff": 0.01803621322008531,
+        "sd of fold diffs": 0.009707286317876592,
+        "t (corrected)": 3.451254936546881,
+        "p (corrected)": 0.0020780855162981057,
+        "t (naive)": 9.290038755151613,
+        "p (naive)": 2.0298142718313343e-09,
+        "folds": 25
+      },
+      {
+        "comparison": "Random forest - Categorical NB",
+        "mean diff": 0.021401008526392342,
+        "sd of fold diffs": 0.010995429788010035,
+        "t (corrected)": 3.6153600090133273,
+        "p (corrected)": 0.0013836898306583685,
+        "t (naive)": 9.731774445837972,
+        "p (naive)": 8.337126721850355e-10,
+        "folds": 25
+      },
+      {
+        "comparison": "Random forest - k-NN",
+        "mean diff": 0.03959674287278108,
+        "sd of fold diffs": 0.01353571991804537,
+        "t (corrected)": 5.4338497232157446,
+        "p (corrected)": 1.3914285977976122e-05,
+        "t (naive)": 14.626759090956078,
+        "p (naive)": 1.8768239167143859e-13,
+        "folds": 25
+      }
+    ]
+  },
+  "val_reproduction_check": [
+    {
+      "model": "LR",
+      "VAL Macro-F1 now": 0.7856,
+      "reported in Q2/Q4": 0.7856,
+      "match": true
+    },
+    {
+      "model": "CategoricalNB",
+      "VAL Macro-F1 now": 0.76,
+      "reported in Q2/Q4": 0.76,
+      "match": true
+    },
+    {
+      "model": "kNN",
+      "VAL Macro-F1 now": 0.7481,
+      "reported in Q2/Q4": 0.7481,
+      "match": true
+    },
+    {
+      "model": "DT",
+      "VAL Macro-F1 now": 0.7716,
+      "reported in Q2/Q4": 0.7716,
+      "match": true
+    },
+    {
+      "model": "RF",
+      "VAL Macro-F1 now": 0.7853,
+      "reported in Q2/Q4": 0.7853,
+      "match": true
+    },
+    {
+      "model": "AdaBoost",
+      "VAL Macro-F1 now": 0.7864,
+      "reported in Q2/Q4": 0.7864,
+      "match": true
+    },
+    {
+      "model": "GB",
+      "VAL Macro-F1 now": 0.7701,
+      "reported in Q2/Q4": 0.7701,
+      "match": true
+    }
+  ],
+  "robustness": {
+    "scenarios": {
+      "missing labs": "main: the 14 lab/vital columns blanked completely at random (MCAR)",
+      "missing labs + aps": "sensitivity: the same blanks plus aps, the physiology score computed from those labs",
+      "noise": "secondary: Gaussian noise on the observed lab/vital values"
+    },
+    "baseline_missing_share_val": 0.19357495881383854,
+    "missing_share_by_severity": {
+      "0.0": 0.19357495881383854,
+      "0.1": 0.2741625480505217,
+      "0.2": 0.35509923903663604,
+      "0.3": 0.43473366282262493,
+      "0.4": 0.5151329724641093,
+      "0.6": 0.6765905703302738
+    },
+    "mean_drop": {
+      "missing labs": {
+        "AdaBoost": 0.0016,
+        "CategoricalNB": 0.0214,
+        "DT": 0.0,
+        "GB": 0.0226,
+        "LR": 0.0671,
+        "LR, no indicators": -0.0013,
+        "RF": 0.0005,
+        "kNN": 0.0472
+      },
+      "missing labs + aps": {
+        "AdaBoost": 0.0249,
+        "CategoricalNB": 0.0392,
+        "DT": 0.0132,
+        "GB": 0.0599,
+        "LR": 0.0943,
+        "LR, no indicators": 0.0196,
+        "RF": 0.018,
+        "kNN": 0.0533
+      },
+      "noise": {
+        "AdaBoost": -0.0005,
+        "CategoricalNB": 0.0008,
+        "DT": 0.0,
+        "GB": 0.0091,
+        "LR": 0.0005,
+        "LR, no indicators": 0.0002,
+        "RF": 0.0013,
+        "kNN": 0.0019
+      }
+    },
+    "diagnostic_lr_cv_macro_f1": [
+      0.7705111158136576,
+      0.013222206884007522
+    ],
+    "repeats": 10
+  },
+  "robustness_mechanism": [
+    {
+      "model": "AdaBoost",
+      "clean": 0.7864,
+      "imputed values only (60%)": 0.7889,
+      "indicators only (60%)": 0.7806,
+      "both (60%)": 0.782
+    },
+    {
+      "model": "Decision tree",
+      "clean": 0.7716,
+      "imputed values only (60%)": 0.7716,
+      "indicators only (60%)": 0.7716,
+      "both (60%)": 0.7716
+    },
+    {
+      "model": "Gradient boosting",
+      "clean": 0.7701,
+      "imputed values only (60%)": 0.7696,
+      "indicators only (60%)": 0.7302,
+      "both (60%)": 0.7232
+    },
+    {
+      "model": "Logistic regression",
+      "clean": 0.7856,
+      "imputed values only (60%)": 0.7841,
+      "indicators only (60%)": 0.6556,
+      "both (60%)": 0.652
+    },
+    {
+      "model": "Random forest",
+      "clean": 0.7853,
+      "imputed values only (60%)": 0.7848,
+      "indicators only (60%)": 0.7818,
+      "both (60%)": 0.7852
+    },
+    {
+      "model": "k-NN",
+      "clean": 0.7481,
+      "imputed values only (60%)": 0.7431,
+      "indicators only (60%)": 0.6352,
+      "both (60%)": 0.6183
+    }
+  ],
+  "lr_indicator_shift": [
+    {
+      "lab/vital": "temp",
+      "missing in TRAIN (%)": 0.0183,
+      "indicator z, observed": -0.0135,
+      "indicator z, missing": 73.9053,
+      "coefficient": -0.0155,
+      "log-odds change when blanked": -1.1439
+    },
+    {
+      "lab/vital": "sod",
+      "missing in TRAIN (%)": 0.0183,
+      "indicator z, observed": -0.0135,
+      "indicator z, missing": 73.9053,
+      "coefficient": -0.0155,
+      "log-odds change when blanked": -1.1439
+    },
+    {
+      "lab/vital": "crea",
+      "missing in TRAIN (%)": 0.7688,
+      "indicator z, observed": -0.088,
+      "indicator z, missing": 11.361,
+      "coefficient": -0.0544,
+      "log-odds change when blanked": -0.6229
+    },
+    {
+      "lab/vital": "wblc",
+      "missing in TRAIN (%)": 2.4712,
+      "indicator z, observed": -0.1592,
+      "indicator z, missing": 6.2823,
+      "coefficient": -0.0901,
+      "log-odds change when blanked": -0.5803
+    },
+    {
+      "lab/vital": "resp",
+      "missing in TRAIN (%)": 0.7139,
+      "indicator z, observed": -0.0848,
+      "indicator z, missing": 11.7931,
+      "coefficient": 0.0467,
+      "log-odds change when blanked": 0.5552
+    },
+    {
+      "lab/vital": "hrt",
+      "missing in TRAIN (%)": 1.0434,
+      "indicator z, observed": -0.1027,
+      "indicator z, missing": 9.7387,
+      "coefficient": 0.045,
+      "log-odds change when blanked": 0.4433
+    },
+    {
+      "lab/vital": "alb",
+      "missing in TRAIN (%)": 36.6831,
+      "indicator z, observed": -0.7612,
+      "indicator z, missing": 1.3138,
+      "coefficient": 0.0725,
+      "log-odds change when blanked": 0.1504
+    },
+    {
+      "lab/vital": "pafi",
+      "missing in TRAIN (%)": 26.0663,
+      "indicator z, observed": -0.5938,
+      "indicator z, missing": 1.6842,
+      "coefficient": -0.0656,
+      "log-odds change when blanked": -0.1494
+    },
+    {
+      "lab/vital": "ph",
+      "missing in TRAIN (%)": 25.5903,
+      "indicator z, observed": -0.5864,
+      "indicator z, missing": 1.7052,
+      "coefficient": -0.0507,
+      "log-odds change when blanked": -0.1163
+    },
+    {
+      "lab/vital": "urine",
+      "missing in TRAIN (%)": 53.5603,
+      "indicator z, observed": -1.0739,
+      "indicator z, missing": 0.9312,
+      "coefficient": 0.0374,
+      "log-odds change when blanked": 0.0749
+    },
+    {
+      "lab/vital": "meanbp",
+      "missing in TRAIN (%)": 0.6773,
+      "indicator z, observed": -0.0826,
+      "indicator z, missing": 12.1099,
+      "coefficient": -0.0035,
+      "log-odds change when blanked": -0.0432
+    },
+    {
+      "lab/vital": "bili",
+      "missing in TRAIN (%)": 27.8968,
+      "indicator z, observed": -0.622,
+      "indicator z, missing": 1.6077,
+      "coefficient": -0.0155,
+      "log-odds change when blanked": -0.0345
+    },
+    {
+      "lab/vital": "bun",
+      "missing in TRAIN (%)": 47.8126,
+      "indicator z, observed": -0.9572,
+      "indicator z, missing": 1.0447,
+      "coefficient": 0.0037,
+      "log-odds change when blanked": 0.0073
+    },
+    {
+      "lab/vital": "glucose",
+      "missing in TRAIN (%)": 49.5515,
+      "indicator z, observed": -0.9911,
+      "indicator z, missing": 1.009,
+      "coefficient": 0.0034,
+      "log-odds change when blanked": 0.0068
+    },
+    {
+      "lab/vital": "all 14 blanked (sum)",
+      "missing in TRAIN (%)": NaN,
+      "indicator z, observed": NaN,
+      "indicator z, missing": NaN,
+      "coefficient": NaN,
+      "log-odds change when blanked": -2.5963
+    }
+  ],
+  "bootstrap": {
+    "B": 10000,
+    "unit": "patient",
+    "seed": 463,
+    "best": "RF",
+    "headline": [
+      "RF",
+      "AdaBoost"
+    ],
+    "rows": [
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - AdaBoost",
+        "diff Macro-F1": -0.0011,
+        "95% CI lo": -0.0123,
+        "95% CI hi": 0.0102,
+        "Bonferroni CI lo": -0.0162,
+        "Bonferroni CI hi": 0.0145,
+        "share of resamples diff <= 0": 0.5704,
+        "diff ROC-AUC": 0.0026,
+        "ROC-AUC CI lo": -0.0026,
+        "ROC-AUC CI hi": 0.008
+      },
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - Logistic regression",
+        "diff Macro-F1": -0.0003,
+        "95% CI lo": -0.0134,
+        "95% CI hi": 0.0128,
+        "Bonferroni CI lo": -0.0178,
+        "Bonferroni CI hi": 0.0179,
+        "share of resamples diff <= 0": 0.5168,
+        "diff ROC-AUC": 0.0009,
+        "ROC-AUC CI lo": -0.0055,
+        "ROC-AUC CI hi": 0.0073
+      },
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - Gradient boosting",
+        "diff Macro-F1": 0.0151,
+        "95% CI lo": -0.0015,
+        "95% CI hi": 0.0324,
+        "Bonferroni CI lo": -0.0077,
+        "Bonferroni CI hi": 0.0391,
+        "share of resamples diff <= 0": 0.0373,
+        "diff ROC-AUC": 0.0046,
+        "ROC-AUC CI lo": -0.0018,
+        "ROC-AUC CI hi": 0.0111
+      },
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - Decision tree",
+        "diff Macro-F1": 0.0136,
+        "95% CI lo": -0.0006,
+        "95% CI hi": 0.0281,
+        "Bonferroni CI lo": -0.0051,
+        "Bonferroni CI hi": 0.0327,
+        "share of resamples diff <= 0": 0.0305,
+        "diff ROC-AUC": 0.0379,
+        "ROC-AUC CI lo": 0.0264,
+        "ROC-AUC CI hi": 0.0499
+      },
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - Categorical NB",
+        "diff Macro-F1": 0.0253,
+        "95% CI lo": 0.0087,
+        "95% CI hi": 0.0421,
+        "Bonferroni CI lo": 0.0031,
+        "Bonferroni CI hi": 0.0481,
+        "share of resamples diff <= 0": 0.0018,
+        "diff ROC-AUC": 0.0228,
+        "ROC-AUC CI lo": 0.0133,
+        "ROC-AUC CI hi": 0.0324
+      },
+      {
+        "set": "VAL",
+        "n patients": 1821,
+        "comparison": "Random forest - k-NN",
+        "diff Macro-F1": 0.0372,
+        "95% CI lo": 0.0173,
+        "95% CI hi": 0.0568,
+        "Bonferroni CI lo": 0.0103,
+        "Bonferroni CI hi": 0.0629,
+        "share of resamples diff <= 0": 0.0001,
+        "diff ROC-AUC": 0.0471,
+        "ROC-AUC CI lo": 0.0335,
+        "ROC-AUC CI hi": 0.0605
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - AdaBoost",
+        "diff Macro-F1": 0.0058,
+        "95% CI lo": -0.0011,
+        "95% CI hi": 0.0126,
+        "Bonferroni CI lo": -0.0032,
+        "Bonferroni CI hi": 0.0151,
+        "share of resamples diff <= 0": 0.0497,
+        "diff ROC-AUC": 0.0007,
+        "ROC-AUC CI lo": -0.0031,
+        "ROC-AUC CI hi": 0.0043
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - Logistic regression",
+        "diff Macro-F1": 0.0059,
+        "95% CI lo": -0.0021,
+        "95% CI hi": 0.0138,
+        "Bonferroni CI lo": -0.0047,
+        "Bonferroni CI hi": 0.0164,
+        "share of resamples diff <= 0": 0.0721,
+        "diff ROC-AUC": -0.0015,
+        "ROC-AUC CI lo": -0.0054,
+        "ROC-AUC CI hi": 0.0023
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - Gradient boosting",
+        "diff Macro-F1": 0.011,
+        "95% CI lo": 0.0011,
+        "95% CI hi": 0.0208,
+        "Bonferroni CI lo": -0.0025,
+        "Bonferroni CI hi": 0.0242,
+        "share of resamples diff <= 0": 0.0145,
+        "diff ROC-AUC": 0.0054,
+        "ROC-AUC CI lo": 0.0011,
+        "ROC-AUC CI hi": 0.0097
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - Decision tree",
+        "diff Macro-F1": 0.0168,
+        "95% CI lo": 0.008,
+        "95% CI hi": 0.0258,
+        "Bonferroni CI lo": 0.0047,
+        "Bonferroni CI hi": 0.0289,
+        "share of resamples diff <= 0": 0.0002,
+        "diff ROC-AUC": 0.0201,
+        "ROC-AUC CI lo": 0.0142,
+        "ROC-AUC CI hi": 0.0259
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - Categorical NB",
+        "diff Macro-F1": 0.0226,
+        "95% CI lo": 0.013,
+        "95% CI hi": 0.0321,
+        "Bonferroni CI lo": 0.0097,
+        "Bonferroni CI hi": 0.0354,
+        "share of resamples diff <= 0": 0.0,
+        "diff ROC-AUC": 0.0196,
+        "ROC-AUC CI lo": 0.0138,
+        "ROC-AUC CI hi": 0.0254
+      },
+      {
+        "set": "OOF (TRAIN)",
+        "n patients": 5463,
+        "comparison": "Random forest - k-NN",
+        "diff Macro-F1": 0.0464,
+        "95% CI lo": 0.035,
+        "95% CI hi": 0.0578,
+        "Bonferroni CI lo": 0.0306,
+        "Bonferroni CI hi": 0.0616,
+        "share of resamples diff <= 0": 0.0,
+        "diff ROC-AUC": 0.0383,
+        "ROC-AUC CI lo": 0.0304,
+        "ROC-AUC CI hi": 0.046
+      }
+    ]
+  },
+  "mcda": {
+    "weights": {
+      "performance": 0.35,
+      "interpretability": 0.2,
+      "robustness": 0.15,
+      "implementation complexity": 0.15,
+      "inference cost": 0.1,
+      "training cost": 0.05
+    },
+    "raw": {
+      "performance": {
+        "LR": 0.7757,
+        "CategoricalNB": 0.7586,
+        "kNN": 0.7404,
+        "DT": 0.762,
+        "RF": 0.78,
+        "AdaBoost": 0.7767,
+        "GB": 0.767
+      },
+      "robustness": {
+        "LR": 0.0671,
+        "CategoricalNB": 0.0214,
+        "kNN": 0.0472,
+        "DT": 0.0,
+        "RF": 0.0005,
+        "AdaBoost": 0.0016,
+        "GB": 0.0226
+      },
+      "interpretability": {
+        "LR": 5,
+        "CategoricalNB": 4,
+        "kNN": 2,
+        "DT": 4,
+        "RF": 1,
+        "AdaBoost": 1,
+        "GB": 1
+      },
+      "training cost": {
+        "LR": -0.7257,
+        "CategoricalNB": -1.7486,
+        "kNN": -1.6424,
+        "DT": -0.6518,
+        "RF": 0.2711,
+        "AdaBoost": 1.6054,
+        "GB": 0.5027
+      },
+      "inference cost": {
+        "LR": 0.5071,
+        "CategoricalNB": 0.402,
+        "kNN": 1.2359,
+        "DT": 0.434,
+        "RF": 1.2538,
+        "AdaBoost": 1.8159,
+        "GB": 0.6643
+      },
+      "implementation complexity": {
+        "LR": 2,
+        "CategoricalNB": 1,
+        "kNN": 3,
+        "DT": 2,
+        "RF": 2,
+        "AdaBoost": 4,
+        "GB": 3
+      }
+    },
+    "normalised": {
+      "performance": {
+        "LR": 0.8899,
+        "CategoricalNB": 0.4595,
+        "kNN": 0.0,
+        "DT": 0.5445,
+        "RF": 1.0,
+        "AdaBoost": 0.9161,
+        "GB": 0.6702
+      },
+      "robustness": {
+        "LR": 0.0,
+        "CategoricalNB": 0.6816,
+        "kNN": 0.2961,
+        "DT": 1.0,
+        "RF": 0.9932,
+        "AdaBoost": 0.9754,
+        "GB": 0.6627
+      },
+      "interpretability": {
+        "LR": 1.0,
+        "CategoricalNB": 0.75,
+        "kNN": 0.25,
+        "DT": 0.75,
+        "RF": 0.0,
+        "AdaBoost": 0.0,
+        "GB": 0.0
+      },
+      "training cost": {
+        "LR": 0.695,
+        "CategoricalNB": 1.0,
+        "kNN": 0.9683,
+        "DT": 0.673,
+        "RF": 0.3978,
+        "AdaBoost": 0.0,
+        "GB": 0.3288
+      },
+      "inference cost": {
+        "LR": 0.9256,
+        "CategoricalNB": 1.0,
+        "kNN": 0.4102,
+        "DT": 0.9773,
+        "RF": 0.3975,
+        "AdaBoost": 0.0,
+        "GB": 0.8145
+      },
+      "implementation complexity": {
+        "LR": 0.6667,
+        "CategoricalNB": 1.0,
+        "kNN": 0.3333,
+        "DT": 0.6667,
+        "RF": 0.6667,
+        "AdaBoost": 0.0,
+        "GB": 0.3333
+      }
+    },
+    "score": {
+      "LR": 0.7388,
+      "CategoricalNB": 0.7131,
+      "kNN": 0.2339,
+      "DT": 0.722,
+      "RF": 0.6586,
+      "AdaBoost": 0.4669,
+      "GB": 0.4819
+    },
+    "selected": "LR",
+    "oat": [
+      {
+        "criterion": "performance",
+        "change": "x0.5",
+        "weight after renorm.": 0.21212121212121213,
+        "winner": "Categorical NB",
+        "runner-up": "Decision tree",
+        "margin": 0.007263947317234787,
+        "selected still wins": false
+      },
+      {
+        "criterion": "performance",
+        "change": "x1.5",
+        "weight after renorm.": 0.44680851063829785,
+        "winner": "Logistic regression",
+        "runner-up": "Random forest",
+        "margin": 0.0518347746762019,
+        "selected still wins": true
+      },
+      {
+        "criterion": "interpretability",
+        "change": "x0.5",
+        "weight after renorm.": 0.11111111111111112,
+        "winner": "Random forest",
+        "runner-up": "Decision tree",
+        "margin": 0.012964182999403606,
+        "selected still wins": false
+      },
+      {
+        "criterion": "interpretability",
+        "change": "x1.5",
+        "weight after renorm.": 0.27272727272727276,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.038031472981207126,
+        "selected still wins": true
+      },
+      {
+        "criterion": "robustness",
+        "change": "x0.5",
+        "weight after renorm.": 0.08108108108108107,
+        "winner": "Logistic regression",
+        "runner-up": "Categorical NB",
+        "margin": 0.08306569856106472,
+        "selected still wins": true
+      },
+      {
+        "criterion": "robustness",
+        "change": "x1.5",
+        "weight after renorm.": 0.20930232558139533,
+        "winner": "Decision tree",
+        "runner-up": "Categorical NB",
+        "margin": 0.030469892813979604,
+        "selected still wins": false
+      },
+      {
+        "criterion": "implementation complexity",
+        "change": "x0.5",
+        "weight after renorm.": 0.08108108108108107,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.018199589491165402,
+        "selected still wins": true
+      },
+      {
+        "criterion": "implementation complexity",
+        "change": "x1.5",
+        "weight after renorm.": 0.20930232558139533,
+        "winner": "Logistic regression",
+        "runner-up": "Categorical NB",
+        "margin": 0.0006630354527168425,
+        "selected still wins": true
+      },
+      {
+        "criterion": "inference cost",
+        "change": "x0.5",
+        "weight after renorm.": 0.052631578947368425,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.02044104694686888,
+        "selected still wins": true
+      },
+      {
+        "criterion": "inference cost",
+        "change": "x1.5",
+        "weight after renorm.": 0.14285714285714288,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.01357166281821931,
+        "selected still wins": true
+      },
+      {
+        "criterion": "training cost",
+        "change": "x0.5",
+        "weight after renorm.": 0.025641025641025644,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.016701522635465205,
+        "selected still wins": true
+      },
+      {
+        "criterion": "training cost",
+        "change": "x1.5",
+        "weight after renorm.": 0.0731707317073171,
+        "winner": "Logistic regression",
+        "runner-up": "Decision tree",
+        "margin": 0.016961225355197174,
+        "selected still wins": true
+      }
+    ],
+    "sweep": [
+      {
+        "criterion": "performance",
+        "base weight": 0.35,
+        "Logistic regression wins for weight in": "[0.320, 0.620]",
+        "contiguous": true,
+        "winner changes to": "Decision tree from 0.275; Logistic regression from 0.320; Random forest from 0.625"
+      },
+      {
+        "criterion": "interpretability",
+        "base weight": 0.2,
+        "Logistic regression wins for weight in": "[0.145, 1.000]",
+        "contiguous": true,
+        "winner changes to": "Decision tree from 0.130; Logistic regression from 0.145"
+      },
+      {
+        "criterion": "robustness",
+        "base weight": 0.15,
+        "Logistic regression wins for weight in": "[0.000, 0.160]",
+        "contiguous": true,
+        "winner changes to": "Decision tree from 0.165"
+      },
+      {
+        "criterion": "implementation complexity",
+        "base weight": 0.15,
+        "Logistic regression wins for weight in": "[0.000, 0.210]",
+        "contiguous": true,
+        "winner changes to": "Categorical NB from 0.215"
+      },
+      {
+        "criterion": "inference cost",
+        "base weight": 0.1,
+        "Logistic regression wins for weight in": "[0.000, 0.320]",
+        "contiguous": true,
+        "winner changes to": "Decision tree from 0.325; Categorical NB from 0.355"
+      },
+      {
+        "criterion": "training cost",
+        "base weight": 0.05,
+        "Logistic regression wins for weight in": "[0.000, 0.120]",
+        "contiguous": true,
+        "winner changes to": "Categorical NB from 0.125"
+      }
+    ],
+    "dirichlet": {
+      "uniform Dirichlet(1,...,1)": {
+        "LR": 0.1799,
+        "CategoricalNB": 0.5559,
+        "kNN": 0.0,
+        "DT": 0.2115,
+        "RF": 0.0527,
+        "AdaBoost": 0.0,
+        "GB": 0.0
+      },
+      "centred Dirichlet(20 x base)": {
+        "LR": 0.4829,
+        "CategoricalNB": 0.151,
+        "kNN": 0.0,
+        "DT": 0.2153,
+        "RF": 0.1508,
+        "AdaBoost": 0.0,
+        "GB": 0.0
+      }
+    },
+    "alternatives": [
+      {
+        "variant": "base: min-max normalisation, base weights",
+        "winner": "Logistic regression"
+      },
+      {
+        "variant": "rank normalisation instead of min-max",
+        "winner": "Random forest"
+      },
+      {
+        "variant": "robustness from the 'missing labs + aps' scenario",
+        "winner": "Logistic regression"
+      },
+      {
+        "variant": "robustness from the 'noise' scenario",
+        "winner": "Logistic regression"
+      },
+      {
+        "variant": "performance = VAL Macro-F1 instead of repeated CV",
+        "winner": "Logistic regression"
+      },
+      {
+        "variant": "costs on a linear (not log) scale",
+        "winner": "Logistic regression"
+      },
+      {
+        "variant": "performance only (weight 1)",
+        "winner": "Random forest"
+      }
+    ],
+    "costs": {
+      "fit s": {
+        "LR": 0.1881,
+        "CategoricalNB": 0.0178,
+        "kNN": 0.0228,
+        "DT": 0.223,
+        "RF": 1.867,
+        "AdaBoost": 40.3102,
+        "GB": 3.1818
+      },
+      "inference ms per 1000": {
+        "LR": 3.2144,
+        "CategoricalNB": 2.5233,
+        "kNN": 17.2145,
+        "DT": 2.7166,
+        "RF": 17.9401,
+        "AdaBoost": 65.4494,
+        "GB": 4.616
+      },
+      "pickle KB": {
+        "LR": 49.2891,
+        "CategoricalNB": 8.4512,
+        "kNN": 1377.5557,
+        "DT": 52.8643,
+        "RF": 7804.9551,
+        "AdaBoost": 737.335,
+        "GB": 328.916
+      },
+      "size": {
+        "LR": "61 coefficients",
+        "CategoricalNB": "242 table entries",
+        "kNN": "stores 2,832 training patients",
+        "DT": "34 leaves",
+        "RF": "200 trees, 49,514 leaves",
+        "AdaBoost": "800 trees, 3,018 leaves",
+        "GB": "400 trees, 1,590 leaves"
+      },
+      "threshold": {
+        "LR": 0.35,
+        "CategoricalNB": 0.5,
+        "kNN": 0.5,
+        "DT": 0.43,
+        "RF": 0.5,
+        "AdaBoost": 0.44,
+        "GB": 0.5
+      }
+    }
+  },
+  "frozen": {
+    "question": "CENG463 Q5e: frozen candidates, selection rule and selected model (SUPPORT2, hospdead)",
+    "candidates": [
+      {
+        "model": "LR",
+        "params": {
+          "clf__C": 0.01,
+          "clf__class_weight": "balanced",
+          "pre__num__impute__strategy": "median"
+        },
+        "rule": "oof threshold",
+        "sha256": "566f10217597b3cc0d612e3e858001cdff517ae5651670246a481f832d1b8220",
+        "built": {
+          "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: LogisticRegression)",
+          "effective_params": {
+            "clf__C": 0.01,
+            "clf__class_weight": null,
+            "pre__num__impute__strategy": "median"
+          },
+          "all_params_sha256": "f95a5990a4994660d458fc31173a7068315127ff8a03835f76bb91337d3d77f4"
+        }
+      },
+      {
+        "model": "CategoricalNB",
+        "params": {
+          "clf__alpha": 10.0,
+          "pre__n_bins": 3,
+          "pre__strategy": "uniform"
+        },
+        "rule": "none",
+        "sha256": "4f4fb108e65cff92e8f8369ad7377242ce9513f3ba8ec47f34f1f01c94cd5540",
+        "built": {
+          "structure": "pre: NBDiscretizer -> clf: CategoricalNB",
+          "effective_params": {
+            "clf__alpha": 10.0,
+            "clf__fit_prior": true,
+            "pre__n_bins": 3,
+            "pre__strategy": "uniform"
+          },
+          "all_params_sha256": "7f6e9ed9453a12cfda442fefc131df106371510f55041e8987fc6f4f533eb88b"
+        }
+      },
+      {
+        "model": "kNN",
+        "params": {
+          "clf__n_neighbors": 9,
+          "clf__p": 1,
+          "clf__weights": "uniform",
+          "pre__num__impute__add_indicator": true
+        },
+        "rule": "undersample",
+        "sha256": "c75cc83ed14270a3adb41b7706a20da917622e6b0513893dc9e06ddbc67897c1",
+        "built": {
+          "structure": "pre: ColumnTransformer -> sample: RandomUnderSampler -> clf: KNeighborsClassifier",
+          "effective_params": {
+            "clf__n_neighbors": 9,
+            "clf__p": 1,
+            "clf__weights": "uniform",
+            "pre__num__impute__add_indicator": true
+          },
+          "all_params_sha256": "b1ec59405ff67e15650a6e7e27e20a25bee11ae56ad47cb21d2a44f7af7c38e1"
+        }
+      },
+      {
+        "model": "DT",
+        "params": {
+          "clf__ccp_alpha": 0.0,
+          "clf__class_weight": null,
+          "clf__criterion": "gini",
+          "clf__max_depth": 6,
+          "clf__min_samples_leaf": 50
+        },
+        "rule": "oof threshold",
+        "sha256": "1046900e080ad4b4647a9bdfd173619830bef418594ac2f925abad0d8b9be3b9",
+        "built": {
+          "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: DecisionTreeClassifier)",
+          "effective_params": {
+            "clf__ccp_alpha": 0.0,
+            "clf__class_weight": null,
+            "clf__criterion": "gini",
+            "clf__max_depth": 6,
+            "clf__min_samples_leaf": 50
+          },
+          "all_params_sha256": "d613947e0fed0e785fbc49f06baa0002fcce3dfd4ac62ea2d9d2c9cad81794da"
+        }
+      },
+      {
+        "model": "RF",
+        "params": {
+          "clf__class_weight": "balanced_subsample",
+          "clf__max_depth": 12,
+          "clf__max_features": 0.33,
+          "clf__min_samples_leaf": 5
+        },
+        "rule": "grid best",
+        "sha256": "10cae0549f8afa8237842133553a44514eeb1eb6ad3cc142eb7d4cc936f8c0cc",
+        "built": {
+          "structure": "pre: ColumnTransformer -> clf: RandomForestClassifier",
+          "effective_params": {
+            "clf__class_weight": "balanced_subsample",
+            "clf__max_depth": 12,
+            "clf__max_features": 0.33,
+            "clf__min_samples_leaf": 5
+          },
+          "all_params_sha256": "ad62b1238d12aa007eaa4fb90966852659fce846a9784ddf89091550337f8537"
+        }
+      },
+      {
+        "model": "AdaBoost",
+        "params": {
+          "clf__estimator__max_depth": 2,
+          "clf__learning_rate": 0.1,
+          "clf__n_estimators": 800
+        },
+        "rule": "oof threshold",
+        "sha256": "958d521b5adddeced2f93f2f1a996571962ae4e62cc10499b87daeefae5d77f0",
+        "built": {
+          "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: AdaBoostClassifier)",
+          "effective_params": {
+            "clf__estimator__max_depth": 2,
+            "clf__learning_rate": 0.1,
+            "clf__n_estimators": 800
+          },
+          "all_params_sha256": "7dc467997e3f5f3f5b2ae34503db73b42cc4bf2aa3410434dc0b8cb86f323ad8"
+        }
+      },
+      {
+        "model": "GB",
+        "params": {
+          "clf__learning_rate": 0.1,
+          "clf__max_depth": 2,
+          "clf__n_estimators": 400,
+          "clf__subsample": 1.0
+        },
+        "rule": "grid best",
+        "sha256": "300026f4f2119a58327fad47466876be28505da5aa5e86c914bc107ee0f1a7f6",
+        "built": {
+          "structure": "pre: ColumnTransformer -> clf: GradientBoostingClassifier",
+          "effective_params": {
+            "clf__learning_rate": 0.1,
+            "clf__max_depth": 2,
+            "clf__n_estimators": 400,
+            "clf__subsample": 1.0
+          },
+          "all_params_sha256": "7f59ef8258ac2fc9ccfe44415ed2a2b82e81ed63aa5c6096959c046589583c51"
+        }
+      }
+    ],
+    "selection_rule": "highest weighted score under the base weights, criteria min-max normalised across the candidates (1 = best); ties broken by the higher repeated-CV Macro-F1",
+    "weights": {
+      "performance": 0.35,
+      "interpretability": 0.2,
+      "robustness": 0.15,
+      "implementation complexity": 0.15,
+      "inference cost": 0.1,
+      "training cost": 0.05
+    },
+    "selected": "LR",
+    "final_protocol": {
+      "primary": "refit every candidate on TRAIN+VAL with its frozen hyperparameters and rule (an OOF threshold is re-chosen by the same inner 5-fold procedure on TRAIN+VAL); evaluate once on TEST",
+      "secondary": "the TRAIN-only fits used in Q5a-d, evaluated on the same TEST rows (effect of refitting)",
+      "metrics": [
+        "Macro-F1",
+        "ROC-AUC",
+        "Accuracy",
+        "Balanced acc.",
+        "PR-AUC",
+        "Brier",
+        "per-class P/R/F1"
+      ],
+      "intervals": {
+        "method": "percentile bootstrap",
+        "unit": "patient",
+        "B": 10000,
+        "seed": 463
+      },
+      "groups": [
+        "race",
+        "income"
+      ]
+    },
+    "hashes": {
+      "data": "9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de",
+      "split": "5afaa3b2488534c0b769e48a5745cd3b1c0969f2b22d135e107e4194cbe5802c",
+      "candidates": "308bb9c80ef12df3faa01e199535a078103b954f7594fbb9b0cca8e877a424f7"
+    },
+    "versions": {
+      "python": "3.12.10",
+      "scikit-learn": "1.9.1",
+      "imbalanced-learn": "0.14.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1"
+    },
+    "seed": 463
+  },
+  "runtime_s": 396.7,
+  "seed": 463
+}

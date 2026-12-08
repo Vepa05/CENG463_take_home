@@ -1,0 +1,5 @@
+[     0s] q3_frozen.json verified (sha256 d0af9fe4839a...), lock taken; reruns so far: 0
+[    19s] all candidates refit and scored
+[    19s] TRAIN fits reproduce the VAL RMSE of q3_regression: yes
+[    19s] TEST: selected RF RMSE 9.07 K; within-composition sd 6.49 K
+[    20s] done

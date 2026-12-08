@@ -1,0 +1,12 @@
+\begin{tabular}{lllll}
+\toprule
+Transformation & Logistic regression & k-NN & Categorical NB & Trees / ensembles \\
+\midrule
+Imputation of numeric NaN & required & required & not needed (NaN = own bin) & used (AdaBoost/GB reject NaN) \\
+Missing-value indicators & useful (MNAR signal) & useful & implicit (code 0) & useful \\
+Standardization & required (penalty scale) & required (distances) & not applicable & irrelevant (split invariant) \\
+One-hot encoding & required & required & not applicable & optional (ordinal suffices) \\
+Discretization & optional & optional & required for CategoricalNB & irrelevant \\
+Unknown-category handling & infrequent bucket & infrequent bucket & code 0 & code -1 \\
+\bottomrule
+\end{tabular}

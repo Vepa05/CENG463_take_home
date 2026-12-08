@@ -1,0 +1,196 @@
+{
+  "question": "CENG463 Q5e: frozen candidates, selection rule and selected model (SUPPORT2, hospdead)",
+  "candidates": [
+    {
+      "model": "LR",
+      "params": {
+        "clf__C": 0.01,
+        "clf__class_weight": "balanced",
+        "pre__num__impute__strategy": "median"
+      },
+      "rule": "oof threshold",
+      "sha256": "566f10217597b3cc0d612e3e858001cdff517ae5651670246a481f832d1b8220",
+      "built": {
+        "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: LogisticRegression)",
+        "effective_params": {
+          "clf__C": 0.01,
+          "clf__class_weight": null,
+          "pre__num__impute__strategy": "median"
+        },
+        "all_params_sha256": "f95a5990a4994660d458fc31173a7068315127ff8a03835f76bb91337d3d77f4"
+      }
+    },
+    {
+      "model": "CategoricalNB",
+      "params": {
+        "clf__alpha": 10.0,
+        "pre__n_bins": 3,
+        "pre__strategy": "uniform"
+      },
+      "rule": "none",
+      "sha256": "4f4fb108e65cff92e8f8369ad7377242ce9513f3ba8ec47f34f1f01c94cd5540",
+      "built": {
+        "structure": "pre: NBDiscretizer -> clf: CategoricalNB",
+        "effective_params": {
+          "clf__alpha": 10.0,
+          "clf__fit_prior": true,
+          "pre__n_bins": 3,
+          "pre__strategy": "uniform"
+        },
+        "all_params_sha256": "7f6e9ed9453a12cfda442fefc131df106371510f55041e8987fc6f4f533eb88b"
+      }
+    },
+    {
+      "model": "kNN",
+      "params": {
+        "clf__n_neighbors": 9,
+        "clf__p": 1,
+        "clf__weights": "uniform",
+        "pre__num__impute__add_indicator": true
+      },
+      "rule": "undersample",
+      "sha256": "c75cc83ed14270a3adb41b7706a20da917622e6b0513893dc9e06ddbc67897c1",
+      "built": {
+        "structure": "pre: ColumnTransformer -> sample: RandomUnderSampler -> clf: KNeighborsClassifier",
+        "effective_params": {
+          "clf__n_neighbors": 9,
+          "clf__p": 1,
+          "clf__weights": "uniform",
+          "pre__num__impute__add_indicator": true
+        },
+        "all_params_sha256": "b1ec59405ff67e15650a6e7e27e20a25bee11ae56ad47cb21d2a44f7af7c38e1"
+      }
+    },
+    {
+      "model": "DT",
+      "params": {
+        "clf__ccp_alpha": 0.0,
+        "clf__class_weight": null,
+        "clf__criterion": "gini",
+        "clf__max_depth": 6,
+        "clf__min_samples_leaf": 50
+      },
+      "rule": "oof threshold",
+      "sha256": "1046900e080ad4b4647a9bdfd173619830bef418594ac2f925abad0d8b9be3b9",
+      "built": {
+        "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: DecisionTreeClassifier)",
+        "effective_params": {
+          "clf__ccp_alpha": 0.0,
+          "clf__class_weight": null,
+          "clf__criterion": "gini",
+          "clf__max_depth": 6,
+          "clf__min_samples_leaf": 50
+        },
+        "all_params_sha256": "d613947e0fed0e785fbc49f06baa0002fcce3dfd4ac62ea2d9d2c9cad81794da"
+      }
+    },
+    {
+      "model": "RF",
+      "params": {
+        "clf__class_weight": "balanced_subsample",
+        "clf__max_depth": 12,
+        "clf__max_features": 0.33,
+        "clf__min_samples_leaf": 5
+      },
+      "rule": "grid best",
+      "sha256": "10cae0549f8afa8237842133553a44514eeb1eb6ad3cc142eb7d4cc936f8c0cc",
+      "built": {
+        "structure": "pre: ColumnTransformer -> clf: RandomForestClassifier",
+        "effective_params": {
+          "clf__class_weight": "balanced_subsample",
+          "clf__max_depth": 12,
+          "clf__max_features": 0.33,
+          "clf__min_samples_leaf": 5
+        },
+        "all_params_sha256": "ad62b1238d12aa007eaa4fb90966852659fce846a9784ddf89091550337f8537"
+      }
+    },
+    {
+      "model": "AdaBoost",
+      "params": {
+        "clf__estimator__max_depth": 2,
+        "clf__learning_rate": 0.1,
+        "clf__n_estimators": 800
+      },
+      "rule": "oof threshold",
+      "sha256": "958d521b5adddeced2f93f2f1a996571962ae4e62cc10499b87daeefae5d77f0",
+      "built": {
+        "structure": "OOFThresholdClassifier[inner_folds=5](pre: ColumnTransformer -> clf: AdaBoostClassifier)",
+        "effective_params": {
+          "clf__estimator__max_depth": 2,
+          "clf__learning_rate": 0.1,
+          "clf__n_estimators": 800
+        },
+        "all_params_sha256": "7dc467997e3f5f3f5b2ae34503db73b42cc4bf2aa3410434dc0b8cb86f323ad8"
+      }
+    },
+    {
+      "model": "GB",
+      "params": {
+        "clf__learning_rate": 0.1,
+        "clf__max_depth": 2,
+        "clf__n_estimators": 400,
+        "clf__subsample": 1.0
+      },
+      "rule": "grid best",
+      "sha256": "300026f4f2119a58327fad47466876be28505da5aa5e86c914bc107ee0f1a7f6",
+      "built": {
+        "structure": "pre: ColumnTransformer -> clf: GradientBoostingClassifier",
+        "effective_params": {
+          "clf__learning_rate": 0.1,
+          "clf__max_depth": 2,
+          "clf__n_estimators": 400,
+          "clf__subsample": 1.0
+        },
+        "all_params_sha256": "7f59ef8258ac2fc9ccfe44415ed2a2b82e81ed63aa5c6096959c046589583c51"
+      }
+    }
+  ],
+  "selection_rule": "highest weighted score under the base weights, criteria min-max normalised across the candidates (1 = best); ties broken by the higher repeated-CV Macro-F1",
+  "weights": {
+    "performance": 0.35,
+    "interpretability": 0.2,
+    "robustness": 0.15,
+    "implementation complexity": 0.15,
+    "inference cost": 0.1,
+    "training cost": 0.05
+  },
+  "selected": "LR",
+  "final_protocol": {
+    "primary": "refit every candidate on TRAIN+VAL with its frozen hyperparameters and rule (an OOF threshold is re-chosen by the same inner 5-fold procedure on TRAIN+VAL); evaluate once on TEST",
+    "secondary": "the TRAIN-only fits used in Q5a-d, evaluated on the same TEST rows (effect of refitting)",
+    "metrics": [
+      "Macro-F1",
+      "ROC-AUC",
+      "Accuracy",
+      "Balanced acc.",
+      "PR-AUC",
+      "Brier",
+      "per-class P/R/F1"
+    ],
+    "intervals": {
+      "method": "percentile bootstrap",
+      "unit": "patient",
+      "B": 10000,
+      "seed": 463
+    },
+    "groups": [
+      "race",
+      "income"
+    ]
+  },
+  "hashes": {
+    "data": "9da794bbd5c3a6a816e677cc17535e58c122d9ef4cbefd404489330a9f9cd2de",
+    "split": "5afaa3b2488534c0b769e48a5745cd3b1c0969f2b22d135e107e4194cbe5802c",
+    "candidates": "308bb9c80ef12df3faa01e199535a078103b954f7594fbb9b0cca8e877a424f7"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "seed": 463
+}

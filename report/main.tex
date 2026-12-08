@@ -1,0 +1,92 @@
+% CENG 463 take-home midterm report.
+% Build:  python -m src.report_assets   (writes generated/: every number and table quoted below)
+%         tectonic -X compile main.tex  (or pdflatex main.tex twice)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array,booktabs,tabularx,longtable,makecell}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[section]{placeins}  % floats stay inside their section; \FloatBarrier inside sections
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup[table]{position=top}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+% float placement: more floats per text page, and float-only pages filled from the top
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 2fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother  % lets lines with long \code{} paths break instead of overflowing
+\renewcommand{\arraystretch}{1.08}
+\setcellgapes{1pt}
+\graphicspath{{../results/figures/}}
+
+% ---------------------------------------------------------------- generated results
+% \R{key} prints a number written by src/report_assets.py; an unknown key stops the build.
+\makeatletter
+\newcommand{\defR}[2]{\expandafter\def\csname r@#1\endcsname{#2}}
+\newcommand{\rowsfrom}[1]{\@@input generated/#1.tex }  % expandable input, usable inside alignments
+\newcommand{\R}[1]{\ifcsname r@#1\endcsname\csname r@#1\endcsname\else
+  \PackageError{report}{Unknown result key '#1'}{Run python -m src.report_assets}\fi}
+\makeatother
+\input{generated/numbers}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% \gtab[size]{name}: a generated table, shrunk to the line width only if it is wider
+\newcommand{\gtab}[2][\small]{{#1\begin{adjustbox}{max width=\linewidth}\input{generated/tab_#2}\end{adjustbox}}}
+\newcommand{\xtab}[2][\small]{{#1\input{generated/tab_#2}}}  % tabularx tables are already \linewidth wide
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\inv}{\textbf{INVALID}}
+\newcommand{\qref}[1]{\textsf{\small[#1]}}
+
+\newcommand{\StudentName}{Vepa Altyyev}
+\newcommand{\StudentID}{310201120}
+\newcommand{\RepoURL}{available on request}
+
+\title{\textbf{CENG 463 Take-Home Midterm}\\[3pt]
+  \large Leakage-safe prediction of in-hospital death (SUPPORT2) and of superconducting critical
+  temperature (Superconductivity)}
+\author{\StudentName\quad(\StudentID)\\[2pt]\small Code and results: \RepoURL}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\tableofcontents
+\clearpage
+
+\input{sections/01_intro}
+\input{sections/02_data}
+\input{sections/03_methods}
+\input{sections/04_validation}
+\input{sections/05_results}
+\input{sections/06_errors}
+\input{sections/07_selection}
+\input{sections/08_llm}
+\input{sections/09_appendix}
+
+\end{document}

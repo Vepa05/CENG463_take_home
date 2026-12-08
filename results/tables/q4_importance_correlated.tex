@@ -1,0 +1,29 @@
+\begin{tabular}{lllll}
+\toprule
+experiment & model & permuted & dAUC x100 & sd \\
+\midrule
+natural pair (r = 0.89) & Decision tree & prg2m alone & 3.61 & 0.53 \\
+natural pair (r = 0.89) & Decision tree & prg6m alone & 3.56 & 0.86 \\
+natural pair (r = 0.89) & Decision tree & both jointly & 7.69 & 1.02 \\
+natural pair (r = 0.89) & Random forest & prg2m alone & 2.05 & 0.25 \\
+natural pair (r = 0.89) & Random forest & prg6m alone & 1.02 & 0.18 \\
+natural pair (r = 0.89) & Random forest & both jointly & 6.17 & 0.45 \\
+natural pair (r = 0.89) & AdaBoost & prg2m alone & 2.42 & 0.32 \\
+natural pair (r = 0.89) & AdaBoost & prg6m alone & 0.60 & 0.13 \\
+natural pair (r = 0.89) & AdaBoost & both jointly & 5.33 & 0.41 \\
+natural pair (r = 0.89) & Gradient boosting & prg2m alone & 2.58 & 0.29 \\
+natural pair (r = 0.89) & Gradient boosting & prg6m alone & 0.64 & 0.11 \\
+natural pair (r = 0.89) & Gradient boosting & both jointly & 5.44 & 0.41 \\
+natural pair (r = 0.89) & Logistic regression (Q2 ref.) & prg2m alone & 1.57 & 0.18 \\
+natural pair (r = 0.89) & Logistic regression (Q2 ref.) & prg6m alone & 0.93 & 0.15 \\
+natural pair (r = 0.89) & Logistic regression (Q2 ref.) & both jointly & 5.58 & 0.34 \\
+exact copy of aps & Random forest & aps (model without copy) & 6.90 & 0.55 \\
+exact copy of aps & Random forest & aps alone (copy present) & 1.78 & 0.23 \\
+exact copy of aps & Random forest & copy alone & 1.49 & 0.23 \\
+exact copy of aps & Random forest & aps + copy jointly & 8.38 & 0.56 \\
+exact copy of aps & Gradient boosting & aps (model without copy) & 9.22 & 0.65 \\
+exact copy of aps & Gradient boosting & aps alone (copy present) & 2.32 & 0.27 \\
+exact copy of aps & Gradient boosting & copy alone & 1.83 & 0.27 \\
+exact copy of aps & Gradient boosting & aps + copy jointly & 9.21 & 0.67 \\
+\bottomrule
+\end{tabular}

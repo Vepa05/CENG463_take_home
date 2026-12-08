@@ -1,0 +1,8 @@
+model,rule,hyperparameters,selected in,CV Macro-F1 at selection
+Logistic regression,OOF-chosen threshold,"C=0.01, class_weight=balanced, pre__num__impute__strategy=median",Q2,0.7775
+Categorical NB,threshold 0.5,"alpha=10.0, pre__n_bins=3, pre__strategy=uniform",Q2,0.761
+k-NN,in-fold undersampling,"n_neighbors=9, p=1, weights=uniform, pre__num__impute__add_indicator=True",Q2,0.7372
+Decision tree,OOF-chosen threshold,"ccp_alpha=0.0, class_weight=None, criterion=gini, max_depth=6, min_samples_leaf=50",Q4,0.7668
+Random forest,threshold 0.5,"class_weight=balanced_subsample, max_depth=12, max_features=0.33, min_samples_leaf=5",Q4,0.7835
+AdaBoost,OOF-chosen threshold,"base.max_depth=2, learning_rate=0.1, n_estimators=800",Q4,0.7775
+Gradient boosting,threshold 0.5,"learning_rate=0.1, max_depth=2, n_estimators=400, subsample=1.0",Q4,0.7727

@@ -1,0 +1,12 @@
+\begin{tabularx}{\linewidth}{lrlP{3.6cm}L}
+\toprule
+criterion & weight & better & measured as & why this weight \\
+\midrule
+performance & 0.35 & max & repeated-CV Macro-F1 (mean of 25 folds) & primary goal: classify in-hospital death correctly; not higher because the strongest candidates were already close in Q2/Q4, within fold-to-fold noise \\
+interpretability & 0.20 & max & rubric 1-5 (see q5\_mcda\_rubric) & decision support for clinicians: a flagged patient must come with a reason a clinician can check and an auditor can review \\
+robustness & 0.15 & min & mean Macro-F1 drop, lab/vital values missing at 10-60\% & labs are often missing or not yet back at prediction time (Q1 missingness audit) \\
+implementation complexity & 0.15 & min & count of components (see q5\_mcda\_rubric) & every extra component (resampler, threshold search, hundreds of trees) has to be validated, versioned and monitored \\
+inference cost & 0.10 & min & log10 ms per 1000 patients & every candidate scores a patient in milliseconds; matters only at scale \\
+training cost & 0.05 & min & log10 fit seconds on TRAIN, incl. threshold search & training is offline and rare \\
+\bottomrule
+\end{tabularx}

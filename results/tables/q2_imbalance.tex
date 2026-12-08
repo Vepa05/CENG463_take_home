@@ -1,0 +1,20 @@
+\begin{tabular}{lllllllllllll}
+\toprule
+model & intervention & CV Macro-F1 & CV sd & CV ROC-AUC & threshold & VAL Accuracy & VAL Macro-F1 & VAL ROC-AUC & Recall died & Recall survived & Precision died & \% predicted died \\
+\midrule
+Logistic regression & none (tuned, no rebalancing) & 0.761 & 0.014 & 0.881 & 0.500 & 0.836 & 0.763 & 0.887 & 0.544 & 0.938 & 0.754 & 18.726 \\
+Logistic regression & class weights & 0.770 & 0.010 & 0.881 & 0.500 & 0.811 & 0.775 & 0.888 & 0.799 & 0.815 & 0.601 & 34.432 \\
+Logistic regression & random oversampling (in-fold) & 0.771 & 0.008 & 0.881 & 0.500 & 0.818 & 0.783 & 0.888 & 0.807 & 0.821 & 0.613 & 34.157 \\
+Logistic regression & random undersampling (in-fold) & 0.768 & 0.010 & 0.880 & 0.500 & 0.813 & 0.778 & 0.888 & 0.801 & 0.817 & 0.605 & 34.322 \\
+Logistic regression & threshold moving (OOF-chosen) & 0.778 & 0.009 & 0.881 & 0.350 & 0.831 & 0.786 & 0.887 & 0.712 & 0.873 & 0.663 & 27.842 \\
+Categorical NB & none (tuned, no rebalancing) & 0.761 & 0.012 & 0.860 & 0.500 & 0.810 & 0.760 & 0.865 & 0.682 & 0.855 & 0.622 & 28.446 \\
+Categorical NB & uniform class prior (fit\_prior=False) & 0.745 & 0.010 & 0.860 & 0.500 & 0.782 & 0.744 & 0.865 & 0.765 & 0.788 & 0.558 & 35.530 \\
+Categorical NB & random oversampling (in-fold) & 0.744 & 0.010 & 0.861 & 0.500 & 0.781 & 0.744 & 0.865 & 0.771 & 0.784 & 0.556 & 35.969 \\
+Categorical NB & random undersampling (in-fold) & 0.743 & 0.008 & 0.861 & 0.500 & 0.782 & 0.745 & 0.865 & 0.773 & 0.785 & 0.557 & 35.969 \\
+Categorical NB & threshold moving (OOF-chosen) & 0.755 & 0.007 & 0.860 & 0.510 & 0.809 & 0.758 & 0.865 & 0.678 & 0.855 & 0.620 & 28.336 \\
+k-NN & none (tuned, no rebalancing) & 0.707 & 0.016 & 0.833 & 0.500 & 0.807 & 0.701 & 0.834 & 0.409 & 0.946 & 0.726 & 14.607 \\
+k-NN & random oversampling (in-fold) & 0.714 & 0.013 & 0.817 & 0.500 & 0.762 & 0.719 & 0.819 & 0.718 & 0.777 & 0.530 & 35.146 \\
+k-NN & random undersampling (in-fold) & 0.737 & 0.009 & 0.841 & 0.500 & 0.788 & 0.748 & 0.840 & 0.752 & 0.801 & 0.569 & 34.267 \\
+k-NN & threshold moving (OOF-chosen) & 0.736 & 0.007 & 0.833 & 0.340 & 0.807 & 0.734 & 0.834 & 0.547 & 0.898 & 0.653 & 21.691 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,122 @@
+\section{References and reproducibility appendix}
+\label{sec:appendix}
+
+% thebibliography opens with \section*{\refname}; inside this group that becomes subsection 9.1.
+\begingroup
+\renewcommand{\section}[2]{\subsection{#2}}
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\small
+
+\bibitem{knaus1995}
+W.~A. Knaus, F.~E. Harrell, J.~Lynn, L.~Goldman, R.~S. Phillips, A.~F. Connors, N.~V. Dawson,
+W.~J. Fulkerson, R.~M. Califf, N.~Desbiens, P.~Layde, R.~K. Oye, P.~E. Bellamy, R.~B. Hakim and
+D.~P. Wagner.
+\newblock The SUPPORT prognostic model: objective estimates of survival for seriously ill hospitalized
+adults.
+\newblock \emph{Annals of Internal Medicine}, 122(3):191--203, 1995.
+
+\bibitem{uci-support2}
+SUPPORT2 (Study to Understand Prognoses Preferences Outcomes and Risks of Treatment), dataset 880.
+\newblock UCI Machine Learning Repository. File used:
+\url{https://archive.ics.uci.edu/static/public/880/data.csv}, with the variable documentation on the
+dataset page.
+
+\bibitem{hamidieh2018}
+K.~Hamidieh.
+\newblock A data-driven statistical model for predicting the critical temperature of a superconductor.
+\newblock \emph{Computational Materials Science}, 154:346--354, 2018.
+
+\bibitem{uci-supercon}
+Superconductivty Data, dataset 464.
+\newblock UCI Machine Learning Repository. File used:
+\url{https://archive.ics.uci.edu/static/public/464/superconductivty+data.zip}.
+
+\bibitem{breiman1984}
+L.~Breiman, J.~H. Friedman, R.~A. Olshen and C.~J. Stone.
+\newblock \emph{Classification and Regression Trees}.
+\newblock Wadsworth, 1984.
+
+\bibitem{breiman2001}
+L.~Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45(1):5--32, 2001.
+
+\bibitem{freund1997}
+Y.~Freund and R.~E. Schapire.
+\newblock A decision-theoretic generalization of on-line learning and an application to boosting.
+\newblock \emph{Journal of Computer and System Sciences}, 55(1):119--139, 1997.
+
+\bibitem{zhu2009}
+J.~Zhu, H.~Zou, S.~Rosset and T.~Hastie.
+\newblock Multi-class AdaBoost.
+\newblock \emph{Statistics and Its Interface}, 2(3):349--360, 2009.
+
+\bibitem{friedman2001}
+J.~H. Friedman.
+\newblock Greedy function approximation: a gradient boosting machine.
+\newblock \emph{Annals of Statistics}, 29(5):1189--1232, 2001.
+
+\bibitem{hoerl1970}
+A.~E. Hoerl and R.~W. Kennard.
+\newblock Ridge regression: biased estimation for nonorthogonal problems.
+\newblock \emph{Technometrics}, 12(1):55--67, 1970.
+
+\bibitem{tibshirani1996}
+R.~Tibshirani.
+\newblock Regression shrinkage and selection via the lasso.
+\newblock \emph{Journal of the Royal Statistical Society, Series B}, 58(1):267--288, 1996.
+
+\bibitem{hastie2009}
+T.~Hastie, R.~Tibshirani and J.~Friedman.
+\newblock \emph{The Elements of Statistical Learning}, 2nd edition.
+\newblock Springer, 2009.
+
+\bibitem{efron1993}
+B.~Efron and R.~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel, M.~Blondel, P.~Prettenhofer,
+R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos, D.~Cournapeau, M.~Brucher, M.~Perrot and E.~Duchesnay.
+\newblock Scikit-learn: machine learning in Python.
+\newblock \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011.
+
+\bibitem{lemaitre2017}
+G.~Lema\^{i}tre, F.~Nogueira and C.~K. Aridas.
+\newblock Imbalanced-learn: a Python toolbox to tackle the curse of imbalanced datasets in machine
+learning.
+\newblock \emph{Journal of Machine Learning Research}, 18(17):1--5, 2017.
+
+\end{thebibliography}
+\endgroup
+
+\subsection{Reproducing every result}
+\label{sec:repro}
+The data are the two UCI files in~\cite{uci-support2,uci-supercon}. The script \code{src/data.py} downloads
+them and checks their sha256 against \code{src/config.py}. The commands below should be run from the
+repository root, in this order (wall times are given in Table~\ref{tab:runtimes}).
+{\small
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m src.data                # optional download and hash check
+python -m src.q1_data_leakage     # writes data/splits/*.csv
+python -m src.q2_classifiers
+python -m src.q3_regression       # writes results/q3_frozen.json
+python -m src.q3_final_test       # the single Q3 TEST evaluation
+python -m src.q4_trees_ensembles
+python -m src.q5_selection        # writes results/frozen_selection.json
+python -m src.final_test          # the single SUPPORT2 TEST evaluation
+python -m pytest                  # leakage, lock and metric tests
+python -m src.report_assets       # writes report/generated/
+cd report
+tectonic -X compile main.tex      # or: pdflatex main.tex, twice
+\end{verbatim}}
+Every random component takes its seed from \code{SEED} (\R{seed}) in \code{src/config.py}, so the metrics,
+intervals and TEST results can be reproduced with the pinned package versions. Only clock-measured times
+(and the MCDA cost criteria built on them) vary between runs. The test locks in \code{results/} allow a
+final-test script to rerun only if the frozen file is byte-identical, and in that case it has to reproduce
+the same TEST numbers.

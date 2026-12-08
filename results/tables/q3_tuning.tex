@@ -1,0 +1,12 @@
+\begin{tabular}{llllllllll}
+\toprule
+model & configs & best & CV RMSE (K) & CV sd & CV MAE (K) & CV R2 & train RMSE (K) & at grid edge & search time (s) \\
+\midrule
+Dummy (mean) & 1 & - & 34.238 & 1.106 & 29.492 & -0.007 & 34.259 & - & 0.215 \\
+OLS & 1 & - & 18.058 & 0.566 & 13.735 & 0.719 & 17.720 & - & 0.311 \\
+Ridge & 29 & alpha=0.001 & 18.058 & 0.566 & 13.735 & 0.719 & 17.720 & alpha (smallest; the OLS limit, CV RMSE +0.0000 K vs OLS) & 1.649 \\
+Lasso & 21 & alpha=0.0001 & 18.058 & 0.566 & 13.733 & 0.719 & 17.721 & alpha (smallest; the OLS limit, CV RMSE -0.0001 K vs OLS) & 1.713 \\
+Decision tree & 66 & max\_depth=16, min\_samples\_leaf=20 & 13.613 & 0.898 & 8.213 & 0.840 & 10.572 & - & 11.015 \\
+Random forest & 15 & max\_features=0.1, min\_samples\_leaf=1 & 10.507 & 0.763 & 6.192 & 0.905 & 5.522 & min\_samples\_leaf (1 is the smallest possible value) & 105.308 \\
+\bottomrule
+\end{tabular}

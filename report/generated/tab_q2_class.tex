@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{survived} & \multicolumn{3}{c}{died} &  &  \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+model & P & R & F1 & P & R & F1 & \makecell[rb]{missed\\{}deaths (FN)} & \makecell[rb]{false\\{}alarms (FP)} \\
+\midrule
+Dummy (majority) & 0.741 & 1.000 & 0.851 & 0.000 & 0.000 & 0.000 & 472 & 0 \\
+Logistic regression & 0.920 & 0.815 & 0.864 & 0.601 & 0.799 & 0.686 & 95 & 250 \\
+Categorical NB & 0.885 & 0.855 & 0.870 & 0.622 & 0.682 & 0.651 & 150 & 196 \\
+Gaussian NB (reference) & 0.887 & 0.824 & 0.854 & 0.582 & 0.699 & 0.635 & 142 & 237 \\
+k-NN & 0.821 & 0.946 & 0.879 & 0.726 & 0.409 & 0.523 & 279 & 73 \\
+\bottomrule
+\end{tabular}

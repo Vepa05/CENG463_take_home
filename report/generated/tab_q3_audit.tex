@@ -1,0 +1,24 @@
+\begin{tabularx}{\linewidth}{lLl}
+\toprule
+scope & item & value \\
+\midrule
+all rows, label-free & rows (measurements) & 21,263 \\
+ & features (numeric, computed from the formula) & 81 \\
+ & missing cells & 0 \\
+ & negative or non-finite feature values (all features are counts, masses, means, ranges or entropies of element properties, so >= 0) & 0 \\
+ & rows whose feature vector occurs more than once & 8,521 \\
+ & distinct formula strings & 15,542 \\
+ & composition groups (distinct feature vectors) & 15,164 \\
+ & groups that merge several formula strings & 351 \\
+ & largest group & Y1Ba2Cu3O7 (110 rows) \\
+\midrule
+TRAIN & exact duplicate rows (features and Tc) & 30 \\
+ & Tc min / median / mean / max (K) & 0.0004 / 20.4 / 34.9 / 185 \\
+ & Tc sd (K) / skewness & 34.3 / 0.81 \\
+ & rows with Tc <= 0 K (impossible) & 0 \\
+ & rows with Tc < 1 K & 587 \\
+ & largest group: rows, Tc range (K) & Y1Ba2Cu3O7: 110 rows, 30.3-130.0 \\
+ & pooled within-composition sd of Tc (K) & 8.58 \\
+ & features with |skewness| > 1 & 30 \\
+\bottomrule
+\end{tabularx}

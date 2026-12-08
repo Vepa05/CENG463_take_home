@@ -1,0 +1,144 @@
+\section{Error analysis, robustness, uncertainty, and limitations}
+\label{sec:errors}
+
+\subsection{Classification errors \qref{Q2e}}
+\label{sec:e-q2}
+The finalized logistic regression (threshold \R{q2.err.thr}) misclassified \R{q2.err.n} of the \R{q1.n.val}
+VAL patients, with \R{q2.err.fn} missed deaths and \R{q2.err.fp} false alarms. The error categories were
+built from model inputs using cut-offs taken from TRAIN. DNR after entry and length of stay appear only as
+labelled post-baseline diagnostics.
+
+Missed deaths looked like survivors on day~3 (median APS \R{q2.prof.fn.aps}, compared with
+\R{q2.prof.tp.aps} for the deaths that were caught). \R{q2.prof.fn.dnrlater}\% of them later received a DNR
+order, and their median stay was \R{q2.prof.fn.stay} days. Their condition got worse later, which day-3 data
+cannot show. False alarms were the opposite case. They looked like deaths (median APS \R{q2.prof.fp.aps})
+but survived long stays. The main categories (Table~\ref{tab:q2errcat}, with individual cases in
+Table~\ref{tab:q2miscl}) were \emph{stable-looking} deaths (\R{q2.cat.fn.stable.share}\% of misses, which
+would need physiology updated during the stay), \emph{high-acuity survivors} (\R{q2.cat.fp.acuity.share}\%
+of false alarms, which would need non-linear interactions as in Q4), and \emph{borderline} cases within 0.10
+of the threshold (which would need calibrated probabilities and a threshold set by cost).
+
+By subgroup (Figure~\ref{fig:q2sub}), misses were concentrated in disease groups with low mortality
+(\R{q2.sub.dz.coloncancer.fnr}\% of deaths were missed in colon cancer), and false alarms in groups with
+high mortality (\R{q2.sub.dz.coma.fpr}\% of survivors in coma). This is what a single threshold is expected
+to do across groups with different base rates, and it was the strongest error pattern.
+
+\begin{table}[ht]
+\centering
+\caption{Rule-based error categories on VAL, with the median predicted risk and a proposed improvement.}
+\label{tab:q2errcat}
+\xtab[\footnotesize]{q2_errcat}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The six most confident missed deaths (FN) and false alarms (FP) on VAL. ``Labs missing'' counts
+the missing laboratory and vital-sign values. DNR and stay are post-baseline diagnostics.}
+\label{tab:q2miscl}
+\gtab[\scriptsize]{q2_miscl}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\linewidth]{q2_error_subgroups.pdf}
+\caption{FNR and FPR of the finalized logistic regression on VAL by subgroup (95\% Wilson intervals).}
+\label{fig:q2sub}
+\end{figure}
+
+\subsection{Regression errors \qref{Q3e}}
+\label{sec:e-q3}
+Both models regressed toward the mean (Figure~\ref{fig:q3res}). The forest's mean residual was
+\R{q3.tc.b90.rf.meanres}\,K for $T_c\ge90$\,K and \R{q3.tc.b0.rf.meanres}\,K below 10\,K. Most of the
+error was in the cuprates (RMSE \R{q3.fam.cuprate.rf.rmse}\,K vs \R{q3.fam.other.rf.rmse}\,K for
+``other'', Table~\ref{tab:q3fam}). The largest residuals (Table~\ref{tab:q3top}) fell into a few
+recognizable cases. Some were probable label errors, since \R{q3.top.1.material} at \R{q3.top.1.tc}\,K is
+not a known superconductor and an underdoped YBCO was recorded at \R{q3.top.6.tc}\,K. Some were replicate
+noise, such as \R{q3.top.2.material}, where one feature vector spans \R{q3.top.2.range}\,K. Others came from
+doping that the features cannot see, from extrapolation (elemental oxygen, \R{q3.top.5.dist} sd away from
+any training row), and from missing conditions such as pressure. All of these rows were kept, since
+removing the hard rows would make the test set look easier than reality.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q3_residuals.pdf}
+\caption{VAL predictions of the random forest and Ridge, coloured by material family.}
+\label{fig:q3res}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{VAL errors by material family (rule-based labels; not model inputs).}
+\label{tab:q3fam}
+\gtab[\footnotesize]{q3_family}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The 12 largest random-forest residuals on VAL, with the nearest TRAIN composition.}
+\label{tab:q3top}
+\gtab[\scriptsize]{q3_top}
+\end{table}
+
+\subsection{Robustness to missing and noisy data \qref{Q5b}}
+\label{sec:e-robust}
+Blanking 0--60\% of the observed lab and vital-sign values on VAL (Figure~\ref{fig:q5rob}) left the tree
+ensembles unchanged (forest \R{q5.rob.miss.rf.s60.f1} and AdaBoost \R{q5.rob.miss.ada.s60.f1} at 60\%),
+while logistic regression dropped from \R{q5.rob.miss.lr.s0.f1} to \R{q5.rob.miss.lr.s60.f1} and $k$-NN
+dropped to \R{q5.rob.miss.knn.s60.f1}. The cause was the scaling of the missing-value indicators
+(Tables~\ref{tab:q5mech} and~\ref{tab:q5shift}). Changing only the imputed values cost almost nothing
+(\R{q5.mech.lr.values}), while changing only the indicators gave \R{q5.mech.lr.ind}. Temperature was missing
+for just \R{q5.shift.temp.miss}\% of training patients, so when the value was blanked its standardized
+indicator jumped to \R{q5.shift.temp.z}, which shifted the log-odds by \R{q5.shift.temp.lo}. All 14
+indicators together shifted the log-odds by \R{q5.shift.sum}, which pushed every patient toward survival.
+Without indicators, logistic regression was robust but weaker on clean data (\R{q5.lrnoind.cv} vs
+\R{q2.final.cvf1}). This problem was found after the candidates were frozen, and the candidates were not
+changed.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{q5_robustness.pdf}
+\caption{Robustness on VAL (mean $\pm$ 1 sd over \R{m.q5.robrep} draws): (a) values missing at random,
+(b) share predicted to die, (c) with APS also blanked, (d) Gaussian noise.}
+\label{fig:q5rob}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\caption{At 60\% blanking, with only the imputed values changed, only the indicators changed, or both (VAL
+Macro-F1).}
+\label{tab:q5mech}
+\gtab[\footnotesize]{q5_mech}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\centering
+\caption{Logistic regression indicators, with their standardized value, coefficient and log-odds shift.}
+\label{tab:q5shift}
+\gtab[\scriptsize]{q5_shift}
+\end{minipage}
+\end{table}
+
+\subsection{Paired bootstrap of the leading models \qref{Q5c}}
+\label{sec:e-boot}
+On VAL (B = \R{q5.boot.b}, shared resamples), the forest minus AdaBoost was \R{q5.boot.val.ada.diff}
+\R{q5.boot.val.ada.ci}, and the forest minus logistic regression was \R{q5.boot.val.lr.diff}
+\R{q5.boot.val.lr.ci}. On out-of-fold TRAIN predictions, the intervals only just included zero
+(Table~\ref{tab:q5boot}). The interval only describes the sampling of patients for \emph{these fitted
+models}. It ignores training variability, an interval that contains zero does not prove that two models are
+equal, six comparisons need a multiplicity correction (Bonferroni intervals are given in the table), and it
+says nothing about other hospitals or other years.
+
+\begin{table}[ht]
+\centering
+\caption{Paired bootstrap of the random forest against every other candidate (VAL: fit on TRAIN; OOF:
+first CV repeat).}
+\label{tab:q5boot}
+\gtab[\footnotesize]{q5_boot}
+\end{table}
+
+\subsection{Limitations of these analyses}
+The error categories are hand-written rules, and with only about \R{q2.err.n} errors their shares are
+uncertain by several percentage points. The post-baseline diagnostics only explain errors after the fact.
+Blanking values at random is only a stand-in for real, informative missingness. The material families and
+the nearest-neighbour explanations are heuristics based on formula strings that are sometimes truncated.

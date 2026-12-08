@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{raw criterion values} & \multicolumn{6}{c}{normalised (1 = best of the seven)} &  \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+model & \makecell[rb]{CV\\{}Macro-F1} & \makecell[rb]{Macro-F1\\{}drop} & \makecell[rb]{interp.\\{}(1--5)} & \makecell[rb]{fit\\{}(s)} & \makecell[rb]{inference\\{}(ms/1000)} & \makecell[rb]{compl.\\{}points} & perf. & interp. & robust. & compl. & infer. & train & score \\
+\midrule
+Logistic regression & 0.776 & 0.0671 & 5 & 0.19 & 3.2 & 2 & 0.89 & 1.00 & 0.00 & 0.67 & 0.93 & 0.70 & \textbf{0.739} \\
+Decision tree & 0.762 & 0.0000 & 4 & 0.22 & 2.7 & 2 & 0.54 & 0.75 & 1.00 & 0.67 & 0.98 & 0.67 & \textbf{0.722} \\
+Categorical NB & 0.759 & 0.0214 & 4 & 0.02 & 2.5 & 1 & 0.46 & 0.75 & 0.68 & 1.00 & 1.00 & 1.00 & \textbf{0.713} \\
+Random forest & 0.780 & 0.0005 & 1 & 1.87 & 17.9 & 2 & 1.00 & 0.00 & 0.99 & 0.67 & 0.40 & 0.40 & \textbf{0.659} \\
+Gradient boosting & 0.767 & 0.0226 & 1 & 3.18 & 4.6 & 3 & 0.67 & 0.00 & 0.66 & 0.33 & 0.81 & 0.33 & \textbf{0.482} \\
+AdaBoost & 0.777 & 0.0016 & 1 & 40.31 & 65.4 & 4 & 0.92 & 0.00 & 0.98 & 0.00 & 0.00 & 0.00 & \textbf{0.467} \\
+k-NN & 0.740 & 0.0472 & 2 & 0.02 & 17.2 & 3 & 0.00 & 0.25 & 0.30 & 0.33 & 0.41 & 0.97 & \textbf{0.234} \\
+\bottomrule
+\end{tabular}

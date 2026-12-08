@@ -1,0 +1,26 @@
+\begin{tabular}{lllllllllll}
+\toprule
+pair & r & method & coef A mean (sd) & coef B mean (sd) & A + B mean (sd) & corr(A, B) over bootstraps & \% both kept & \% only A & \% only B & \% neither \\
+\midrule
+entropy\_fie / entropy\_atomic\_radius & 1.0 & OLS & -31.85 (16.90) & 23.84 (15.06) & -8.00 (8.97) & -0.8 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_atomic\_radius & 1.0 & Ridge (alpha=0.001) & -31.81 (16.89) & 23.81 (15.05) & -8.00 (8.97) & -0.8 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_atomic\_radius & 1.0 & Ridge 1-SE (alpha=31.6) & 2.59 (1.22) & -0.68 (1.58) & 1.91 (2.01) & 0.0 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_atomic\_radius & 1.0 & Lasso (alpha=0.0001) & -30.88 (16.60) & 22.97 (14.82) & -7.92 (8.94) & -0.8 & 100.0 & 0.0 & 0.0 & 0.0 \\
+entropy\_fie / entropy\_atomic\_radius & 1.0 & Lasso 1-SE (alpha=0.0178) & 0.00 (0.01) & -0.01 (0.11) & -0.01 (0.11) & 0.0 & 0.0 & 0.5 & 0.5 & 99.0 \\
+wtd\_mean\_Valence / wtd\_gmean\_Valence & 1.0 & OLS & 45.07 (11.89) & -48.21 (10.86) & -3.14 (1.84) & -1.0 & -- & -- & -- & -- \\
+wtd\_mean\_Valence / wtd\_gmean\_Valence & 1.0 & Ridge (alpha=0.001) & 45.01 (11.88) & -48.16 (10.85) & -3.14 (1.84) & -1.0 & -- & -- & -- & -- \\
+wtd\_mean\_Valence / wtd\_gmean\_Valence & 1.0 & Ridge 1-SE (alpha=31.6) & -1.38 (0.96) & -2.79 (0.97) & -4.16 (1.11) & -0.3 & -- & -- & -- & -- \\
+wtd\_mean\_Valence / wtd\_gmean\_Valence & 1.0 & Lasso (alpha=0.0001) & 43.33 (11.88) & -46.58 (10.85) & -3.25 (1.83) & -1.0 & 100.0 & 0.0 & 0.0 & 0.0 \\
+wtd\_mean\_Valence / wtd\_gmean\_Valence & 1.0 & Lasso 1-SE (alpha=0.0178) & -1.51 (1.87) & -1.97 (1.82) & -3.48 (1.36) & -0.7 & 16.0 & 34.5 & 48.5 & 1.0 \\
+entropy\_fie / entropy\_Valence & 1.0 & OLS & -31.85 (16.90) & 23.51 (8.04) & -8.34 (15.01) & -0.5 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_Valence & 1.0 & Ridge (alpha=0.001) & -31.81 (16.89) & 23.50 (8.03) & -8.31 (15.00) & -0.5 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_Valence & 1.0 & Ridge 1-SE (alpha=31.6) & 2.59 (1.22) & 8.16 (1.68) & 10.75 (2.28) & 0.2 & -- & -- & -- & -- \\
+entropy\_fie / entropy\_Valence & 1.0 & Lasso (alpha=0.0001) & -30.88 (16.60) & 23.41 (7.99) & -7.47 (14.80) & -0.5 & 100.0 & 0.0 & 0.0 & 0.0 \\
+entropy\_fie / entropy\_Valence & 1.0 & Lasso 1-SE (alpha=0.0178) & 0.00 (0.01) & 11.41 (3.56) & 11.41 (3.56) & -0.1 & 0.5 & 0.0 & 99.5 & 0.0 \\
+wtd\_mean\_fie / wtd\_gmean\_fie & 1.0 & OLS & 0.16 (17.49) & 2.06 (14.44) & 2.22 (3.34) & -1.0 & -- & -- & -- & -- \\
+wtd\_mean\_fie / wtd\_gmean\_fie & 1.0 & Ridge (alpha=0.001) & 0.20 (17.46) & 2.02 (14.42) & 2.22 (3.34) & -1.0 & -- & -- & -- & -- \\
+wtd\_mean\_fie / wtd\_gmean\_fie & 1.0 & Ridge 1-SE (alpha=31.6) & 1.80 (0.82) & -0.74 (0.82) & 1.05 (1.12) & -0.1 & -- & -- & -- & -- \\
+wtd\_mean\_fie / wtd\_gmean\_fie & 1.0 & Lasso (alpha=0.0001) & 0.60 (15.82) & 1.70 (13.06) & 2.30 (3.08) & -1.0 & 93.0 & 4.5 & 2.5 & 0.0 \\
+wtd\_mean\_fie / wtd\_gmean\_fie & 1.0 & Lasso 1-SE (alpha=0.0178) & 0.64 (0.94) & 0.62 (0.90) & 1.25 (1.03) & -0.4 & 9.0 & 34.0 & 41.5 & 15.5 \\
+\bottomrule
+\end{tabular}

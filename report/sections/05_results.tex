@@ -1,0 +1,282 @@
+\section{Results and interpretation}
+\label{sec:results}
+
+\subsection{Linear, probabilistic and distance-based classifiers \qref{Q2a--c}}
+\label{sec:r-q2}
+\paragraph{Tuning} (Table~\ref{tab:q2best}, Figure~\ref{fig:q2tuning}). Logistic regression preferred
+strong regularization ($C=\R{q2.lr.p.c}$), but only together with balanced class weights. Without them, the
+shrinkage pulled every probability toward the base rate, and recall for death collapsed. Median and
+clinical-normal imputation tied, because the indicators already carried the missingness signal. Categorical
+NB did best with a few coarse bins (\R{q2.cnb.p.binsnbins}) and heavy smoothing
+($\alpha=\R{q2.cnb.p.alpha}$), which lowers the variance of a model that is already biased. $k$-NN peaked at
+$k=\R{q2.knn.p.nneighbors}$ (Manhattan distance) and had the largest gap between the training and CV scores
+(\R{q2.knn.trainf1} vs \R{q2.knn.cvf1}).
+
+\begin{table}[ht]
+\centering
+\caption{Question~2 grid-search winners (threshold 0.5, CV Macro-F1 mean $\pm$ sd over 5 folds).}
+\label{tab:q2best}
+\xtab[\footnotesize]{q2_best}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q2_tuning_lr_knn.pdf}\\[4pt]
+\includegraphics[width=0.75\linewidth]{q2_tuning_nb.pdf}
+\caption{Hyperparameter sensitivity (5-fold CV Macro-F1 on TRAIN): logistic regression over $C$, $k$-NN
+over $k$ (and train vs held-out), categorical NB over bins and $\alpha$.}
+\label{fig:q2tuning}
+\end{figure}
+
+\paragraph{Validation} (Tables~\ref{tab:q2val} and~\ref{tab:q2class}, Figure~\ref{fig:q2cm}). Logistic
+regression won every threshold-free measure (ROC-AUC \R{q2.lr.aucci}, PR-AUC \R{q2.lr.prauc}, Brier
+\R{q2.lr.brier}), and categorical NB came second. $k$-NN ranked patients about as well as NB, but at
+threshold 0.5 it rarely predicted death.
+
+\paragraph{Which measure?} Accuracy was the least useful measure. The dummy scored \R{q2.dummy.acc} without
+finding a single death, and $k$-NN matched the accuracy of logistic regression (\R{q2.knn.acc} vs
+\R{q2.lr.acc}) while missing \R{q2.knn.fnr}\% of deaths (vs \R{q2.lr.fnr}\%). Macro-F1 was used for the
+decisions that were actually made, and PR-AUC for threshold-free ranking of the rare class. If the costs of
+each error were known, expected cost would replace Macro-F1.
+
+\begin{table}[ht]
+\centering
+\caption{VAL metrics of the tuned Q2 models at threshold 0.5 (patient bootstrap, B = \R{m.boot.val}).}
+\label{tab:q2val}
+\gtab[\footnotesize]{q2_val}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Per-class precision (P), recall (R) and F1 on VAL, with the number of missed deaths (false
+negatives) and false alarms (false positives) among the \R{q1.n.val} validation patients.}
+\label{tab:q2class}
+\gtab[\footnotesize]{q2_class}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q2_confusion_matrices.pdf}
+\caption{VAL confusion matrices at threshold 0.5.}
+\label{fig:q2cm}
+\end{figure}
+
+\subsection{Class imbalance \qref{Q2d}}
+\label{sec:r-imbalance}
+For logistic regression, every intervention (Table~\ref{tab:q2imb}) raised recall for death from
+\R{q2.imb.lr.none.rdied} to between \R{q2.imb.lr.thr.rdied} and \R{q2.imb.lr.over.rdied}, and raised CV
+Macro-F1 from \R{q2.imb.lr.none.cvf1} to between \R{q2.imb.lr.cw.cvf1} and \R{q2.imb.lr.thr.cvf1}. Class
+weights and resampling behaved alike, since for a linear model they mostly shift the intercept, which has
+the same effect as moving the threshold. The out-of-fold threshold (\R{q2.imb.lr.thr.thr}) scored best and
+flagged fewer patients (\R{q2.imb.lr.thr.flagged}\% vs \R{q2.imb.lr.cw.flagged}\%). Categorical NB got
+\emph{worse} with rebalancing (from \R{q2.imb.cnb.none.cvf1} to \R{q2.imb.cnb.prior.cvf1}), because its prior
+is already part of the model. $k$-NN gained the most from in-fold undersampling (from
+\R{q2.imb.knn.none.cvf1} to \R{q2.imb.knn.under.cvf1}). Accuracy fell whenever recall for death went up. The
+finalized forms were logistic regression with the out-of-fold threshold (CV \R{q2.final.cvf1}), categorical
+NB as tuned, and $k$-NN with undersampling.
+
+\begin{table}[ht]
+\centering
+\caption{Imbalance interventions, applied one at a time inside the CV folds. ``\% flagged'' is the share of
+VAL patients predicted to die.}
+\label{tab:q2imb}
+\gtab[\footnotesize]{q2_imb}
+\end{table}
+
+\subsection{Regression: model comparison \qref{Q3b}}
+\label{sec:r-q3}
+The random forest was clearly the best model (Tables~\ref{tab:q3tuning} and~\ref{tab:q3val}), with a CV RMSE
+of \R{q3.cv.rf.rmse}\,K, a VAL RMSE of \R{q3.val.rf.rmseci}\,K and $R^2=\R{q3.val.rf.r2}$. It beat the tree
+by \R{q3.valpair.dt}\,K and the linear models by \R{q3.valpair.ols}\,K (paired cluster bootstrap). Ridge and
+Lasso both chose their smallest penalty and matched OLS within \R{q3.linear.gap}\,K. The CV curves are flat
+at the low end, so this was not caused by the grid. With \R{q3.n.train} rows and \R{q3.features} features,
+OLS has little variance to remove, and its error comes from bias. OLS even predicted a negative $T_c$ for
+\R{q3.val.ols.neg} VAL rows.
+
+\begin{table}[ht]
+\centering
+\caption{Q3 grid search, 5-fold GroupKFold CV on TRAIN (mean $\pm$ sd).}
+\label{tab:q3tuning}
+\xtab[\footnotesize]{q3_tuning}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Q3 models on VAL (cluster bootstrap over composition groups, B = \R{q3.test.b}).}
+\label{tab:q3val}
+\gtab[\footnotesize]{q3_val}
+\end{table}
+
+\subsection{Complexity and the bias--variance trade-off \qref{Q3c}}
+\label{sec:r-complexity}
+Figure~\ref{fig:q3complexity} shows the complexity curves. For \textbf{tree depth}, the training RMSE fell to
+\R{q3.depth.max.train}\,K at depth \R{q3.depth.max}, which is below the noise floor (\R{q3.floor.train}\,K),
+so the tree was fitting the scatter between replicates. CV RMSE was lowest at depth \R{q3.depth.best}
+(\R{q3.depth.best.cv}\,K) and rose after that. For \textbf{polynomial degree} (top 10 features), CV improved
+up to degree~3 (\R{q3.poly.k10.d3.cv}\,K) and blew up at degree~4 (\R{q3.poly.k10.d4.cv}\,K), while the
+training error kept falling. For the \textbf{number of OLS features}, CV RMSE fell from \R{q3.nf.first.cv}\,K
+to \R{q3.nf.last.cv}\,K, and the gap between training and CV never went above \R{q3.nf.maxgap}\,K. Adding
+features never made this bias-limited model overfit.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{q3_complexity.pdf}
+\caption{Complexity curves: (a) tree depth, (b) bias--variance decomposition on VAL, (c) polynomial degree,
+(d) number of OLS features. The dotted line is the noise floor.}
+\label{fig:q3complexity}
+\end{figure}
+
+\subsection{Regularization \qref{Q3d}}
+\label{sec:r-regularization}
+With the one-standard-error penalties (Figure~\ref{fig:q3reg}), Ridge ($\alpha=\R{q3.alpha.ridge1se}$) cost
+\R{q3.var.ridge1se.cost}\,K, shrank the coefficient norm to \R{q3.var.ridge1se.norm} of the OLS norm, and
+kept all coefficients. Lasso ($\alpha=\R{q3.alpha.lasso1se}$) cost \R{q3.var.lasso1se.cost}\,K and kept
+\R{q3.var.lasso1se.nz} of the \R{q3.var.ols.nz} coefficients. For the correlated pair
+\R{q3.pair.valence.names} ($r=\R{q3.pair.valence.r}$, Table~\ref{tab:q3pairs}), OLS gave large coefficients
+with opposite signs (\R{q3.pair.valence.ols.a} and \R{q3.pair.valence.ols.b}), and their bootstrap estimates
+correlated at \R{q3.pair.valence.ols.corr}. Ridge split the effect between the two
+(\R{q3.pair.valence.ridge1se.a} and \R{q3.pair.valence.ridge1se.b}), while Lasso kept both of them in only
+\R{q3.pair.valence.lasso1se.both}\% of refits. Neither penalty improved prediction here. For attribution,
+Ridge would be the better choice on correlated groups, since the way Lasso picks which feature survives
+within a group is close to arbitrary.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q3_regularization.pdf}
+\caption{Regularization: (a,b) CV RMSE vs $\alpha$; (c) Lasso non-zeros; (d,e) coefficient paths;
+(f) coefficient norm relative to OLS. The dotted line is the CV-best $\alpha$ and the dash-dotted line is
+the 1-SE $\alpha$.}
+\label{fig:q3reg}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Two correlated feature pairs over \R{q3.stability.b} group-bootstrap refits.}
+\label{tab:q3pairs}
+\gtab[\footnotesize]{q3_pairs}
+\end{table}
+
+\subsection{Decision tree \qref{Q4b}}
+\label{sec:r-dt}
+Table~\ref{tab:q4best} lists the four tree-model winners. The split criterion barely mattered.
+Configurations that differed only in their criterion differed by \R{q4.crit.meandiff} CV Macro-F1 on
+average, and \code{log\_loss} grew the same tree as entropy. The complexity controls mattered much more
+(Figure~\ref{fig:q4dt}). An unconstrained tree reached a training Macro-F1 of 1.0 while its CV score fell.
+Either a minimum leaf size of \R{q4.dt.p.leaf} or cost-complexity pruning (from \R{q4.prune.0} down to
+\R{q4.prune.0001} leaves) brought the CV score back. All three of these settings control the same variance.
+
+A depth-3 tree (Figure~\ref{fig:q4tree}, VAL Macro-F1 \R{q4.cmp.dt3.f1}) gave readable paths. Patients with
+low APS, no coma and an optimistic physician estimate had a death rate of \R{q4.path.l2.ptrain}\%. Patients
+with high APS, \emph{missing} \code{adlp} and a poor six-month estimate had a death rate of
+\R{q4.path.l7.ptrain}\%, which again shows that missingness carries information. Patients with low APS but a
+high coma score had a death rate of \R{q4.path.l3.ptrain}\%, which is an interaction that an additive model
+cannot express. The VAL rates matched the TRAIN rates in every leaf.
+
+\begin{table}[ht]
+\centering
+\caption{Question~4 grid-search winners (5-fold stratified CV on TRAIN, threshold 0.5).}
+\label{tab:q4best}
+\xtab[\footnotesize]{q4_best}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{q4_dt_tuning.pdf}
+\caption{Decision-tree tuning: (a) criterion by depth, (b) training vs CV, (c) pruning path, (d) pruning by
+depth and leaf size.}
+\label{fig:q4dt}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q4_small_tree.pdf}
+\caption{Depth-3 decision tree fit on TRAIN (Gini).}
+\label{fig:q4tree}
+\end{figure}
+
+\subsection{Random forest \qref{Q4c}}
+\label{sec:r-rf}
+Deeper trees raised the training score sharply, while the held-out score never dropped
+(Figure~\ref{fig:q4rf}a). OOB Macro-F1 went from \R{q4.oob.t10.oobf1} with 10 trees to
+\R{q4.oob.t100.oobf1} with 100 trees and stayed there, so 200 trees were enough, and adding more trees cannot
+make a forest overfit. With one feature per split the trees correlated at \R{q4.rfc.k1.corr}, and with all
+features (bagging) at \R{q4.rfc.k50.corr}. The forest did best somewhere in between (\R{q4.rfc.k5.forest} at
+5 features vs \R{q4.rfc.k50.forest} for bagging), which matches Breiman's strength--correlation
+trade-off~\cite{breiman2001}. The forest always beat its average tree (\R{q4.rfc.k5.forest} vs
+\R{q4.rfc.k5.single}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{q4_rf.pdf}
+\caption{Random forest: (a) depth $\times$ features per split, (b) training, OOB and VAL vs number of trees,
+(c) tree correlation, (d) single tree vs forest.}
+\label{fig:q4rf}
+\end{figure}
+
+\subsection{Boosting \qref{Q4d}}
+\label{sec:r-boost}
+The learning rate and the number of rounds traded off against each other (Figure~\ref{fig:q4boost}).
+AdaBoost at rate \R{q4.ada.p.lr} peaked at \R{q4.stage.ada.lr01.best} rounds. Gradient boosting peaked at
+\R{q4.stage.gb.lr001.best} stages at rate 0.01, and at rate 1.0 it peaked after only
+\R{q4.stage.gb.lr10.best} stages and then slid from \R{q4.stage.gb.lr10.f1best} to
+\R{q4.stage.gb.lr10.f11000}. Unlike the forest, boosting did overfit, and ROC-AUC showed it first. Each tree
+in the forest is a full model on its own (VAL ROC-AUC about \R{q4.ind.rf.all}), while the late boosting
+learners were close to chance (for AdaBoost, \R{q4.ind.ada.first} for the first learner and
+\R{q4.ind.ada.last} for the last), because each one focuses on earlier mistakes. The weighted sum still
+reached \R{q4.ind.ada.ens}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{q4_boosting_curves.pdf}
+\caption{Staged CV curves for each learning rate: Macro-F1 (top) and ROC-AUC (bottom).}
+\label{fig:q4boost}
+\end{figure}
+
+\subsection{Tree models compared with the best non-tree model \qref{Q4e}}
+\label{sec:r-cmp}
+CV chose the out-of-fold threshold for the tree and AdaBoost, and threshold 0.5 for the forest and gradient
+boosting. For gradient boosting this was a near tie, and VAL would have preferred the threshold, but VAL does
+not make any choices. On VAL (Table~\ref{tab:q4cmp}), AdaBoost (\R{q4.cmp.ada.f1}), the forest
+(\R{q4.cmp.rf.f1}) and logistic regression (\R{q4.cmp.lr.f1}) were level, while the ensembles cost far more
+to fit (AdaBoost took \R{q4.cmp.ada.fitall}\,s vs \R{q4.cmp.lr.fitall}\,s). The single tree
+(\R{q4.cmp.dt.f1}) was clearly weaker.
+
+\begin{table}[ht]
+\centering
+\caption{Finalized tree models and the Q2 reference on VAL (fit times are single-threaded on TRAIN).}
+\label{tab:q4cmp}
+\gtab[\footnotesize]{q4_cmp}
+\end{table}
+
+\subsection{Feature importance \qref{Q4e}}
+\label{sec:r-importance}
+Impurity and permutation importance agreed on the top features (Figure~\ref{fig:q4imp}), which were
+\code{aps}, then \code{adlp}, the physician estimates and the coma score (Spearman
+\R{q4.agree.dt.rho}--\R{q4.agree.rf.rho}). They disagreed on the continuous labs, which received impurity
+importance but no permutation importance. A pure-noise column got \R{q4.noise.rf.cont.share}\% of the tuned
+forest's impurity importance but zero permutation importance on VAL, because impurity importance rewards
+features that offer many split points. Permuting the correlated \code{prg2m} and \code{prg6m} together cost
+twice the sum of permuting each one alone, so single permutations undersell correlated groups. Permutation
+importance on held-out data, permuted by group, is the more trustworthy of the two, and neither measure is
+causal.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q4_importance.pdf}
+\caption{Impurity importance on TRAIN (open markers) and permutation importance on VAL (filled, $\pm$ 1 sd).}
+\label{fig:q4imp}
+\end{figure}
+
+\subsection{Repeated cross-validation of the frozen candidates \qref{Q5a}}
+\label{sec:r-q5cv}
+In 5$\times$5 repeated CV (Table~\ref{tab:q5cv}), the forest led (\R{q5.cv.rf.f1} $\pm$ \R{q5.cv.rf.sd}),
+followed by AdaBoost (\R{q5.cv.ada.f1}) and logistic regression (\R{q5.cv.lr.f1}), but the fold sd was
+several times larger than the gaps between them. Every mean was at or below the CV score the model had at
+selection time (winner's curse). On performance alone, the top three were tied.
+
+\begin{table}[ht]
+\centering
+\caption{Repeated stratified CV on TRAIN (\R{m.q5.splits} folds $\times$ \R{m.q5.repeats} repeats, new folds).}
+\label{tab:q5cv}
+\gtab[\footnotesize]{q5_cv}
+\end{table}

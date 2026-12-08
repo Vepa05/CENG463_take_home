@@ -1,0 +1,22 @@
+\begin{tabular}{llrrrrrrr}
+\toprule
+model & intervention (inside the CV folds) & CV Macro-F1 & \makecell[rb]{thresh-\\{}old} & \makecell[rb]{VAL\\{}accuracy} & \makecell[rb]{VAL\\{}Macro-F1} & \makecell[rb]{recall\\{}died} & \makecell[rb]{recall\\{}survived} & \makecell[rb]{\% flagged\\{}as died} \\
+\midrule
+Logistic regression & none (tuned, no rebalancing) & 0.761 $\pm$ 0.014 & 0.50 & 0.836 & 0.763 & 0.544 & 0.938 & 18.7 \\
+ & class weights & 0.770 $\pm$ 0.010 & 0.50 & 0.811 & 0.775 & 0.799 & 0.815 & 34.4 \\
+ & random oversampling (in-fold) & 0.771 $\pm$ 0.008 & 0.50 & 0.818 & 0.783 & 0.807 & 0.821 & 34.2 \\
+ & random undersampling (in-fold) & 0.768 $\pm$ 0.010 & 0.50 & 0.813 & 0.778 & 0.801 & 0.817 & 34.3 \\
+ & threshold moving (OOF-chosen) & 0.778 $\pm$ 0.009 & 0.35 & 0.831 & 0.786 & 0.712 & 0.873 & 27.8 \\
+\midrule
+Categorical NB & none (tuned, no rebalancing) & 0.761 $\pm$ 0.012 & 0.50 & 0.810 & 0.760 & 0.682 & 0.855 & 28.4 \\
+ & uniform class prior (fit\_prior=False) & 0.745 $\pm$ 0.010 & 0.50 & 0.782 & 0.744 & 0.765 & 0.788 & 35.5 \\
+ & random oversampling (in-fold) & 0.744 $\pm$ 0.010 & 0.50 & 0.781 & 0.744 & 0.771 & 0.784 & 36.0 \\
+ & random undersampling (in-fold) & 0.743 $\pm$ 0.008 & 0.50 & 0.782 & 0.745 & 0.773 & 0.785 & 36.0 \\
+ & threshold moving (OOF-chosen) & 0.755 $\pm$ 0.007 & 0.51 & 0.809 & 0.758 & 0.678 & 0.855 & 28.3 \\
+\midrule
+k-NN & none (tuned, no rebalancing) & 0.707 $\pm$ 0.016 & 0.50 & 0.807 & 0.701 & 0.409 & 0.946 & 14.6 \\
+ & random oversampling (in-fold) & 0.714 $\pm$ 0.013 & 0.50 & 0.762 & 0.719 & 0.718 & 0.777 & 35.1 \\
+ & random undersampling (in-fold) & 0.737 $\pm$ 0.009 & 0.50 & 0.788 & 0.748 & 0.752 & 0.801 & 34.3 \\
+ & threshold moving (OOF-chosen) & 0.736 $\pm$ 0.007 & 0.34 & 0.807 & 0.734 & 0.547 & 0.898 & 21.7 \\
+\bottomrule
+\end{tabular}

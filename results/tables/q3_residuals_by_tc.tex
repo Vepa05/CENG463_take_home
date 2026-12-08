@@ -1,0 +1,21 @@
+\begin{tabular}{lllll}
+\toprule
+model & true Tc band (K) & rows & mean residual (K) & RMSE (K) \\
+\midrule
+Random forest & [0, 10) & 1570 & -1.50 & 4.37 \\
+Random forest & [10, 30) & 863 & -2.64 & 10.56 \\
+Random forest & [30, 60) & 645 & -1.61 & 12.57 \\
+Random forest & [60, 90) & 674 & 4.03 & 10.47 \\
+Random forest & [90, 200) & 418 & 11.00 & 16.50 \\
+Ridge & [0, 10) & 1570 & -3.96 & 12.94 \\
+Ridge & [10, 30) & 863 & -7.51 & 19.24 \\
+Ridge & [30, 60) & 645 & -6.90 & 18.42 \\
+Ridge & [60, 90) & 674 & 10.22 & 15.64 \\
+Ridge & [90, 200) & 418 & 23.62 & 26.46 \\
+Ridge, log(1+Tc) target (diagnostic) & [0, 10) & 1570 & -2.24 & 6.58 \\
+Ridge, log(1+Tc) target (diagnostic) & [10, 30) & 863 & -2.92 & 14.91 \\
+Ridge, log(1+Tc) target (diagnostic) & [30, 60) & 645 & -0.07 & 17.15 \\
+Ridge, log(1+Tc) target (diagnostic) & [60, 90) & 674 & 17.73 & 22.76 \\
+Ridge, log(1+Tc) target (diagnostic) & [90, 200) & 418 & 28.18 & 32.93 \\
+\bottomrule
+\end{tabular}

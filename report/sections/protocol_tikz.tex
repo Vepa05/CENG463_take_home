@@ -1,0 +1,77 @@
+% Experimental protocol diagram (Q1e). Numbers come from generated/numbers.tex.
+% Boxes in a row are top-aligned (anchor north west), so a taller box never covers the lane label.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, inner sep=3pt, fill=white},
+  src/.style={box, fill=black!6},
+  fitb/.style={box, fill=blue!8, draw=blue!55!black},
+  valb/.style={box, fill=orange!10, draw=orange!70!black},
+  tstb/.style={box, fill=red!8, draw=red!60!black},
+  frz/.style={box, fill=black!3, draw=black!70, dashed},
+  arr/.style={-{Stealth[length=1.8mm]}, semithick, black!70},
+  lane/.style={font=\small\bfseries, anchor=north west, inner sep=0pt}]
+
+% ------------------------------------------------------------------ SUPPORT2 lane
+\node[lane] (l1) at (0,0) {SUPPORT2 (classification, Q1, Q2, Q4, Q5)};
+\node[src, text width=2.3cm, anchor=north west] (raw) at ($(l1.south west)+(0,-3mm)$)
+  {raw data\\\R{q1.rows} patients\\$\times$ \R{q1.cols} columns};
+\node[box, text width=5.2cm, anchor=north west] (clean) at ($(raw.north east)+(5mm,0)$)
+  {\textbf{stateless cleaning} (no fitted statistics)\\
+   drop \code{id} and \R{q1.excl.leaky} leaky or redundant columns;\\
+   \code{race}, \code{income} set aside for audits only;\\
+   impossible zeros $\to$ NaN; \code{dnr} $\to$ \code{dnr\_at\_entry}};
+\node[box, text width=3.0cm, anchor=north west] (split) at ($(clean.north east)+(5mm,0)$)
+  {\textbf{stratified split}\\on \code{hospdead}, \R{m.split}\\seed \R{seed}, saved once};
+\draw[arr] (raw.east) -- (raw.east -| clean.west);
+\draw[arr] (raw.east -| clean.east) -- (raw.east -| split.west);
+
+\coordinate (r2) at ($(raw.west |- clean.south)+(0,-7mm)$);
+\node[fitb, text width=5.3cm, anchor=north west] (tr) at (r2)
+  {\textbf{TRAIN} \R{q1.n.train}\\
+   5-fold stratified CV: grid search (Macro-F1), OOF thresholds,\\
+   repeated 5$\times$5 CV, out-of-fold bootstrap\\[1pt]
+   \textit{Pipeline refit in every fold:}\\ impute $\to$ indicators $\to$\\ scale / encode / bin $\to$ [resample] $\to$ model};
+\node[valb, text width=4.0cm, anchor=north west] (va) at ($(tr.north east)+(4mm,0)$)
+  {\textbf{VAL} \R{q1.n.val}\\
+   model comparison, error analysis, permutation importance,
+   robustness, paired bootstrap\\ \textit{never used to tune}};
+\node[tstb, text width=3.3cm, anchor=north west] (te) at ($(va.north east)+(4mm,0)$)
+  {\textbf{TEST} \R{q1.n.test}\\
+   locked: readable only by \code{final\_test.py}};
+% the fork runs below the (taller) cleaning box, so no line crosses it
+\coordinate (fork) at ($(split.south |- clean.south)+(0,-3mm)$);
+\draw[semithick, black!70] (split.south) -- (fork);
+\draw[arr] (fork) -| (tr.north);
+\draw[arr] (fork) -| (va.north);
+\draw[arr] (fork) -| (te.north);
+
+\coordinate (r3) at ($(tr.south west)+(0,-6mm)$);
+\node[frz, text width=8.6cm, anchor=north west] (fz) at (r3)
+  {\textbf{freeze} candidates, decision rules and MCDA weights\\
+   $\to$ \code{frozen\_selection.json} (per-candidate sha256)};
+\node[tstb, text width=5.2cm, anchor=north west] (ev) at ($(fz.north east)+(5mm,0)$)
+  {refit on TRAIN+VAL (\R{q1.n.trainval}) $\to$ \textbf{one} TEST evaluation;\\
+   lock file bound to the frozen file's hash};
+\draw[arr] (tr.south) -- (tr.south |- fz.north);
+\draw[arr] (va.south) -- (va.south |- fz.north);
+\draw[arr] (fz.east |- ev.west) -- (ev.west);
+\draw[arr] (te.south) -- (te.south |- ev.north);
+
+% ------------------------------------------------------------------ Superconductivity lane
+\node[lane] (l2) at ($(fz.south west)+(0,-8mm)$) {Superconductivity (regression, Q3)};
+\node[src, text width=2.2cm, anchor=north west] (raw2) at ($(l2.south west)+(0,-3mm)$)
+  {raw data\\\R{q3.rows} rows\\$\times$ \R{q3.features} features};
+\node[box, text width=2.8cm, anchor=north west] (grp) at ($(raw2.north east)+(4mm,0)$)
+  {\textbf{composition groups}\\identical feature vector\\(\R{q3.groups} groups)};
+\node[box, text width=2.3cm, anchor=north west] (split2) at ($(grp.north east)+(4mm,0)$)
+  {\textbf{group split}\\\R{m.split} of groups\\seed \R{seed}};
+\node[fitb, text width=2.4cm, anchor=north west] (tr2) at ($(split2.north east)+(4mm,0)$)
+  {\textbf{TRAIN} \R{q3.n.train}\\GroupKFold(5) CV\\(RMSE)};
+\node[valb, text width=1.8cm, anchor=north west] (va2) at ($(tr2.north east)+(2.5mm,0)$)
+  {\textbf{VAL} \R{q3.n.val}\\curves, errors};
+\node[tstb, text width=1.8cm, anchor=north west] (te2) at ($(va2.north east)+(2.5mm,0)$)
+  {\textbf{TEST} \R{q3.n.test}\\read once};
+\draw[arr] (raw2.east) -- (raw2.east -| grp.west);
+\draw[arr] (raw2.east -| grp.east) -- (raw2.east -| split2.west);
+\draw[arr] (raw2.east -| split2.east) -- (raw2.east -| tr2.west);
+\end{tikzpicture}

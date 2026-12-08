@@ -1,0 +1,8 @@
+\begin{tabular}{llllllll}
+\toprule
+variant & representation & CV Macro-F1 & VAL Macro-F1 & VAL ROC-AUC & Brier & Log-loss & \% probs <0.01 or >0.99 \\
+\midrule
+Categorical NB & binned codes (missing = own bin) & 0.761 & 0.760 & 0.865 & 0.146 & 0.529 & 43.932 \\
+Gaussian NB (reference) & standardized numeric + one-hot + 0/1 indicators & 0.743 & 0.745 & 0.840 & 0.164 & 0.837 & 53.432 \\
+\bottomrule
+\end{tabular}

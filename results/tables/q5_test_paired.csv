@@ -1,0 +1,7 @@
+comparison,diff Macro-F1 [95% CI],share of resamples diff <= 0,diff ROC-AUC [95% CI]
+Logistic regression - Random forest,"0.004 [-0.009, 0.017]",0.2635,"0.006 [-0.000, 0.012]"
+Logistic regression - AdaBoost,"0.003 [-0.009, 0.015]",0.3075,"0.004 [-0.002, 0.010]"
+Logistic regression - Gradient boosting,"0.006 [-0.008, 0.021]",0.1896,"0.002 [-0.004, 0.009]"
+Logistic regression - Decision tree,"0.015 [-0.001, 0.032]",0.0333,"0.025 [0.015, 0.036]"
+Logistic regression - Categorical NB,"0.014 [-0.002, 0.029]",0.0461,"0.015 [0.007, 0.023]"
+Logistic regression - k-NN,"0.034 [0.015, 0.054]",0.0005,"0.034 [0.021, 0.046]"

@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+\makecell[lb]{candidate (refit on\\{}TRAIN+VAL)} & \makecell[rb]{CV RMSE\\{}(K)} & \makecell[rb]{VAL RMSE\\{}(K)} & \makecell[rb]{TEST MAE (K)\\{}[95\% CI]} & \makecell[rb]{TEST RMSE (K)\\{}[95\% CI]} & \makecell[rb]{TEST $R^2$\\{}[95\% CI]} & \makecell[rb]{TEST RMSE,\\{}TRAIN-only fit} & \makecell[rb]{predictions\\{}$<0$ K} \\
+\midrule
+Dummy (mean) & 34.24 & 34.93 & 28.75 [27.89, 29.65] & 33.54 [32.53, 34.65] & \textminus{}0.003 [\textminus{}0.011, \textminus{}0.000] & 33.55 & 0 \\
+OLS & 18.06 & 17.38 & 13.21 [12.70, 13.70] & 17.39 [16.77, 18.00] & 0.731 [0.707, 0.751] & 17.43 & 466 \\
+Ridge & 18.06 & 17.38 & 13.21 [12.70, 13.70] & 17.39 [16.77, 18.00] & 0.731 [0.707, 0.751] & 17.43 & 466 \\
+Lasso & 18.06 & 17.37 & 13.21 [12.70, 13.70] & 17.39 [16.77, 18.00] & 0.730 [0.707, 0.751] & 17.43 & 467 \\
+Decision tree & 13.61 & 12.99 & 7.02 [6.67, 7.38] & 11.79 [11.16, 12.42] & 0.876 [0.861, 0.890] & 12.93 & 0 \\
+Random forest (selected) & 10.51 & 9.98 & 5.20 [4.93, 5.48] & 9.07 [8.49, 9.69] & 0.927 [0.916, 0.936] & 9.42 & 0 \\
+\bottomrule
+\end{tabular}

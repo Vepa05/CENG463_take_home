@@ -1,0 +1,55 @@
+\section{Validation scheme, tuning grids, random seeds, and computing environment}
+\label{sec:validation}
+
+\paragraph{Partitions.} Both datasets were split once into \R{m.split} with seed \R{seed}. TRAIN was used
+for every choice (grids, imbalance handling, thresholds, decision rules, and the Q5 repeated CV) through
+\R{m.folds}-fold CV, which was stratified for SUPPORT2 and \code{GroupKFold} for Superconductivity. VAL was
+used only to compare and diagnose fixed models, and a model that won on VAL but not in CV was not promoted.
+TEST was read once by a dedicated script after freezing. The candidates were refit on TRAIN+VAL, and the
+out-of-fold thresholds were chosen again there, never on TEST.
+
+\paragraph{Test protection.} The loaders return test rows only when called with
+\code{i\_am\_final\_test=True}, and a unit test fails if any development script asks for them. Each
+final-test script checks the sha256 of the data, the split and the frozen estimators, confirms that the
+TRAIN-only refits reproduce their VAL scores (\R{q5.test.reproduced} of them for SUPPORT2,
+\R{q3.test.reproduced} of them for Superconductivity), and writes a lock file that refuses reruns if the
+frozen file has changed.
+
+\paragraph{Uncertainty.} CV spread is reported as mean $\pm$ sd over folds and is only descriptive. VAL and
+TEST intervals are percentile bootstraps~\cite{efron1993} over patients, or over composition groups for
+Superconductivity, and small subgroups use Wilson intervals. Model comparisons always used paired resamples.
+
+\paragraph{Grids and environment.} Tables~\ref{tab:grids-cls} and~\ref{tab:grids-reg} list all search
+spaces. Their sizes differ (from \R{q2.lr.configs} to \R{q4.grid.dt.configs} configurations), which is a
+threat to validity discussed in Section~\ref{sec:threats}. The full pipeline runs on a laptop CPU in about
+\R{rt.total} minutes (Tables~\ref{tab:env} and~\ref{tab:runtimes}).
+
+\begin{table}[ht]
+\centering
+\caption{Classification search spaces (5-fold stratified CV on TRAIN, refit on Macro-F1).}
+\label{tab:grids-cls}
+\xtab[\footnotesize]{grids_cls}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Regression search spaces (5-fold GroupKFold CV on TRAIN, refit on RMSE).}
+\label{tab:grids-reg}
+\xtab[\footnotesize]{grids_reg}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{minipage}[t]{0.56\linewidth}
+\centering
+\caption{Hardware and software.}
+\label{tab:env}
+\xtab[\footnotesize]{env}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\centering
+\caption{Wall time per script.}
+\label{tab:runtimes}
+\gtab[\footnotesize]{runtimes}
+\end{minipage}
+\end{table}

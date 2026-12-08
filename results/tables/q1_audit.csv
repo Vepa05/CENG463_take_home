@@ -1,0 +1,50 @@
+column,role,type,unique,missing %,min / median / max or top levels,note
+id,identifier,numeric,9105,0.0,1 / 4553 / 9105,
+age,feature,numeric,7323,0.0,18.04 / 64.86 / 101.8,
+death,excluded: post-outcome,binary,2,0.0,68.1% = 1,death at any time during follow-up; hospdead=1 implies death=1
+sex,feature,categorical,2,0.0,male (5125); female (3980),
+hospdead,target,binary,2,0.0,25.9% = 1,
+slos,excluded: post-outcome,numeric,167,0.0,3 / 11 / 343,"length of stay, known only at discharge or death"
+d.time,excluded: post-outcome,numeric,1724,0.0,3 / 233 / 2029,days of follow-up; equals slos for every in-hospital death
+dzgroup,feature,categorical,8,0.0,ARF/MOSF w/Sepsis (3515); CHF (1387),
+dzclass,excluded: redundant,categorical,4,0.0,ARF/MOSF (4227); COPD/CHF/Cirrhosis (2862),deterministic coarsening of dzgroup
+num.co,feature,numeric,10,0.0,0 / 2 / 9,
+edu,feature,numeric,31,17.9,0 / 12 / 31,up to 31 years of schooling
+income,excluded: sensitive (audit only),categorical,4,32.8,under $11k (2855); $11-$25k (1527),sensitive attribute (33% missing); kept only for per-group evaluation
+scoma,feature,numeric,11,0.0,0 / 0 / 100,
+charges,excluded: post-outcome,numeric,8501,1.9,1169 / 2.502e+04 / 1.435e+06,hospital charges accrued over the whole stay
+totcst,excluded: post-outcome,numeric,8197,9.8,0 / 1.445e+04 / 6.332e+05,total cost of the stay
+totmcst,excluded: post-outcome,numeric,5516,38.2,-102.7 / 1.322e+04 / 7.107e+05,total micro-cost of the stay
+avtisst,excluded: post-outcome,numeric,352,0.9,1 / 19.5 / 83,average treatment intensity (TISS) over days 3-25
+race,excluded: sensitive (audit only),categorical,5,0.5,white (7191); black (1391),sensitive attribute; kept only for per-group evaluation
+sps,excluded: model-derived,numeric,604,0.0,0.2 / 23.9 / 99.19,SUPPORT physiology score (weights fit on SUPPORT outcomes)
+aps,feature,numeric,125,0.0,0 / 34 / 143,
+surv2m,excluded: model-derived,numeric,949,0.0,0 / 0.7159 / 0.97,SUPPORT model 2-month survival estimate (fit on SUPPORT outcomes)
+surv6m,excluded: model-derived,numeric,936,0.0,0 / 0.575 / 0.948,SUPPORT model 6-month survival estimate (fit on SUPPORT outcomes)
+hday,feature,numeric,85,0.0,1 / 1 / 148,
+diabetes,feature,binary,2,0.0,19.5% = 1,
+dementia,feature,binary,2,0.0,3.3% = 1,
+ca,feature,categorical,3,0.0,no (5995); metastatic (1858),
+prg2m,feature,numeric,51,18.1,0 / 0.7 / 1,
+prg6m,feature,numeric,87,17.9,0 / 0.5 / 1,
+dnr,excluded: post-outcome,categorical,3,0.3,no dnr (5880); dnr after sadm (2956),raw DNR status includes orders placed after study entry (replaced by dnr_at_entry)
+dnrday,excluded: post-outcome,numeric,177,0.3,-88 / 9 / 285,day of DNR order; for patients without DNR it is a copy of slos
+meanbp,feature,numeric,164,0.0,0 / 77 / 195,51 zeros -> NaN
+wblc,feature,numeric,499,2.3,0 / 10.6 / 200,10 zeros (kept)
+hrt,feature,numeric,186,0.0,0 / 100 / 300,83 zeros -> NaN
+resp,feature,numeric,66,0.0,0 / 24 / 90,65 zeros -> NaN
+temp,feature,numeric,98,0.0,31.7 / 36.7 / 41.7,
+pafi,feature,numeric,1457,25.5,12 / 224 / 890.4,
+alb,feature,numeric,60,37.0,0.4 / 2.9 / 29,2 values >10 g/dL -> NaN
+bili,feature,numeric,295,28.6,0.09999 / 0.8999 / 63,
+crea,feature,numeric,130,0.7,0.09999 / 1.2 / 21.5,
+sod,feature,numeric,60,0.0,110 / 137 / 181,
+ph,feature,numeric,77,25.1,6.829 / 7.42 / 7.77,
+glucose,feature,numeric,439,49.4,0 / 135 / 1092,1 zero -> NaN
+bun,feature,numeric,159,47.8,1 / 23 / 300,
+urine,feature,numeric,1494,53.4,0 / 1968 / 9000,"93 zeros (anuria, kept)"
+adlp,feature,numeric,8,62.0,0 / 0 / 7,
+adls,feature,numeric,8,31.5,0 / 1 / 7,
+sfdm2,excluded: post-outcome,categorical,5,15.4,<2 mo. follow-up (3123); no(M2 and SIP pres) (3061),functional outcome at 2 months ('<2 mo. follow-up' = 72% in-hospital deaths)
+adlsc,excluded: redundant,numeric,1735,0.0,0 / 1 / 7.073,ADL score pre-imputed by the data provider using the whole cohort
+dnr_at_entry,feature (derived),binary,2,0.3,2.6% = 1,DNR already in place at study entry (baseline-safe part of dnr)

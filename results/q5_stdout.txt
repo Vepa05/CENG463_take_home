@@ -1,0 +1,43 @@
+[     0s] candidates: Logistic regression (OOF-chosen threshold), Categorical NB (threshold 0.5), k-NN (in-fold undersampling), Decision tree (OOF-chosen threshold), Random forest (threshold 0.5), AdaBoost (OOF-chosen threshold), Gradient boosting (threshold 0.5)
+[   101s] repeated CV done: RF, AdaBoost, LR, GB, DT, CategoricalNB, kNN
+[   101s] timed LR: fit 0.19s
+[   101s] timed CategoricalNB: fit 0.02s
+[   102s] timed kNN: fit 0.02s
+[   102s] timed DT: fit 0.22s
+[   108s] timed RF: fit 1.87s
+[   227s] timed AdaBoost: fit 40.31s
+[   237s] timed GB: fit 3.18s
+[   238s] VAL reproduction check:
+        model  VAL Macro-F1 now  reported in Q2/Q4  match
+           LR          0.785566             0.7856   True
+CategoricalNB          0.760019             0.7600   True
+          kNN          0.748100             0.7481   True
+           DT          0.771650             0.7716   True
+           RF          0.785288             0.7853   True
+     AdaBoost          0.786402             0.7864   True
+           GB          0.770141             0.7701   True
+[   248s] robustness repeat 1/10
+[   258s] robustness repeat 2/10
+[   269s] robustness repeat 3/10
+[   278s] robustness repeat 4/10
+[   288s] robustness repeat 5/10
+[   298s] robustness repeat 6/10
+[   309s] robustness repeat 7/10
+[   319s] robustness repeat 8/10
+[   329s] robustness repeat 9/10
+[   340s] robustness repeat 10/10
+[   383s] bootstrap on VAL: 3.0s
+[   394s] bootstrap on OOF (TRAIN): 11.3s
+[   397s] MCDA scores:
+LR               0.739
+DT               0.722
+CategoricalNB    0.713
+RF               0.659
+GB               0.482
+AdaBoost         0.467
+kNN              0.234
+dtype: float64
+selected: LR
+[   397s] NOTE: frozen_selection.json changed; final_test.py will refuse if TEST was already evaluated
+[   397s] wrote frozen_selection.json: selected LR
+[   397s] done

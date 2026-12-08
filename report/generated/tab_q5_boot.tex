@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+predictions & comparison & $\Delta$ Macro-F1 & 95\% CI & \makecell[rb]{Bonferroni CI\\{}(6 comparisons)} & \makecell[rb]{share of\\{}resamples $\le 0$} & $\Delta$ ROC-AUC & 95\% CI \\
+\midrule
+VAL & Random forest - AdaBoost & \textminus{}0.001 & [\textminus{}0.012, 0.010] & [\textminus{}0.016, 0.014] & 0.5704 & +0.003 & [\textminus{}0.003, 0.008] \\
+ & Random forest - Logistic regression & 0.000 & [\textminus{}0.013, 0.013] & [\textminus{}0.018, 0.018] & 0.5168 & +0.001 & [\textminus{}0.005, 0.007] \\
+ & Random forest - Gradient boosting & +0.015 & [\textminus{}0.002, 0.032] & [\textminus{}0.008, 0.039] & 0.0373 & +0.005 & [\textminus{}0.002, 0.011] \\
+ & Random forest - Decision tree & +0.014 & [\textminus{}0.001, 0.028] & [\textminus{}0.005, 0.033] & 0.0305 & +0.038 & [0.026, 0.050] \\
+ & Random forest - Categorical NB & +0.025 & [0.009, 0.042] & [0.003, 0.048] & 0.0018 & +0.023 & [0.013, 0.032] \\
+ & Random forest - k-NN & +0.037 & [0.017, 0.057] & [0.010, 0.063] & 0.0001 & +0.047 & [0.034, 0.061] \\
+\midrule
+OOF (TRAIN) & Random forest - AdaBoost & +0.006 & [\textminus{}0.001, 0.013] & [\textminus{}0.003, 0.015] & 0.0497 & +0.001 & [\textminus{}0.003, 0.004] \\
+ & Random forest - Logistic regression & +0.006 & [\textminus{}0.002, 0.014] & [\textminus{}0.005, 0.016] & 0.0721 & \textminus{}0.002 & [\textminus{}0.005, 0.002] \\
+ & Random forest - Gradient boosting & +0.011 & [0.001, 0.021] & [\textminus{}0.002, 0.024] & 0.0145 & +0.005 & [0.001, 0.010] \\
+ & Random forest - Decision tree & +0.017 & [0.008, 0.026] & [0.005, 0.029] & 0.0002 & +0.020 & [0.014, 0.026] \\
+ & Random forest - Categorical NB & +0.023 & [0.013, 0.032] & [0.010, 0.035] & 0.0000 & +0.020 & [0.014, 0.025] \\
+ & Random forest - k-NN & +0.046 & [0.035, 0.058] & [0.031, 0.062] & 0.0000 & +0.038 & [0.030, 0.046] \\
+\bottomrule
+\end{tabular}

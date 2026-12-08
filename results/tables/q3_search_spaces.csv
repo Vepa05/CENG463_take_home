@@ -1,0 +1,7 @@
+model,searched,fixed
+Dummy (mean),(none),strategy=mean
+OLS,(none),fit_intercept=True
+Ridge,alpha: logspace -3..4 (29 values),solver=auto
+Lasso,alpha: logspace -4..1 (21 values),"max_iter=300000, precompute=True (Gram matrix)"
+Decision tree,"max_depth: 2, 4, 6, 8, 10, 12, 14, 16, 20, 25, None; min_samples_leaf: 1, 2, 5, 10, 20, 50","criterion=squared_error, random_state=463"
+Random forest,"max_features: 0.05, 0.1, 0.2, 0.33, 0.5; min_samples_leaf: 1, 3, 10","n_estimators=200, bootstrap=True, random_state=463"

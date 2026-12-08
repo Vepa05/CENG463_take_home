@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{VAL Macro-F1, share of APS scores removed} &  &  &  \\
+\cmidrule(lr){2-7}
+model & 0\% & 10\% & 20\% & 30\% & 40\% & 60\% & \makecell[rb]{mean\\{}drop} & \makecell[rb]{recall died\\{}clean} & \makecell[rb]{recall died\\{}at max.} \\
+\midrule
+Logistic regression & 0.786 & 0.763 $\pm$ 0.006 & 0.733 $\pm$ 0.006 & 0.703 $\pm$ 0.009 & 0.669 $\pm$ 0.009 & 0.589 $\pm$ 0.010 & 0.094 & 0.71 & 0.20 \\
+Categorical NB & 0.760 & 0.751 $\pm$ 0.004 & 0.742 $\pm$ 0.006 & 0.729 $\pm$ 0.007 & 0.712 $\pm$ 0.004 & 0.670 $\pm$ 0.005 & 0.039 & 0.68 & 0.89 \\
+k-NN & 0.748 & 0.744 $\pm$ 0.004 & 0.730 $\pm$ 0.005 & 0.711 $\pm$ 0.008 & 0.682 $\pm$ 0.008 & 0.606 $\pm$ 0.009 & 0.053 & 0.75 & 0.52 \\
+Decision tree & 0.772 & 0.768 $\pm$ 0.003 & 0.765 $\pm$ 0.003 & 0.759 $\pm$ 0.004 & 0.755 $\pm$ 0.003 & 0.746 $\pm$ 0.003 & 0.013 & 0.67 & 0.59 \\
+Random forest & 0.785 & 0.780 $\pm$ 0.003 & 0.775 $\pm$ 0.004 & 0.768 $\pm$ 0.006 & 0.763 $\pm$ 0.005 & 0.751 $\pm$ 0.004 & 0.018 & 0.71 & 0.57 \\
+AdaBoost & 0.786 & 0.781 $\pm$ 0.003 & 0.773 $\pm$ 0.005 & 0.764 $\pm$ 0.008 & 0.754 $\pm$ 0.006 & 0.735 $\pm$ 0.007 & 0.025 & 0.71 & 0.50 \\
+Gradient boosting & 0.770 & 0.754 $\pm$ 0.004 & 0.736 $\pm$ 0.006 & 0.716 $\pm$ 0.007 & 0.697 $\pm$ 0.009 & 0.648 $\pm$ 0.009 & 0.060 & 0.59 & 0.30 \\
+\midrule
+LR without missing indicators (diagnostic) & 0.784 & 0.780 $\pm$ 0.002 & 0.774 $\pm$ 0.005 & 0.765 $\pm$ 0.006 & 0.759 $\pm$ 0.003 & 0.746 $\pm$ 0.005 & 0.020 & 0.69 & 0.55 \\
+\bottomrule
+\end{tabular}
