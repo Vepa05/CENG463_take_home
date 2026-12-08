@@ -3,8 +3,10 @@
 
 \subsection{Multi-criteria decision \qref{Q5d}}
 \label{sec:mcda}
-Since the forest, AdaBoost and logistic regression could not be separated on performance, the choice was
-made using six criteria whose weights were fixed and justified \emph{before} any scoring
+Logistic regression won the decision table because it tied on performance and was the easiest to interpret,
+but the win depends on the weights. Since the forest, AdaBoost and logistic regression could not be
+separated on performance, the choice was made using six criteria whose weights were fixed and justified
+before any scoring
 (Table~\ref{tab:weights}). Performance had the largest weight but not a majority. Interpretability came
 second, because a flagged patient should come with a reason that a clinician can check. Interpretability
 and complexity were scored with a fixed rubric (Table~\ref{tab:rubric}), times entered on a log scale, and
@@ -24,15 +26,14 @@ each criterion was min-max normalized (1 = best).
 \xtab[\footnotesize]{q5_rubric}
 \end{table}
 
-\R{q5.mcda.selected} scored highest (\R{q5.mcda.lr.score}, Table~\ref{tab:mcda}), ahead of the
-\R{q5.mcda.second} (\R{q5.mcda.dt.score}) and categorical NB (\R{q5.mcda.cnb.score}). It had near-top
-performance, the best interpretability and a low cost, but the worst robustness. The choice is fragile
-(Figure~\ref{fig:mcda}). It holds only for a performance weight between \R{q5.sweep.perf.lo} and
-\R{q5.sweep.perf.hi} and a robustness weight of at most \R{q5.sweep.robust.hi} (base \R{q5.w.robust}), and
-logistic regression won \R{q5.dir.cen.lr}\% of weight vectors drawn around the base weights but only
-\R{q5.dir.uni.lr}\% of uniformly drawn ones. In short, \emph{the top three were equivalent on performance, so
-the simplest and most interpretable one was chosen. If robustness to missing labs mattered more, the tree or
-the forest would have been the better choice.}
+\R{q5.mcda.selected} scored highest (Table~\ref{tab:mcda}), ahead of the \R{q5.mcda.second} and
+categorical NB. It had near-top performance, the best interpretability and a low cost, but the worst
+robustness. The choice is fragile (Figure~\ref{fig:mcda}). It holds only for a performance weight between
+\R{q5.sweep.perf.lo} and \R{q5.sweep.perf.hi}. The robustness weight can rise from its base of
+\R{q5.w.robust} to at most \R{q5.sweep.robust.hi}. Logistic regression won \R{q5.dir.cen.lr}\% of weight
+vectors drawn around the base weights, but only \R{q5.dir.uni.lr}\% of uniformly drawn ones. In short, the
+top three were equivalent on performance, so the simplest and most interpretable one was chosen. If
+robustness to missing labs mattered more, the tree or the forest would have been the better choice.
 
 \begin{table}[ht]
 \centering
@@ -52,11 +53,12 @@ weighted score.}
 
 \subsection{Final test evaluation: SUPPORT2 \qref{Q5e}}
 \label{sec:t-q5}
-All candidates were refit on TRAIN+VAL (\R{q5.test.ntv} patients) and evaluated once on the \R{q5.test.n}
-test patients (\R{q5.test.deaths} deaths). The selected logistic regression (threshold \R{q5.test.lr.thr},
-chosen again on TRAIN+VAL) got a Macro-F1 of \R{q5.test.lr.f1ci} and a ROC-AUC of \R{q5.test.lr.aucci}
-(Table~\ref{tab:q5test}), with \R{q5.conf.tp} deaths caught, \R{q5.conf.fn} missed and \R{q5.conf.fp} false
-alarms. It was the best of the seven on TEST, but the paired bootstrap (Table~\ref{tab:q5testpair}) did not
+On TEST, the selected logistic regression did as well as any candidate, but every model scored lower than
+on VAL. All candidates were refit on TRAIN+VAL (\R{q5.test.ntv} patients) and evaluated once on the
+\R{q5.test.n} test patients, of whom \R{q5.test.deaths} died. The selected logistic regression (threshold
+\R{q5.test.lr.thr}, chosen again on TRAIN+VAL) got a Macro-F1 of \R{q5.test.lr.f1ci}
+(Table~\ref{tab:q5test}). Its ROC-AUC was \R{q5.test.lr.aucci}. It caught \R{q5.conf.tp} deaths and missed
+\R{q5.conf.fn}, and it raised \R{q5.conf.fp} false alarms. It was the best of the seven on TEST, but the paired bootstrap (Table~\ref{tab:q5testpair}) did not
 separate it from the forest, AdaBoost or gradient boosting, which confirms the conclusion reached during
 development.
 
@@ -88,13 +90,13 @@ fold scores. The order of the top three also changed, within the uncertainty.
 
 \subsection{Final test evaluation: Superconductivity \qref{Q3e}}
 \label{sec:t-q3}
-The frozen rule picked the random forest. After it was refit on TRAIN+VAL and evaluated once on the
-\R{q3.test.rows} test rows (\R{q3.test.groups} groups, Table~\ref{tab:q3test}), it got an RMSE of
-\R{q3.test.rf.rmseci}\,K, an MAE of \R{q3.test.rf.mae}\,K and $R^2=\R{q3.test.rf.r2}$. It beat the tree by
-\R{q3.testpair.dt}\,K and the linear models by \R{q3.testpair.ols}\,K. The ranking matched the CV and VAL
-rankings. The test RMSE was \emph{lower} than the development estimates, because the refit had more data (a
-gain of \R{q3.test.rf.gain}\,K) and TEST had less replicate noise (within-group sd \R{q3.floor.test}\,K vs
-\R{q3.floor.train}\,K on TRAIN).
+The random forest stayed the best regressor on TEST, with a lower error than during development. The frozen
+rule picked the random forest, which was refit on TRAIN+VAL and evaluated once on the \R{q3.test.rows} test
+rows (\R{q3.test.groups} groups). It got an RMSE of \R{q3.test.rf.rmseci}\,K and $R^2=\R{q3.test.rf.r2}$
+(MAE in Table~\ref{tab:q3test}). It beat the tree by \R{q3.testpair.dt}\,K and the linear models by
+\R{q3.testpair.ols}\,K. The ranking matched the CV and VAL rankings. The test RMSE was lower than the
+development estimates for two reasons. The refit had more data, which was worth \R{q3.test.rf.gain}\,K. TEST
+also had less replicate noise (within-group sd \R{q3.floor.test}\,K vs \R{q3.floor.train}\,K on TRAIN).
 
 \begin{table}[ht]
 \centering
@@ -103,6 +105,17 @@ gain of \R{q3.test.rf.gain}\,K) and TEST had less replicate noise (within-group 
 \gtab[\footnotesize]{q3_test}
 \end{table}
 
+\begin{findings}{Question 3}
+\item Repeated compositions made rows dependent, so the data was split by composition group. Random folds
+  would have understated RMSE, and replicate scatter sets a noise floor that no model can beat.
+\item The random forest was clearly the best model, on CV, VAL and TEST (test RMSE
+  \R{q3.test.rf.rmseci}\,K).
+\item Ridge and Lasso did not beat OLS, because the linear model's error comes from bias. They changed only
+  how stable the coefficients were.
+\item Deep trees and high polynomial degrees overfit, while adding features to OLS did not. The largest
+  errors were cuprates, likely label errors and replicate noise.
+\end{findings}
+
 \subsection{Threats to validity and limitations \qref{Q5e}}
 \label{sec:threats}
 \paragraph{Internal.} The grid sizes differed (from \R{q2.lr.configs} to \R{q4.grid.dt.configs}
@@ -110,7 +123,9 @@ configurations), so the larger grids had more selection optimism, and repeated C
 corrects for this. VAL was looked at often, and the consistent drop from VAL to TEST suggests that this had
 a cost. The MCDA weights are a judgement call. There was one split and one seed, and the bootstrap is
 conditional on the fitted models. The indicator scaling problem in logistic regression was found after the
-freeze and was left unfixed, to avoid using TEST twice.
+freeze and was left unfixed, to avoid using TEST twice. A post-hoc refit with unscaled indicators removed it
+on VAL (Section~\ref{sec:e-robust}). Next time, only the continuous features would be standardized, and
+robustness would be tested before the candidates are frozen.
 
 \paragraph{External.} SUPPORT2 is a single 1989--94 cohort from five US hospitals. Clinical practice and case
 mix have changed since then, so the model would need to be recalibrated and revalidated. Superconductivity
@@ -120,3 +135,13 @@ sides of the group split.
 \paragraph{Construct.} In-hospital death is partly administrative (a discharge to hospice counts as
 survival), and Macro-F1 treats both kinds of error as equally costly. A real cost ratio could change the
 threshold and even the selected model.
+
+\begin{findings}{Question 5}
+\item The forest, AdaBoost and logistic regression were tied in repeated CV and in the paired bootstrap.
+\item The decision table picked logistic regression for its interpretability, but other weights would pick
+  the forest or the tree.
+\item Logistic regression was the model most hurt by missing labs, because its indicators were scaled. A
+  post-hoc refit with 0/1 indicators removed the problem on VAL at almost no cost.
+\item On TEST, logistic regression reached a Macro-F1 of \R{q5.test.lr.f1ci}. Every candidate scored lower on
+  TEST than on VAL.
+\end{findings}

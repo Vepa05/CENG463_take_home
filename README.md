@@ -35,6 +35,7 @@ python -m src.q3_final_test        # the single Superconductivity TEST evaluatio
 python -m src.q4_trees_ensembles
 python -m src.q5_selection         # writes results/frozen_selection.json
 python -m src.final_test           # the single SUPPORT2 TEST evaluation
+python -m src.q5_posthoc_indicators  # post-hoc LR diagnostic (TRAIN/VAL only, not used for selection)
 
 python -m pytest                   # leakage, lock and metric tests
 python -m src.report_assets        # writes report/generated/ (every number and table)
@@ -67,6 +68,7 @@ deterministic given the seed and the package versions in `requirements.txt`.
 | `src/evaluation.py`, `src/reporting.py` | CV object, metrics, threshold rule; figure and table writers |
 | `src/q1_*.py` … `src/q5_*.py` | one script per question |
 | `src/q3_final_test.py`, `src/final_test.py` | the single TEST evaluations |
+| `src/q5_posthoc_indicators.py` | post-hoc diagnostic: logistic regression with unscaled missing-value indicators (TRAIN/VAL only, not used for selection) |
 | `src/report_assets.py` | writes `report/generated/` from the saved results |
 | `tests/` | unit tests (pytest) |
 | `results/` | `*_summary.json`, `tables/` (CSV and LaTeX), `figures/` (PDF and PNG), run logs, frozen files, test locks, `environment.json` |

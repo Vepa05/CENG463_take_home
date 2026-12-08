@@ -61,6 +61,12 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\inv}{\textbf{INVALID}}
 \newcommand{\qref}[1]{\textsf{\small[#1]}}
+% findings box: a short wrap-up at the end of each question
+\newsavebox{\findingsbox}
+\newenvironment{findings}[1]{\par\medskip\noindent\begin{lrbox}{\findingsbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\textbf{Main findings, #1}
+  \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=2pt]}%
+  {\end{itemize}\end{minipage}\end{lrbox}\fcolorbox{black!35}{black!4}{\usebox{\findingsbox}}\par\medskip}
 
 \newcommand{\StudentName}{Vepa Altyyev}
 \newcommand{\StudentID}{310201120}

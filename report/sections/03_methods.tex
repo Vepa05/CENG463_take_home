@@ -8,7 +8,7 @@ model family, so all fitted statistics were relearned in every fit. Classifiers 
 Macro-F1, which gives both classes equal weight. Accuracy, balanced accuracy, ROC-AUC, PR-AUC and Brier
 score were reported as well. Regressors used RMSE, along with MAE and $R^2$. The search was done with
 \code{GridSearchCV} using \R{m.folds}-fold CV on TRAIN, and grids whose best value landed on an edge were
-widened. The optional \emph{out-of-fold threshold} was chosen inside each fit by an inner \R{m.folds}-fold CV
+widened. The optional out-of-fold threshold was chosen inside each fit by an inner \R{m.folds}-fold CV
 over $\{\R{m.thr.lo},\dots,\R{m.thr.hi}\}$, so the outer CV around it stayed honest. A single seed
 (\R{seed}) controlled all randomness.
 
@@ -29,7 +29,7 @@ became the finalized form of each model.
 \label{sec:m-q3}
 The models were a dummy, OLS, Ridge~\cite{hoerl1970}, Lasso~\cite{tibshirani1996}, a regression tree and a
 random forest, all placed after a \code{StandardScaler}. Along with the CV-best penalty, the
-\emph{one-standard-error} penalty~\cite{hastie2009} is also reported. The selection rule was fixed in advance
+one-standard-error penalty~\cite{hastie2009} is also reported. The selection rule was fixed in advance
 as the lowest GroupKFold CV RMSE.
 
 \subsection{Question 4: trees and ensembles}

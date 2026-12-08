@@ -110,7 +110,8 @@ python -m src.q3_final_test       # the single Q3 TEST evaluation
 python -m src.q4_trees_ensembles
 python -m src.q5_selection        # writes results/frozen_selection.json
 python -m src.final_test          # the single SUPPORT2 TEST evaluation
-python -m pytest                  # leakage, lock and metric tests
+python -m src.q5_posthoc_indicators  # post-hoc, TRAIN/VAL only, not used for selection
+python -m pytest                 # leakage, lock and metric tests
 python -m src.report_assets       # writes report/generated/
 cd report
 tectonic -X compile main.tex      # or: pdflatex main.tex, twice

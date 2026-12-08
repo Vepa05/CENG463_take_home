@@ -1,0 +1,182 @@
+{
+  "note": "post-hoc diagnostic on TRAIN (CV) and VAL only; not a candidate, not used for selection",
+  "change": "indicators left 0/1; imputed numeric and binary values standardized as before; same C, class weights, imputation and out-of-fold threshold rule as the frozen LR",
+  "threshold_train_fit": {
+    "LR": 0.35,
+    "LR unscaled": 0.39
+  },
+  "cv": {
+    "frozen": {
+      "cv5_mean": 0.7775236204610483,
+      "cv5_sd": 0.009266786443201098,
+      "rcv_mean": 0.7756513189225737,
+      "rcv_sd": 0.011914175339550082
+    },
+    "unscaled": {
+      "cv5_mean": 0.7735430239710483,
+      "cv5_sd": 0.012430376349724617,
+      "rcv_mean": 0.7718287153814296,
+      "rcv_sd": 0.012996676657101906
+    }
+  },
+  "mean_drop": {
+    "missing labs": {
+      "LR": 0.06707759537925218,
+      "LR unscaled": 0.001497129390332308
+    },
+    "missing labs + aps": {
+      "LR": 0.09433484430712002,
+      "LR unscaled": 0.027017065037694854
+    }
+  },
+  "curves": {
+    "missing labs|LR|0.0": {
+      "Macro-F1": 0.7855655970268619,
+      "ROC-AUC": 0.8865355379377066,
+      "Recall died": 0.711864406779661,
+      "% predicted died": 27.84184514003295
+    },
+    "missing labs|LR|0.1": {
+      "Macro-F1": 0.7685837917711833,
+      "ROC-AUC": 0.8667316342300009,
+      "Recall died": 0.6370762711864406,
+      "% predicted died": 24.57440966501922
+    },
+    "missing labs|LR|0.2": {
+      "Macro-F1": 0.7456730706658863,
+      "ROC-AUC": 0.8510726715332135,
+      "Recall died": 0.5569915254237288,
+      "% predicted died": 21.301482701812194
+    },
+    "missing labs|LR|0.3": {
+      "Macro-F1": 0.7245185398608556,
+      "ROC-AUC": 0.8453014473998316,
+      "Recall died": 0.4858050847457627,
+      "% predicted died": 18.209774848984075
+    },
+    "missing labs|LR|0.4": {
+      "Macro-F1": 0.7016673084468882,
+      "ROC-AUC": 0.8404084632684601,
+      "Recall died": 0.4197033898305085,
+      "% predicted died": 15.392641405820978
+    },
+    "missing labs|LR|0.6": {
+      "Macro-F1": 0.6519972974932358,
+      "ROC-AUC": 0.8400451998341522,
+      "Recall died": 0.3016949152542373,
+      "% predicted died": 10.406370126304228
+    },
+    "missing labs|LR unscaled|0.0": {
+      "Macro-F1": 0.7906001253369674,
+      "ROC-AUC": 0.8879505848651231,
+      "Recall died": 0.673728813559322,
+      "% predicted died": 24.87644151565074
+    },
+    "missing labs|LR unscaled|0.1": {
+      "Macro-F1": 0.7917046579416833,
+      "ROC-AUC": 0.8877325953939517,
+      "Recall died": 0.6701271186440678,
+      "% predicted died": 24.535969247666117
+    },
+    "missing labs|LR unscaled|0.2": {
+      "Macro-F1": 0.7883971886239408,
+      "ROC-AUC": 0.8875975298714678,
+      "Recall died": 0.6603813559322034,
+      "% predicted died": 24.211971444261394
+    },
+    "missing labs|LR unscaled|0.3": {
+      "Macro-F1": 0.7889840364336812,
+      "ROC-AUC": 0.8880278549082183,
+      "Recall died": 0.6584745762711866,
+      "% predicted died": 24.030752333882482
+    },
+    "missing labs|LR unscaled|0.4": {
+      "Macro-F1": 0.7882138374010832,
+      "ROC-AUC": 0.888078425952683,
+      "Recall died": 0.6540254237288136,
+      "% predicted died": 23.811092806150466
+    },
+    "missing labs|LR unscaled|0.6": {
+      "Macro-F1": 0.788215259332787,
+      "ROC-AUC": 0.8879881205161387,
+      "Recall died": 0.6470338983050847,
+      "% predicted died": 23.349807797913236
+    },
+    "missing labs + aps|LR|0.0": {
+      "Macro-F1": 0.7855655970268619,
+      "ROC-AUC": 0.8865355379377066,
+      "Recall died": 0.711864406779661,
+      "% predicted died": 27.84184514003295
+    },
+    "missing labs + aps|LR|0.1": {
+      "Macro-F1": 0.7627950861300817,
+      "ROC-AUC": 0.8623837808294909,
+      "Recall died": 0.6171610169491525,
+      "% predicted died": 23.794618341570565
+    },
+    "missing labs + aps|LR|0.2": {
+      "Macro-F1": 0.7325875902812435,
+      "ROC-AUC": 0.841167814200098,
+      "Recall died": 0.520550847457627,
+      "% predicted died": 19.9780340472268
+    },
+    "missing labs + aps|LR|0.3": {
+      "Macro-F1": 0.7026781601983328,
+      "ROC-AUC": 0.8284630171753088,
+      "Recall died": 0.43262711864406783,
+      "% predicted died": 16.30971993410214
+    },
+    "missing labs + aps|LR|0.4": {
+      "Macro-F1": 0.6690170037072327,
+      "ROC-AUC": 0.8176244801547913,
+      "Recall died": 0.34915254237288135,
+      "% predicted died": 12.872048325096099
+    },
+    "missing labs + aps|LR|0.6": {
+      "Macro-F1": 0.5890759232818186,
+      "ROC-AUC": 0.8048377014989132,
+      "Recall died": 0.19936440677966102,
+      "% predicted died": 7.029104887424492
+    },
+    "missing labs + aps|LR unscaled|0.0": {
+      "Macro-F1": 0.7906001253369674,
+      "ROC-AUC": 0.8879505848651231,
+      "Recall died": 0.673728813559322,
+      "% predicted died": 24.87644151565074
+    },
+    "missing labs + aps|LR unscaled|0.1": {
+      "Macro-F1": 0.7841415355055628,
+      "ROC-AUC": 0.8842400522672161,
+      "Recall died": 0.6453389830508475,
+      "% predicted died": 23.624382207578254
+    },
+    "missing labs + aps|LR unscaled|0.2": {
+      "Macro-F1": 0.7735899196428884,
+      "ROC-AUC": 0.8810294191554322,
+      "Recall died": 0.6129237288135594,
+      "% predicted died": 22.46018671059857
+    },
+    "missing labs + aps|LR unscaled|0.3": {
+      "Macro-F1": 0.7648963795663177,
+      "ROC-AUC": 0.8767267969996608,
+      "Recall died": 0.5843220338983051,
+      "% predicted died": 21.339923119165295
+    },
+    "missing labs + aps|LR unscaled|0.4": {
+      "Macro-F1": 0.7563374327787429,
+      "ROC-AUC": 0.8733341395383899,
+      "Recall died": 0.5572033898305084,
+      "% predicted died": 20.274574409665018
+    },
+    "missing labs + aps|LR unscaled|0.6": {
+      "Macro-F1": 0.7389500340028519,
+      "ROC-AUC": 0.8658259099646944,
+      "Recall died": 0.5027542372881355,
+      "% predicted died": 18.050521691378364
+    }
+  },
+  "indicator_logodds_sum": -0.07100407959322919,
+  "indicator_logodds_temp": -0.0021849114632128634,
+  "repeats": 10,
+  "seed": 463
+}

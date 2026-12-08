@@ -3,8 +3,9 @@
 
 \subsection{Classification errors \qref{Q2e}}
 \label{sec:e-q2}
-The finalized logistic regression (threshold \R{q2.err.thr}) misclassified \R{q2.err.n} of the \R{q1.n.val}
-VAL patients, with \R{q2.err.fn} missed deaths and \R{q2.err.fp} false alarms. The error categories were
+Most errors were patients who looked, on day~3, like the opposite outcome. The finalized logistic regression
+misclassified \R{q2.err.n} of the \R{q1.n.val} VAL patients. Of these, \R{q2.err.fn} were missed deaths and
+\R{q2.err.fp} were false alarms. The error categories were
 built from model inputs using cut-offs taken from TRAIN. DNR after entry and length of stay appear only as
 labelled post-baseline diagnostics.
 
@@ -13,9 +14,9 @@ Missed deaths looked like survivors on day~3 (median APS \R{q2.prof.fn.aps}, com
 order, and their median stay was \R{q2.prof.fn.stay} days. Their condition got worse later, which day-3 data
 cannot show. False alarms were the opposite case. They looked like deaths (median APS \R{q2.prof.fp.aps})
 but survived long stays. The main categories (Table~\ref{tab:q2errcat}, with individual cases in
-Table~\ref{tab:q2miscl}) were \emph{stable-looking} deaths (\R{q2.cat.fn.stable.share}\% of misses, which
-would need physiology updated during the stay), \emph{high-acuity survivors} (\R{q2.cat.fp.acuity.share}\%
-of false alarms, which would need non-linear interactions as in Q4), and \emph{borderline} cases within 0.10
+Table~\ref{tab:q2miscl}) were stable-looking deaths (\R{q2.cat.fn.stable.share}\% of misses, which
+would need physiology updated during the stay), high-acuity survivors (\R{q2.cat.fp.acuity.share}\%
+of false alarms, which would need non-linear interactions as in Q4), and borderline cases within 0.10
 of the threshold (which would need calibrated probabilities and a threshold set by cost).
 
 By subgroup (Figure~\ref{fig:q2sub}), misses were concentrated in disease groups with low mortality
@@ -45,9 +46,20 @@ the missing laboratory and vital-sign values. DNR and stay are post-baseline dia
 \label{fig:q2sub}
 \end{figure}
 
+\begin{findings}{Question 2}
+\item Logistic regression was the best of the three families on every threshold-free measure, and
+  categorical NB came second. $k$-NN ranked patients reasonably but rarely predicted death at threshold 0.5.
+\item Accuracy hid missed deaths, so Macro-F1 was used for decisions and PR-AUC for ranking.
+\item For logistic regression, every imbalance fix acted like moving the threshold. The out-of-fold
+  threshold was best, and rebalancing made categorical NB worse.
+\item Missed deaths looked stable on day~3, and a single threshold shifted errors across disease groups with
+  different base rates.
+\end{findings}
+
 \subsection{Regression errors \qref{Q3e}}
 \label{sec:e-q3}
-Both models regressed toward the mean (Figure~\ref{fig:q3res}). The forest's mean residual was
+Both models regressed toward the mean, and most of the error came from cuprates and a few hard rows
+(Figure~\ref{fig:q3res}). The forest's mean residual was
 \R{q3.tc.b90.rf.meanres}\,K for $T_c\ge90$\,K and \R{q3.tc.b0.rf.meanres}\,K below 10\,K. Most of the
 error was in the cuprates (RMSE \R{q3.fam.cuprate.rf.rmse}\,K vs \R{q3.fam.other.rf.rmse}\,K for
 ``other'', Table~\ref{tab:q3fam}). The largest residuals (Table~\ref{tab:q3top}) fell into a few
@@ -61,7 +73,9 @@ removing the hard rows would make the test set look easier than reality.
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.9\linewidth]{q3_residuals.pdf}
-\caption{VAL predictions of the random forest and Ridge, coloured by material family.}
+\caption{VAL predictions, coloured by material family: (a, c) predicted vs actual $T_c$; (b, d) residuals vs
+predicted, with the mean residual per bin, for the random forest (top) and Ridge (bottom). Dotted lines mark
+$\pm$ the TRAIN noise floor.}
 \label{fig:q3res}
 \end{figure}
 
@@ -81,18 +95,33 @@ removing the hard rows would make the test set look easier than reality.
 
 \subsection{Robustness to missing and noisy data \qref{Q5b}}
 \label{sec:e-robust}
-Blanking 0--60\% of the observed lab and vital-sign values on VAL (Figure~\ref{fig:q5rob}) left the tree
-ensembles unchanged (forest \R{q5.rob.miss.rf.s60.f1} and AdaBoost \R{q5.rob.miss.ada.s60.f1} at 60\%),
-while logistic regression dropped from \R{q5.rob.miss.lr.s0.f1} to \R{q5.rob.miss.lr.s60.f1} and $k$-NN
-dropped to \R{q5.rob.miss.knn.s60.f1}. The cause was the scaling of the missing-value indicators
-(Tables~\ref{tab:q5mech} and~\ref{tab:q5shift}). Changing only the imputed values cost almost nothing
-(\R{q5.mech.lr.values}), while changing only the indicators gave \R{q5.mech.lr.ind}. Temperature was missing
-for just \R{q5.shift.temp.miss}\% of training patients, so when the value was blanked its standardized
-indicator jumped to \R{q5.shift.temp.z}, which shifted the log-odds by \R{q5.shift.temp.lo}. All 14
-indicators together shifted the log-odds by \R{q5.shift.sum}, which pushed every patient toward survival.
-Without indicators, logistic regression was robust but weaker on clean data (\R{q5.lrnoind.cv} vs
-\R{q2.final.cvf1}). This problem was found after the candidates were frozen, and the candidates were not
-changed.
+Missing lab values hurt logistic regression badly, and the cause was how its missing-value indicators were
+scaled, not the model itself. Blanking 0--60\% of the observed lab and vital-sign values on VAL
+(Figure~\ref{fig:q5rob}) left the forest and AdaBoost unchanged. Logistic regression dropped from
+\R{q5.rob.miss.lr.s0.f1} to \R{q5.rob.miss.lr.s60.f1}, and $k$-NN also lost ground
+(\R{q5.rob.miss.knn.s60.f1} at 60\%). The cause was the scaling of the missing-value indicators
+(Tables~\ref{tab:q5mech} and~\ref{tab:q5shift}). The preprocessor passes the 0/1 indicators through the same
+\code{StandardScaler} as the numeric columns (\code{src/preprocessing.py}). Changing only the imputed values
+cost almost nothing (\R{q5.mech.lr.values}), while changing only the indicators gave \R{q5.mech.lr.ind}.
+Temperature was missing for just \R{q5.shift.temp.miss}\% of training patients, so blanking it moved its
+standardized indicator to $z=\R{q5.shift.temp.z}$. That one indicator shifted the log-odds by
+\R{q5.shift.temp.lo}. All 14 indicators together shifted the log-odds by \R{q5.shift.sum}, which pushed every
+patient toward survival. Without indicators, logistic regression was robust but weaker on clean data
+(\R{q5.lrnoind.cv} vs \R{q2.final.cvf1}). This problem was found after the candidates were frozen, and the
+candidates were not changed.
+
+\paragraph{Post-hoc fix (not used for selection).} The flaw is fixable. After both test sets had been read,
+the frozen logistic regression was refit on TRAIN with one change: the imputed values were standardized as
+before, but the indicators were left as 0/1. $C$, the class weights, the imputation and the out-of-fold
+threshold rule stayed the same. Only TRAIN (CV) and VAL (the same masks as above) were used. TEST was not
+read again, and the selection was not revisited. The robustness curve flattened (Figure~\ref{fig:q5posthoc},
+Table~\ref{tab:q5posthoc}). At 60\% blanking the variant still reached \R{q5.ph.unsc.s60.f1}. Its mean drop
+fell from \R{q5.ph.frozen.drop} to \R{q5.ph.unsc.drop}, the same as the forest (\R{q5.drop.miss.rf}). The
+fix cost \R{q5.ph.cvdiff} CV Macro-F1 on clean data, well within the fold sd. With 0/1 indicators, all 14 indicators together shifted the log-odds by only \R{q5.ph.sum}. The
+L2 penalty now keeps the coefficient of a rarely missing indicator small, instead of the scaler turning it
+into a jump of many sd. So keeping the indicators did not have to cost robustness. Had this been the frozen
+candidate, logistic regression would have lost its one weak criterion in the decision table
+(Section~\ref{sec:mcda}), but this was not re-scored.
 
 \begin{figure}[ht]
 \centering
@@ -119,20 +148,37 @@ Macro-F1).}
 \end{minipage}
 \end{table}
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{q5_posthoc_indicators.pdf}
+\caption{Post-hoc diagnostic, not used for selection: the frozen logistic regression and the same model
+with unscaled 0/1 indicators, under the Q5b masks on VAL (mean of \R{m.q5.robrep} masks). The forest,
+AdaBoost and the no-indicator diagnostic are repeated from Figure~\ref{fig:q5rob}.}
+\label{fig:q5posthoc}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Post-hoc diagnostic, not used for selection: frozen logistic regression vs the same model with
+unscaled indicators (VAL masks as in Figure~\ref{fig:q5rob}; CV on TRAIN with the Q2 folds).}
+\label{tab:q5posthoc}
+\gtab[\footnotesize]{q5_posthoc}
+\end{table}
+
 \subsection{Paired bootstrap of the leading models \qref{Q5c}}
 \label{sec:e-boot}
-On VAL (B = \R{q5.boot.b}, shared resamples), the forest minus AdaBoost was \R{q5.boot.val.ada.diff}
-\R{q5.boot.val.ada.ci}, and the forest minus logistic regression was \R{q5.boot.val.lr.diff}
-\R{q5.boot.val.lr.ci}. On out-of-fold TRAIN predictions, the intervals only just included zero
-(Table~\ref{tab:q5boot}). The interval only describes the sampling of patients for \emph{these fitted
-models}. It ignores training variability, an interval that contains zero does not prove that two models are
+The paired bootstrap could not separate the forest from AdaBoost or from logistic regression. On VAL, the
+forest minus AdaBoost was \R{q5.boot.val.ada.diff} \R{q5.boot.val.ada.ci}. The forest minus logistic
+regression was \R{q5.boot.val.lr.diff} \R{q5.boot.val.lr.ci}. On out-of-fold TRAIN predictions, the
+intervals only just included zero (Table~\ref{tab:q5boot}). The interval only describes the sampling of
+patients for these fitted models. It ignores training variability, an interval that contains zero does not prove that two models are
 equal, six comparisons need a multiplicity correction (Bonferroni intervals are given in the table), and it
 says nothing about other hospitals or other years.
 
 \begin{table}[ht]
 \centering
-\caption{Paired bootstrap of the random forest against every other candidate (VAL: fit on TRAIN; OOF:
-first CV repeat).}
+\caption{Paired bootstrap of the random forest against every other candidate (B = \R{q5.boot.b} shared
+resamples; VAL: fit on TRAIN; OOF: first CV repeat).}
 \label{tab:q5boot}
 \gtab[\footnotesize]{q5_boot}
 \end{table}

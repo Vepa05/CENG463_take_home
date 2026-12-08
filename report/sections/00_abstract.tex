@@ -6,7 +6,7 @@ features that are available on day~3 (Questions 1, 2, 4, 5), and the critical te
 once into \R{m.split} (seed \R{seed}). All preprocessing was done inside scikit-learn pipelines, all tuning
 used CV on TRAIN, and each test set was read only once, after the candidates and the selection rule had been
 frozen and hashed.
-(i)~Columns recorded after day~3 raised \emph{validation} ROC-AUC by up to \R{q1.gain.dtime.hgb}, and the
+(i)~Columns recorded after day~3 raised validation ROC-AUC by up to \R{q1.gain.dtime.hgb}, and the
 validation set could not detect this.
 (ii)~Logistic regression, the random forest and AdaBoost were statistically tied on SUPPORT2. A weighted
 decision table picked logistic regression (test Macro-F1 \R{q5.test.lr.f1ci}), but this choice changes

@@ -3,7 +3,8 @@
 
 \subsection{SUPPORT2 audit \qref{Q1a, Q1e}}
 \label{sec:audit}
-Each of the \R{q1.cols} columns was given a role (Table~\ref{tab:audit}) based on two questions. Is this
+The main leakage risk in SUPPORT2 was in its columns, since several are recorded after day~3 or were
+computed from the outcome. Each of the \R{q1.cols} columns was given a role (Table~\ref{tab:audit}) based on two questions. Is this
 value known on day~3, and was it computed without using the outcome? This excluded \R{q1.excl.leaky} columns.
 \begin{itemize}
 \item \textbf{\R{q1.excl.post} post-outcome columns.} These were \code{death}, \code{d.time}, \code{slos},
@@ -19,10 +20,12 @@ The columns \code{race} and \code{income} were kept out of the model and used on
 
 \paragraph{Anomalies and missingness.} Zero values for blood pressure, heart rate, respiratory rate or
 glucose, and albumin values above 10\,g/dL, were set to missing. Zero urine output and zero white-cell count
-are clinically plausible, so they were kept. These fixed rules do not use any fitted statistic, so applying
-them before the split is safe. Missingness turned out to be informative (Figure~\ref{fig:missing}).
+are clinically plausible, so they were kept. The thresholds come from clinical plausibility (a living
+patient cannot have a blood pressure or heart rate of zero, and serum albumin does not reach 10\,g/dL), not
+from the distribution of the data. These fixed rules do not use any fitted statistic, so applying them before
+the split is safe. Missingness turned out to be informative (Figure~\ref{fig:missing}).
 Mortality was \R{q1.mortmiss.adlp}\% when \code{adlp} was missing and \R{q1.mortobs.adlp}\% when it was
-recorded, since the patient was often too ill to answer. Mortality was \emph{lower} when blood gases were
+recorded, since the patient was often too ill to answer. Mortality was lower when blood gases were
 missing (\R{q1.mortmiss.pafi}\% vs \R{q1.mortobs.pafi}\%). For this reason, every imputed column was given a
 missing-value indicator.
 
@@ -36,7 +39,7 @@ missing-value indicator.
 
 {\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{P{1.8cm}P{2.25cm}P{1.45cm}rrP{3.0cm}P{4.2cm}}
-\caption{Dataset audit table for SUPPORT2 (all \R{q1.rows} rows). Only \emph{feature} columns are used as
+\caption{Dataset audit table for SUPPORT2 (all \R{q1.rows} rows). Only feature columns are used as
 model inputs.}
 \label{tab:audit}\\
 \toprule
@@ -55,15 +58,15 @@ model inputs.}
 
 \subsection{Stratified versus random partitions \qref{Q1b}}
 \label{sec:splits}
-One split, stratified on \code{hospdead} (seed \R{seed}), was saved in \code{data/splits/} and shared by
-every script. TRAIN was used for tuning (5-fold stratified CV), VAL for comparison and diagnosis, and TEST
-stayed locked. Repeating the split with \R{q1.sim.seeds} seeds (Table~\ref{tab:split}) showed that on the
-full data, random sampling was already close to the true death rate (mean deviation
-\R{q1.split.full.random.mean}\,pp, worst case \R{q1.split.full.random.max}\,pp). On a subsample of
+Stratifying the split mattered only when the sample was small or a class was rare. One split, stratified on
+\code{hospdead} (seed \R{seed}), was saved in \code{data/splits/} and shared by every script. TRAIN was used
+for tuning (5-fold stratified CV), VAL for comparison and diagnosis, and TEST stayed locked. Repeating the
+split with \R{q1.sim.seeds} seeds (Table~\ref{tab:split}) showed that on the full data, random sampling was
+already close to the true death rate (worst case \R{q1.split.full.random.max}\,pp). On a subsample of
 \R{q1.sub.n} patients, however, random sampling missed the death rate by up to
-\R{q1.split.sub.random.max}\,pp, compared with \R{q1.split.sub.strat.max}\,pp when the split was
-stratified. Random sampling fails with small samples or rare classes. Stratifying on the target does not fix
-rare \emph{subgroups} either, since the share of the \code{Coma} group still drifted by
+\R{q1.split.sub.random.max}\,pp. Stratified sampling kept it within \R{q1.split.sub.strat.max}\,pp.
+Random sampling fails with small samples or rare classes. Stratifying on the target does not fix
+rare subgroups either, since the share of the \code{Coma} group still drifted by
 \R{q1.split.full.strat.comap95}\,pp at the 95th percentile. Neither method handles repeated units
 (Section~\ref{sec:q3audit}) or shifts in time and place.
 
@@ -77,7 +80,7 @@ The last two columns track the share of the rare \code{Coma} group.}
 
 \subsection{Leakage-safe preprocessing \qref{Q1c}}
 \label{sec:preproc}
-All transformations were fit inside a scikit-learn \code{Pipeline}, so in CV they were refit on each
+Every fitted preprocessing step was learned from the training fold alone. All transformations were fit inside a scikit-learn \code{Pipeline}, so in CV they were refit on each
 training fold (Table~\ref{tab:preproc}). For linear models and $k$-NN, this meant median (or
 clinical-normal) imputation, missing-value indicators, standardization, and one-hot encoding with an explicit
 \code{missing} level and an infrequent bucket for unseen categories (\R{q1.dims.linear.in} columns became
@@ -94,21 +97,22 @@ ordinal codes and no scaling. Unit tests checked that every fitted statistic cam
 
 \subsection{Controlled leakage demonstration \qref{Q1d}}
 \label{sec:leakage}
-Each invalid procedure (\inv) used the same folds as its valid version and was scored on both CV and VAL
+Procedural leaks showed up as CV optimism, while leaky columns fooled VAL as well. Each invalid procedure
+(\inv) used the same folds as its valid version and was scored on both CV and VAL
 (Tables~\ref{tab:leak} and~\ref{tab:leakfeat}).
 \begin{description}[leftmargin=1em,style=unboxed]
 \item[I0, preprocessing fit on TRAIN+VAL.] The effect was tiny (\R{q1.i0.absdiff} ROC-AUC), because
   medians and standard deviations barely change at this sample size.
-\item[I1, feature selection before CV.] Selecting \R{q1.noise.k} out of \R{q1.noise.cols} pure-noise
-  columns using all training rows gave a CV ROC-AUC of \R{q1.leak.i1.invalid.lr.cvauc}, compared with
-  \R{q1.leak.i1.valid.lr.cvauc} (chance level) when the selection was done inside each fold. On VAL, both
-  versions gave \R{q1.leak.i1.invalid.lr.valauc}.
+\item[I1, feature selection before CV.] Feature selection before CV made pure noise look predictive.
+  \R{q1.noise.k} out of \R{q1.noise.cols} pure-noise columns were selected using all training rows. CV
+  ROC-AUC was then \R{q1.leak.i1.invalid.lr.cvauc}, against \R{q1.leak.i1.valid.lr.cvauc} (chance level)
+  when the selection was done inside each fold. On VAL, both versions gave \R{q1.leak.i1.invalid.lr.valauc}.
+\item[I2, leaky columns.] Adding \code{d.time} raised VAL ROC-AUC by \R{q1.gain.dtime.lr} (LR) and
+  \R{q1.gain.dtime.hgb} (HistGB). VAL did not catch this, because its rows contained the leaked column
+  as well. Only the column audit could catch it.
 \item[I3, oversampling before CV.] Copies of the same patient ended up on both sides of a fold. The unpruned
   tree reported a CV Macro-F1 of \R{q1.leak.i3.invalid.tree.cvf1} but got only
   \R{q1.leak.i3.invalid.tree.valf1} on VAL.
-\item[I2, leaky columns.] Adding \code{d.time} raised VAL ROC-AUC by \R{q1.gain.dtime.lr} (LR) and
-  \R{q1.gain.dtime.hgb} (HistGB). \emph{VAL did not catch this}, because its rows contained the leaked column
-  as well. Only the column audit could catch it.
 \end{description}
 
 \begin{table}[ht]
@@ -128,6 +132,7 @@ fit. The last column is the CV optimism relative to VAL.}
 
 \subsection{Experimental protocol and failure modes \qref{Q1e}}
 \label{sec:protocol}
+The protocol makes every choice on TRAIN, uses VAL only for diagnosis, and reads TEST once.
 Figure~\ref{fig:protocol} shows the protocol, and Table~\ref{tab:failure} lists failure modes that make
 results invalid without breaking the code. Two more come up later in the report, namely row-level splits of
 repeated measurements (Section~\ref{sec:q3audit}) and indicator scaling under a missingness shift
@@ -148,18 +153,30 @@ and red marks data that is read once after freezing.}
 \xtab[\footnotesize]{q1_failure}
 \end{table}
 
+\begin{findings}{Question 1}
+\item \R{q1.excl.leaky} columns were excluded because they are recorded after day~3 or were computed from
+  the outcome. Adding one back raised VAL ROC-AUC by up to \R{q1.gain.dtime.hgb}, and only the column audit
+  caught it.
+\item Procedural leaks (selection or oversampling before CV) inflated CV but not VAL, so a gap between CV
+  and VAL is the warning sign.
+\item Stratification helps with small samples and rare classes, but it does not protect rare subgroups or
+  repeated units.
+\item Missingness carries outcome information, so every imputed column got a missing-value indicator.
+\end{findings}
+
 \subsection{Superconductivity audit and partition \qref{Q3a}}
 \label{sec:q3audit}
+Many Superconductivity rows repeat the same composition, so the data had to be split by composition group.
 There were no missing or non-finite values (Table~\ref{tab:q3audit}), and Figure~\ref{fig:q3target} shows the
 $T_c$ distribution. The most important finding was repetition. The \R{q3.rows} rows contain only
-\R{q3.groups} distinct feature vectors, and \R{q3.shared} rows share their vector with at least one other
-row. To any model, identical vectors are the same material, so these \emph{composition groups} are the actual
+\R{q3.groups} distinct feature vectors. \R{q3.shared} rows share their vector with at least one other
+row. To any model, identical vectors are the same material, so these composition groups are the actual
 unit of independence. Grouping by formula string would still leak, since \R{q3.merged} groups merge
 different strings. Inside a group, $T_c$ can vary a lot. The pooled within-group sd was
 \R{q3.floor.train}\,K (total sd \R{q3.tc.sd}\,K), which is a floor that no model can beat. For this reason
 the data was split by group (\code{GroupShuffleSplit}, 60/20/20, Table~\ref{tab:q3split}), and
-\code{GroupKFold(5)} was used for CV. Random folds would have understated RMSE by \R{q3.opt.ols.pct}\% (OLS),
-\R{q3.opt.rf.pct}\% (forest) and \R{q3.opt.dt.pct}\% (unpruned tree) (Table~\ref{tab:q3opt}).
+\code{GroupKFold(5)} was used for CV. Random folds would have understated RMSE for every model, by up to
+\R{q3.opt.dt.pct}\% for the unpruned tree (Table~\ref{tab:q3opt}).
 
 The features are highly collinear (\R{q3.corr.09} pairs with $|r|>0.9$, condition number \R{q3.cond}) and
 heavy-tailed. The extreme values are real compositions, so nothing was removed. The only target outlier,
